@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Build
+        run: forge build
+      - name: Shanghai opcode check (Aevum runs Shanghai)
+        run: node scripts/check-shanghai.ts
+      - name: Contract tests (real ML-DSA-65 verifier, noble signatures over FFI, fuzz, 48 months)
+        run: forge test
+      - name: QDay SDK key vector
+        run: node --test test/sdk-vector.test.ts
