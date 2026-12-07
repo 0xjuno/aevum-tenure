@@ -1,0 +1,4168 @@
+{
+  "summary": {
+    "readAt": "2026-12-07T06:23:59.352Z",
+    "block": 5089572,
+    "holders": 1444,
+    "contractHolders": 461,
+    "exposedOwnerContracts": 182,
+    "tusd8UnderExposedOwners": "309316628416",
+    "tusd8InContracts": "333515031216",
+    "byKind": {
+      "ECDSA owner, public key visible": 182,
+      "no owner() or admin()": 277,
+      "ECDSA owner, no signed tx yet": 1,
+      "contract owner (multisig, account or proxy admin)": 1
+    }
+  },
+  "rows": [
+    {
+      "contract": "0x4551B2a3dE4F43e6613E23edf798Ab4FB0211564",
+      "name": null,
+      "tusd8": "298247000000",
+      "via": "owner()",
+      "owner": "0xc5a132C1C3E82097421C958da6D600C24612EDFd",
+      "ownerNonce": 474,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x2CFB5d20168AbaAc353DaC67Bb47A105fe191E8b",
+      "name": null,
+      "tusd8": "10854565700",
+      "via": "owner()",
+      "owner": "0x4c88A4034e2509f97d75beC6a5F20A34A5f0D314",
+      "ownerNonce": 143,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xc7E9a45607590d2A77f7Fc9836AA3AE414E65BcD",
+      "name": null,
+      "tusd8": "10000000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x5379e591Fa224840ffD39301439Ffde1BDfD0447",
+      "name": null,
+      "tusd8": "4990000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x8dE9Cf531589137FA0CD0007a13B3Ee6bca59DB3",
+      "name": null,
+      "tusd8": "3998979736",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xE9F6Af210a05a8Dd4841A4ad2070Eab74e2A704C",
+      "name": null,
+      "tusd8": "1000000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xed02274B427D1C1501618920838f240c6b97d1c6",
+      "name": null,
+      "tusd8": "999079529",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x95D4a20FB46162C8701B8Fb99838c4ca36F2823e",
+      "name": null,
+      "tusd8": "930200000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x210a3C581f1CCF964a881D68734bA7827aa1cA96",
+      "name": null,
+      "tusd8": "917793000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4c2724379a1f758D5d9727316E2A77f7D2605714",
+      "name": null,
+      "tusd8": "100000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x7B7156da46d3F0b56783Fc9613092c5864366Cd7",
+      "name": null,
+      "tusd8": "99990000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xEF230359C0A00e1a46b1E72E6b53999C0c128C34",
+      "name": null,
+      "tusd8": "99990000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x25E51E64E78624A0876CAe8441845325C83ba088",
+      "name": null,
+      "tusd8": "99978424",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x60a14b1d88B8a6FC99303e737F8784b2C8629b8b",
+      "name": null,
+      "tusd8": "99950000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x390Ea29b55C58F92AEEa8eC48A91D3ebBbE29882",
+      "name": null,
+      "tusd8": "99730000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xA57a13DB1C61BAcEc4c2c86bA5A42448e03C8702",
+      "name": null,
+      "tusd8": "90000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x588eb866F5FCf67f00d482648CF0F291fc034eB6",
+      "name": null,
+      "tusd8": "80000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x52Cda91ec4290c2CC28A54B5F12f232663078257",
+      "name": null,
+      "tusd8": "50000000",
+      "via": "owner()",
+      "owner": "0x4c88A4034e2509f97d75beC6a5F20A34A5f0D314",
+      "ownerNonce": 143,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x0091948C8dB431e41e8156eD8Fb94ed1dec1dBe4",
+      "name": null,
+      "tusd8": "41200000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xc443F0f480AA802fA3EA1d883a5185a8382f87Ca",
+      "name": null,
+      "tusd8": "27859000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x93E213542651C07d39b79F19A0c58E300145a896",
+      "name": null,
+      "tusd8": "20660000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xc66ffB80F985Eec1e84022c7852915255F1d94Dc",
+      "name": null,
+      "tusd8": "20000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x9d76964a3caD7261596c03A84cc6873E08CFF162",
+      "name": null,
+      "tusd8": "19949462",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xe6948d9554e2bF73400922cbEfa663406B29ee44",
+      "name": "JobBoardV5",
+      "tusd8": "19000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xEF76799Faa408499f1AAC20d9BB9B075B2eFC052",
+      "name": null,
+      "tusd8": "17000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x0d445bb1D15029cc9A60C76fc476Cbac3db57480",
+      "name": null,
+      "tusd8": "13950000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xE9F8Edc221812332dDccA771B9C73387E091a078",
+      "name": null,
+      "tusd8": "11980000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x08f5A88fcf66C3a092e5689f5875BaA0a404055A",
+      "name": null,
+      "tusd8": "10000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x129e22E70Cc712A731d2711bebE72dCA77C95376",
+      "name": null,
+      "tusd8": "10000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x8CFE564BdF68258388Fc01FFA7Fb81C6a40CbfF5",
+      "name": null,
+      "tusd8": "10000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x9625A1F6977D0BEABb15e8b63FDAe4bD9BbC8C12",
+      "name": null,
+      "tusd8": "10000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xE2c4EE7f87Ab7279A9Ed2C67135fCBF3903e3909",
+      "name": null,
+      "tusd8": "9996000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xe4C48e330662D65845fDC1Fc8E2AD100044259AD",
+      "name": null,
+      "tusd8": "9000000",
+      "via": "owner()",
+      "owner": "0xf84854cbD320F3490323Df7D739Bb334CE0fD607",
+      "ownerNonce": 8,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x492a1bcEbb790b637e087e1250176ecFd756b27f",
+      "name": null,
+      "tusd8": "8680000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x197A304635574a3C12a8E2B9A586F572b54b866b",
+      "name": null,
+      "tusd8": "7544330",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x43f150A5E1272B7Db191e550C25Cf34e1E3F2fC2",
+      "name": null,
+      "tusd8": "6328345",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xBB8984Cdd7eFa0502E1FEcDEDb2e07b3080436c3",
+      "name": null,
+      "tusd8": "6000000",
+      "via": "admin()",
+      "owner": "0x6782798808F26CC126A6AF3394214963aa73243b",
+      "ownerNonce": 18,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x99079821B34f2e4863B80ee750E5bDeC2128D815",
+      "name": null,
+      "tusd8": "5911336",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xd7DD5e732b7a36d407EF4f2Fe873547f97c8b41A",
+      "name": null,
+      "tusd8": "5238000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x0A79025fa69A975C61546D9B38F68ED5CAa169C3",
+      "name": null,
+      "tusd8": "5000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x14dD7FB534b65b5E52b8434ffC6318f06D2CA9eD",
+      "name": null,
+      "tusd8": "5000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x1AE3bAcAa68a6Cf41E6C2E95d2Ff8a3B43D18395",
+      "name": null,
+      "tusd8": "5000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x1E7729343ABd9e6e8B2d7f882B854f6df8515bea",
+      "name": null,
+      "tusd8": "5000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x2a69113E984Fe635De3B7B83558FD326A4AA923F",
+      "name": null,
+      "tusd8": "5000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x422993e18468d72dC12Fe7Bf7373D3CbDb4347e1",
+      "name": null,
+      "tusd8": "5000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x5FcF8175bc41B584322Af65979013AbB6FecA6DB",
+      "name": null,
+      "tusd8": "5000000",
+      "via": "owner()",
+      "owner": "0xa4d9BFf9D3191B6de2C7e0Eb9Ca3D24e6953a986",
+      "ownerNonce": 15,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x762869798d866b2FEE7C63EDa01FfA50F1485cE1",
+      "name": null,
+      "tusd8": "5000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x83321f59EA729777bBe377823dCB9EBd17b6Bb28",
+      "name": null,
+      "tusd8": "5000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xA10d59FF48A138160B3821B514823944fF1BA410",
+      "name": null,
+      "tusd8": "5000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xd01fB3E7358A5B75749681e66d9f89F896940c71",
+      "name": null,
+      "tusd8": "5000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xD0a22861122FcF221aB9c017457916FF9aa1a552",
+      "name": "JobBoardV4",
+      "tusd8": "5000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xDe27792af6Da03801334bfF623574da872d87885",
+      "name": null,
+      "tusd8": "5000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xe9b39d2685F14205fD06793bFf9599e51EE2FcA9",
+      "name": null,
+      "tusd8": "5000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xB4a673A8C5Fd35097B2953F8A47A3C400C73Cb41",
+      "name": null,
+      "tusd8": "4990000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xBe45f1D179013f7DBfDe52A2Bca26bf0204f7b3b",
+      "name": null,
+      "tusd8": "4990000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xE598b08F0AD13e9A4a20Eb7a13ac5cb0e3da56CF",
+      "name": null,
+      "tusd8": "4990000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xF24aB456738B43a906Ad385C5B473470dCB0580F",
+      "name": null,
+      "tusd8": "4990000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x2dC5FCd4015e56dDfd409E1d1351c5Fa3091dAe3",
+      "name": null,
+      "tusd8": "4970000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xC5aA45DA1fE84631C2733f18Eb1Ec35Be8c881fE",
+      "name": null,
+      "tusd8": "4950000",
+      "via": "owner()",
+      "owner": "0x5820cdcEE868F395eB26fA9b00123f4b7530DC11",
+      "ownerNonce": 7,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x0b92FD49ED6251d4023fA92926FaA080f3492e58",
+      "name": null,
+      "tusd8": "4757384",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x7D3255E364aA744F0125d3601368d302771e4b59",
+      "name": null,
+      "tusd8": "4700000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xE1fC5Cd577568243F7F11bC4981468e260AE48D3",
+      "name": null,
+      "tusd8": "4500000",
+      "via": "owner()",
+      "owner": "0x5d760B94dA2D248cC5e4688F7FbF04840C885FdB",
+      "ownerNonce": 15,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x9A20dC3577644B63492075F21c2bB2840C827047",
+      "name": null,
+      "tusd8": "4251103",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x76B5f03158ab669D51f01898F0C3F4BE8F3d8431",
+      "name": null,
+      "tusd8": "4250000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x02A8AdD3ECAE73Adb908048E70A9fe18156B3785",
+      "name": null,
+      "tusd8": "4200000",
+      "via": "owner()",
+      "owner": "0x2ec236a1e06715712749BCA3c7D242c3b9caE6D7",
+      "ownerNonce": 16,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x32E11551FAd51A9F31fA805F604d39d92aD7A466",
+      "name": null,
+      "tusd8": "4011232",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x08c11703F8fe0Cc4ee1c514C390b454E08a9263A",
+      "name": null,
+      "tusd8": "4000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x30aEdF346b87BD01f2E031Fd6f068302c0a676fF",
+      "name": null,
+      "tusd8": "4000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x42e98aDF341E0a48B7761D717aebb7cAC01da18F",
+      "name": null,
+      "tusd8": "4000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4cd19a15A37Dc241938b9B0Bee67E007556554ce",
+      "name": "SluiceVault",
+      "tusd8": "4000000",
+      "via": "owner()",
+      "owner": "0xA14dff765Fce3aC9214d4DAe41BCf36F8e01c1B1",
+      "ownerNonce": 10,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x7bb9850513160677AA85542759d732b45fe9a679",
+      "name": "CustosVault",
+      "tusd8": "4000000",
+      "via": "owner()",
+      "owner": "0xe726aEB2CC05891844Db59271e5190807d4Bc6d6",
+      "ownerNonce": 14,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xC9aF3bb931eCD5E95426a817546983c6Cbc12bB0",
+      "name": null,
+      "tusd8": "4000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xe2f240cb9C6fF2f7204d142efd1768886e39fb58",
+      "name": null,
+      "tusd8": "4000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x9faBA32d9B58dA7aC471722C8DF7595c19D765e0",
+      "name": "AgentMandate",
+      "tusd8": "3900000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x59e3d6e8c5cd5c0E778e6b309658D1528024fFcF",
+      "name": null,
+      "tusd8": "3780000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xa05f94c4D521e69771Dd6bF75aafDE08d431812e",
+      "name": null,
+      "tusd8": "3730000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4c32F91960BC22f89A9aaAA881358fBE7C8cCB65",
+      "name": null,
+      "tusd8": "3700000",
+      "via": "owner()",
+      "owner": "0x47830Ea0e7B9A2215329DB16e4d4008e5447f1d8",
+      "ownerNonce": 12,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x19c37FEa76d8D4B688597EB3C65051f8b5D42a41",
+      "name": null,
+      "tusd8": "3500000",
+      "via": "owner()",
+      "owner": "0xba495b5eb152ccDF7715460901a5c62f682dd4Ee",
+      "ownerNonce": 8,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x2B38CC9b84Bd3a568ccc7817B10Dc98C8ABdAB36",
+      "name": null,
+      "tusd8": "3500000",
+      "via": "owner()",
+      "owner": "0x541291139b59570D1CD5D0E64df217b3F6efd7c8",
+      "ownerNonce": 25,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x3A683E4fC5E305475CBd724b5df5AbCD74Da7daA",
+      "name": null,
+      "tusd8": "3500000",
+      "via": "owner()",
+      "owner": "0x7BDd2f09219825a64C40ce3f9B7d036EdABED341",
+      "ownerNonce": 20,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x5a460AEF8517f435CB738a9ECE0e1e3218D5D6Fc",
+      "name": null,
+      "tusd8": "3500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xc1f2E27847Ac51B71AD638756bFBa0b77Ce2C8Ea",
+      "name": null,
+      "tusd8": "3500000",
+      "via": "owner()",
+      "owner": "0x659e41A546848Dd3F9930ea5Cbd31467991DcBFd",
+      "ownerNonce": 2,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xe990D83f74aE1aDF11360dD3af69Eb8470768f22",
+      "name": null,
+      "tusd8": "3200000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xDEb2c62E42700747bA4640226285a98769E646F9",
+      "name": null,
+      "tusd8": "3100000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x31c8aF0A1839D062566158b5EAD696bb96D5aE95",
+      "name": null,
+      "tusd8": "3000000",
+      "via": "owner()",
+      "owner": "0xc78d9777d663A56DeEA50F30A07FEC14c94c6848",
+      "ownerNonce": 13,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x37C8E35Fb6c8f2F5d2a70DdE6e7252fAfcC99C6B",
+      "name": "JobBoard",
+      "tusd8": "3000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x47aD18868b2e2ccAD491e11Cb5b19199Bfe0BDB4",
+      "name": null,
+      "tusd8": "3000000",
+      "via": "owner()",
+      "owner": "0xc7D45f15cffBa136883073E4c256eEAFdC4a95C0",
+      "ownerNonce": 18,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x55A357F9097Ab0C6F711EF23c46c6d32F0f1cFe2",
+      "name": null,
+      "tusd8": "3000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x8528F3a68c5D01BB22f738699f9CD76B82b9fC5B",
+      "name": null,
+      "tusd8": "3000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x97BF5Fdec2dD9A5897E5ffE064Cf87C5dD5de41a",
+      "name": null,
+      "tusd8": "3000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xC2A49d66D7aCbE596189E743d639147123A4beD3",
+      "name": null,
+      "tusd8": "3000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xC6d270a36f6DcC8cB3a38DBb91673af9CB9B1d33",
+      "name": null,
+      "tusd8": "3000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xf6f8850D9DC464be6F1192067425817B6a8D0C29",
+      "name": null,
+      "tusd8": "3000000",
+      "via": "owner()",
+      "owner": "0xc882ba9ea6a0B56D79Be6EDD1142a70Cf4ee79a0",
+      "ownerNonce": 9,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x9C222ce4db37619c8f041259A6776AE74B45D5BA",
+      "name": null,
+      "tusd8": "2999552",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xe0C604e040D1d5E4922621E69b467D2BDb9cCc23",
+      "name": null,
+      "tusd8": "2990000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x882B039776E9167b6A0c3d6F1d4b2acfe8f03304",
+      "name": null,
+      "tusd8": "2988103",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x048a64225419C11C9Ff0CB39aA925902c5e965Ac",
+      "name": "SpendGuard",
+      "tusd8": "2900000",
+      "via": "owner()",
+      "owner": "0xE5e31bAB0976A568f009980Ed1da2B6A56D8D898",
+      "ownerNonce": 106,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x07e88D6fc7c00E5e2839b306ae1aB55008f9d0C1",
+      "name": null,
+      "tusd8": "2800000",
+      "via": "owner()",
+      "owner": "0xA69d8Fc294a21F6C1Ecd64405D8430584246c844",
+      "ownerNonce": 6,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xF8D80C2E60e4B9E15eeD918a4330aEa36577c2dE",
+      "name": "ClearwayVault",
+      "tusd8": "2800000",
+      "via": "owner()",
+      "owner": "0xb08C496C6b3A83E32DA9f093551ea2F722F5233D",
+      "ownerNonce": 12,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x3C68dF7Da2c9664239a4cbcffF01826f050D3DEE",
+      "name": "SpendShield",
+      "tusd8": "2770000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x3B5BA4a5D691a7Cc6F7221300C9fc3f82272a701",
+      "name": null,
+      "tusd8": "2700000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x53cc03faEB7fC370919762399828FBcC2412A347",
+      "name": "AgentPassVault",
+      "tusd8": "2700000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x609A9D897DB4c554a03d4304c8EF42b56ea32e31",
+      "name": null,
+      "tusd8": "2700000",
+      "via": "owner()",
+      "owner": "0x9AFe5CeF11fC10756faef213f7A30D9873B5d372",
+      "ownerNonce": 129,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x63889104fB3F827deF4350e18C84C37263A35911",
+      "name": "AevumPayStream",
+      "tusd8": "2700000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x64ed7bC0F377FfF1EeB0790631115aa29B43fb6e",
+      "name": null,
+      "tusd8": "2658310",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x94991A3F2EBc2eF1D3a8f5D92bd2c974c7D993E9",
+      "name": null,
+      "tusd8": "2612600",
+      "via": "owner()",
+      "owner": "0xD563F8e991feB4d8aE2413704A287D0d67b9c40C",
+      "ownerNonce": 0,
+      "kind": "ECDSA owner, no signed tx yet"
+    },
+    {
+      "contract": "0xAe8A3878eE8929cCD31D12863c20b800BF0f2F54",
+      "name": null,
+      "tusd8": "2600000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x1342897a14e7e5E937F7F1c795a04690D8aF57Cb",
+      "name": null,
+      "tusd8": "2500000",
+      "via": "owner()",
+      "owner": "0xD8277f904Dc5543da5bc21cabe21dC84156dF0Cb",
+      "ownerNonce": 9,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x81fAaaD38c95EF074f5df51A07C3d875a4540BF2",
+      "name": null,
+      "tusd8": "2500000",
+      "via": "owner()",
+      "owner": "0x90b2a4400f8164b2Eb486421827046EAB568f531",
+      "ownerNonce": 13,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xE9960C67813CAD672Afe48d93E5199712f85C529",
+      "name": null,
+      "tusd8": "2500000",
+      "via": "owner()",
+      "owner": "0x2d8ff0aAC4B5401960A1eCA691548f1544c322Aa",
+      "ownerNonce": 7,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x4E5Ed4Dc7E5e525f4D77c2cC2749870De9f6851e",
+      "name": null,
+      "tusd8": "2400000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xb0E96A17dC3677AAb535dfDB0cD37433477931ef",
+      "name": null,
+      "tusd8": "2400000",
+      "via": "owner()",
+      "owner": "0x0a939e7d64677861BD8f15407253d4547f5E0f97",
+      "ownerNonce": 46,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xf2Ba26171f3B98Eb17bc540f7CE6DE508491aB62",
+      "name": "QAgentVault",
+      "tusd8": "2300000",
+      "via": "owner()",
+      "owner": "0x4693b78c301c4709432e4F43BCd4d034E7aB4152",
+      "ownerNonce": 37,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xC19314F353a846E5E3332c69B596CC7731295A68",
+      "name": null,
+      "tusd8": "2292900",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x347bB333a61B804C27B17a949fE763b4BA572380",
+      "name": null,
+      "tusd8": "2249249",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x9553ad690519f5b5869e09C5710539e1DB730102",
+      "name": null,
+      "tusd8": "2249000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xa95347A05A6262583677f5c6Fbbf129eFD018182",
+      "name": null,
+      "tusd8": "2210000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xd50a9e7B9f6e4cE334960b22dcAD80362DE57369",
+      "name": "PreAuthVault",
+      "tusd8": "2120000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xBd2C782E7EC480Cd836955d970e3AB595A1A8Cd0",
+      "name": "Keyturn",
+      "tusd8": "2100000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x5E6f3d12AaeB6732840432D19BCc26a35e0F0184",
+      "name": null,
+      "tusd8": "2020000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x25D46883B12b9dA90EB9BADcF3C2baE0249F841a",
+      "name": null,
+      "tusd8": "2001831",
+      "via": "owner()",
+      "owner": "0x333E6F6Af74f3DF1c4e73df041d2d618b5b4AC34",
+      "ownerNonce": 21,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x04fc37e702b0A48464930E94A5eDdCdA91F53c0a",
+      "name": null,
+      "tusd8": "2000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x0F7AcFD2B1a923818B504fDb786CBef8a6054dAa",
+      "name": "AevumGuardVault",
+      "tusd8": "2000000",
+      "via": "owner()",
+      "owner": "0xd86763A1dcC87ee4B7Beeac2E6b019e1a44E6EE0",
+      "ownerNonce": 6,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x3AC0012cB217Ddd2ab8aA86C30631BE824ab1780",
+      "name": null,
+      "tusd8": "2000000",
+      "via": "owner()",
+      "owner": "0x4b3d9ACB02c2c341811ad4C345CFD7e182154ABA",
+      "ownerNonce": 21,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x439D83e38a67198738ACe91E06af1722947bc652",
+      "name": null,
+      "tusd8": "2000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4BB07A6EC2FE62fa3df2A3ED385F1F96a2359541",
+      "name": null,
+      "tusd8": "2000000",
+      "via": "owner()",
+      "owner": "0xFB9E37fA5C8043713ae9d3caeA1CA670520e0Ae5",
+      "ownerNonce": 5,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x5bEeF175ACCE32931f80495B448687108B57D04C",
+      "name": null,
+      "tusd8": "2000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x791Ce35b34Ef42e5FC47915D575B2560B2c7bA23",
+      "name": null,
+      "tusd8": "2000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x7dA3155Bd38ac255E889770AB93A87CA9cFf744c",
+      "name": null,
+      "tusd8": "2000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x80F9f080575703A6d80681ad194245B4dD76E265",
+      "name": "MandatePay",
+      "tusd8": "2000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x919C6D9a51d7D34986e730cbA500CdB5EA751F36",
+      "name": null,
+      "tusd8": "2000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x940DFb22553e4AC94C2ceA65f2cc8b46229C532c",
+      "name": null,
+      "tusd8": "2000000",
+      "via": "owner()",
+      "owner": "0x89AAe5A224381f61AfE5e95a63D886C8f2E21EEF",
+      "ownerNonce": 16,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xA495FE9cA6e35d537FE0C74a2d3995a383BbC0E3",
+      "name": null,
+      "tusd8": "2000000",
+      "via": "owner()",
+      "owner": "0x89AAe5A224381f61AfE5e95a63D886C8f2E21EEF",
+      "ownerNonce": 16,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xda5c50464ADEc71cE4346C77aCB24596541945Bd",
+      "name": null,
+      "tusd8": "2000000",
+      "via": "owner()",
+      "owner": "0x9dB68ebA7c7a4Ecb025497279C98d6D44fef66F0",
+      "ownerNonce": 12,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xe8fc2DC31b8d4c04bF1685e5CF655fDf8af46883",
+      "name": null,
+      "tusd8": "2000000",
+      "via": "owner()",
+      "owner": "0x333E6F6Af74f3DF1c4e73df041d2d618b5b4AC34",
+      "ownerNonce": 21,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xF19979576efa11466F4DBA99c7648f909391Afdd",
+      "name": "PolicyVault",
+      "tusd8": "2000000",
+      "via": "owner()",
+      "owner": "0x373C01055D3278e2f587E16B1Dbd031e73bCCB71",
+      "ownerNonce": 12,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xF5eBc25d0fD1813ecd211bDFcE62e1456C79b8b9",
+      "name": null,
+      "tusd8": "2000000",
+      "via": "owner()",
+      "owner": "0xA14dff765Fce3aC9214d4DAe41BCf36F8e01c1B1",
+      "ownerNonce": 10,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xF66B82e1D8aa5C888A986A08238d90d9D62F30B6",
+      "name": "TIMO Ticket",
+      "tusd8": "2000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xfBF14819a42dA717b779b6A900DDA461CDBDAD70",
+      "name": null,
+      "tusd8": "2000000",
+      "via": "owner()",
+      "owner": "0xcd9282b3aA13a0e89b392af8c95fD7CdcD48a7d1",
+      "ownerNonce": 9,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xfB5a6abfeE06aea4c4544982464F42CB5b714715",
+      "name": null,
+      "tusd8": "1950000",
+      "via": "owner()",
+      "owner": "0x4f1aeD88cAB93F29a337cf3F742327F4de63962a",
+      "ownerNonce": 7,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x2123A93083f6c7bb351296d0aBa33A18caEFC3BE",
+      "name": "AllowanceVault",
+      "tusd8": "1930000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x1044e4547C91061C801a6bDa5a9Df0a46408A5Cd",
+      "name": "JatahVault",
+      "tusd8": "1900000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x2aed2d5EE0aAde062D56cEa71B09A34Ca6B1BB7e",
+      "name": null,
+      "tusd8": "1900000",
+      "via": "owner()",
+      "owner": "0xA13CfD90E96FCD137ac4d53B5Cc69Ea8ac7eac5B",
+      "ownerNonce": 7,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x6AD5470827E371eDcb0344Bb5ea88333fEcb9bF6",
+      "name": "AevumAgentVault",
+      "tusd8": "1900000",
+      "via": "owner()",
+      "owner": "0x3BB9D1372cf5347b925BB6037050eBf956a3fC3f",
+      "ownerNonce": 37,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xD30686E7240F79b93ba89Fb81c0f52631D6E51fc",
+      "name": null,
+      "tusd8": "1900000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4DB9f00De7cE040263b94c688407552A1f4e0200",
+      "name": null,
+      "tusd8": "1899776",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x73B8118b12aC42E4f221390A1c7C4dCb7920605c",
+      "name": null,
+      "tusd8": "1887775",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x36Cf1caB839bf01306E647C56B2e44e7d4a35E6b",
+      "name": "ReviewEscrow",
+      "tusd8": "1860000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x3B8610227B03aaa0B452c95970e24d61EF8604a1",
+      "name": null,
+      "tusd8": "1832231",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xB8ef6dF44a6136665fdbCb5d4C0E1C5C2261A290",
+      "name": null,
+      "tusd8": "1700000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x2f341aAA63c5E1D555b83236327941f05cfbd2eD",
+      "name": null,
+      "tusd8": "1608102",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x3a74A0D0847d3247B20f6782197c71B620ab0a72",
+      "name": "KibbleVault",
+      "tusd8": "1594000",
+      "via": "owner()",
+      "owner": "0xd876044DFE04545EEc7ACB9fEe7865Bb549A0d01",
+      "ownerNonce": 87,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xeD61787d4b2cAAa3E2CCD809031738f316fa2400",
+      "name": "StreamPay",
+      "tusd8": "1559000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x2F0b6847369C4E3f02571B1b44576Eb7d34Ce6f0",
+      "name": null,
+      "tusd8": "1520000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x1ef706C748d715b82734b48dF6919877f6832B5f",
+      "name": null,
+      "tusd8": "1500000",
+      "via": "owner()",
+      "owner": "0xaaEE5e651CcEbc1b5371f547cBAfcce02f7A4ad1",
+      "ownerNonce": 315,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x87d4A1669336882e3355b83f953Ad3B8b944c908",
+      "name": null,
+      "tusd8": "1500000",
+      "via": "owner()",
+      "owner": "0xE4220c4b71877bb94EB173f467ef5c5557017085",
+      "ownerNonce": 14,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x96602432F429c1288f5f0D8B9d0aa45D81A860cD",
+      "name": null,
+      "tusd8": "1500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xc615c8682b1A665C6d3d7aB2128ef83210B414Dc",
+      "name": null,
+      "tusd8": "1500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xd9D7Fc40ACa805174508BA3d82014bC1FAE9f78C",
+      "name": null,
+      "tusd8": "1500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xB8Faa056855Ad06ecE0e5C0812653D52FcBCa417",
+      "name": "Autorail Vault tUSD8",
+      "tusd8": "1451685",
+      "via": "owner()",
+      "owner": "0x23aF45aa18b83a1E07fe3b9DcB3eB5f6A84bD3AC",
+      "ownerNonce": 67,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xb84882e2a0f6201296de347F0ee2fAb140ddf1df",
+      "name": null,
+      "tusd8": "1438500",
+      "via": "owner()",
+      "owner": "0x3F5164002a2d47c9B11c0d1f49557fF83af8800C",
+      "ownerNonce": 49,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x7d19730e3B63EA748A1741BA99A2E94A3D4a6f74",
+      "name": "ClearedBook",
+      "tusd8": "1420000",
+      "via": "owner()",
+      "owner": "0xEDaDfbfe8A02a70990e04a65A6fd9802ADe691bD",
+      "ownerNonce": 28,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x64b6549d64De6B51CC75948932135f9C4203E4AD",
+      "name": null,
+      "tusd8": "1340000",
+      "via": "owner()",
+      "owner": "0xA903d243889f868D39b8C57dE309355F95ee9F11",
+      "ownerNonce": 175,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x212eaf9955E8d816B6D31964e88BFC38AE27ce62",
+      "name": null,
+      "tusd8": "1307000",
+      "via": "owner()",
+      "owner": "0x394A1f6DCd87ae97F1C907c836CE9a83A59BEF4A",
+      "ownerNonce": 16,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xd3938C885348759723E5A8fa032c1cE4800C4562",
+      "name": "QAgentVault",
+      "tusd8": "1300000",
+      "via": "owner()",
+      "owner": "0x4693b78c301c4709432e4F43BCd4d034E7aB4152",
+      "ownerNonce": 37,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x103a6945b079636b7EC00a0172341Ff2C1E8d3bB",
+      "name": null,
+      "tusd8": "1250000",
+      "via": "owner()",
+      "owner": "0xFB1E16be397Bd41fc77eF84126F15e1186f6F178",
+      "ownerNonce": 12,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xa61Fd4bAde04C03A52A40A5A4a6BAdEEc3F5cf26",
+      "name": null,
+      "tusd8": "1250000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xDF302a3aE9cdC558112d844D8D3c6c98C3933365",
+      "name": null,
+      "tusd8": "1220000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x3f9B779DFcF0a893a6920fdB54Ff95B4ee571bC7",
+      "name": null,
+      "tusd8": "1200000",
+      "via": "owner()",
+      "owner": "0xdD88b222fc24e45e30038176B931E8174f468459",
+      "ownerNonce": 10,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x91D4eCac41FECf68d0A97118637B1AFc8d59b278",
+      "name": null,
+      "tusd8": "1200000",
+      "via": "owner()",
+      "owner": "0x9B65BfC911c63834Ab7423dbF78CD908A9b8C326",
+      "ownerNonce": 9,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xbc6dD8c5c9E2a36A55c716339aBfF404b68F4D97",
+      "name": null,
+      "tusd8": "1200000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x9d755e6c7c07276F2f3fC5717cA0019BD075B83a",
+      "name": null,
+      "tusd8": "1111000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x5fC5AD048bB091A8Ba25110791a78D5Fb30ce6Ff",
+      "name": null,
+      "tusd8": "1088200",
+      "via": "owner()",
+      "owner": "0xA903d243889f868D39b8C57dE309355F95ee9F11",
+      "ownerNonce": 175,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x8FE9b1b5f7769daf99737e4924A04e89d13260a1",
+      "name": "TIMO Ticket",
+      "tusd8": "1050000",
+      "via": "owner()",
+      "owner": "0x1845C792565b217D535167ac1DdEaA547430AeDC",
+      "ownerNonce": 18,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x1F6a3Ee5baEaC13EBe778B7AE75E763dd1f99A3D",
+      "name": null,
+      "tusd8": "1011654",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x07c53b7ac7F3BD21127182BeA500dc669cB8992a",
+      "name": null,
+      "tusd8": "1010000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x604d554ad29E4bd52c76BF8BC794e57e777b2529",
+      "name": null,
+      "tusd8": "1006000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x0d93a398De615C92b04961DD042471fea4b7Eac6",
+      "name": "ShieldPoolPoseidon",
+      "tusd8": "1000000",
+      "via": "owner()",
+      "owner": "0x5f8066E6E18f6381a0fF593BB6B1A036c5a69698",
+      "ownerNonce": 30,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x22e3CF5439069D808dB3FbDA773A42AfDc641656",
+      "name": null,
+      "tusd8": "1000000",
+      "via": "owner()",
+      "owner": "0x7dC2F19035404dAECAA2b80d5CBe51B74C7F72F9",
+      "ownerNonce": 7,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x30ca483A0a6F9820Ad1FBC4205A22Ec2365924Ae",
+      "name": null,
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x34027B269Ca33F4322bE58133014817Cb09Bdd85",
+      "name": null,
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x392Eb49B70B8B871571FDCbA2E79aCE370B8f9cB",
+      "name": null,
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4Bca0f1deb795f84CA23F475F3ffE39677a75716",
+      "name": "BountwinEscrow",
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4F7EB8E04b26213aCfb02B19B4334f64f13b73e7",
+      "name": null,
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x548F0B7253EBC78d8CA53E6ed9b15672bC3Ba801",
+      "name": null,
+      "tusd8": "1000000",
+      "via": "owner()",
+      "owner": "0xf9ECFcA506ED6CD452aE257cBEcA1DD93D682d09",
+      "ownerNonce": 5,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x609E4Bdb72AeB06DfF98F4B95CA63c5917f6EeF8",
+      "name": null,
+      "tusd8": "1000000",
+      "via": "owner()",
+      "owner": "0x5F7b51eF1285C0DA46F9F5B3BB5f6160104B8D32",
+      "ownerNonce": 9,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x719F8201debfe9A89Ea8101E669EF193D5E8362a",
+      "name": null,
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x738431a6BC41bF6Ae78584f5b8837c65A7a42dE2",
+      "name": null,
+      "tusd8": "1000000",
+      "via": "owner()",
+      "owner": "0xF3fD32BeAa8f539E7cfCf61eeC4dC3F0C8ea5969",
+      "ownerNonce": 27,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x7E1dff444F3c780BfFbc7115CF4064dB54504469",
+      "name": "AevumEscrowCourt",
+      "tusd8": "1000000",
+      "via": "owner()",
+      "owner": "0x3BB9D1372cf5347b925BB6037050eBf956a3fC3f",
+      "ownerNonce": 37,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x812c046D4D93489fbD955c584CEC8d2b4b0aa97C",
+      "name": null,
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x8f947A92DD0083a653fFbff2ddcca3ef4094D67D",
+      "name": null,
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xbd05DF5E25Acf35B94F3ff1Bb1Fff102e35df33C",
+      "name": null,
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xC469d663aCFF55b1F24ACD616b11C0Bc2e1bFe41",
+      "name": null,
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xcBc8c7E505E61ec3Df4CBADED26d03cdB87Cb7af",
+      "name": null,
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xe0060DAD7b803CB6808b1A62a32e0B8720de2Ed6",
+      "name": null,
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xE55bfb51190EEc49ef28a041120735FBEe34b3CC",
+      "name": null,
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xE6E91d34332406b1f6c17234050B9Ca94d521A20",
+      "name": null,
+      "tusd8": "1000000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xF2FB7fd948e34197509bbfc2B137D317e2c77622",
+      "name": null,
+      "tusd8": "1000000",
+      "via": "owner()",
+      "owner": "0x4F078d339eAa5C446C8dDE7e349D548e1eAbbaB7",
+      "ownerNonce": 14,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x7EEEfC2bD2Cc35C5D7A84b7401Ba314f554E4ed3",
+      "name": null,
+      "tusd8": "999998",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x33B19e2Afd1b0fBB23EB03E1c05884da9c666eaB",
+      "name": null,
+      "tusd8": "999800",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x6755e4405160C9a56C1Ee9402b4064D50Fa01a62",
+      "name": null,
+      "tusd8": "999299",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xBa2623D93B5478c871B44792570Abcd0BB626D75",
+      "name": null,
+      "tusd8": "997314",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x3Bd80e03cCE442f2f39a06D7d6c3Fa88d13033D4",
+      "name": null,
+      "tusd8": "990000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xC6fCA7bEB967BdF79E6a063486e8bD22d7F67E95",
+      "name": null,
+      "tusd8": "990000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xd0AAB20c3528609582f9C202A53796b421AbD909",
+      "name": null,
+      "tusd8": "990000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xAFD45c76Ec3b10d400Fd68B66BF314B3644f927B",
+      "name": null,
+      "tusd8": "988103",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xA01B145A368E58241228B53E275d38AFaffb023D",
+      "name": null,
+      "tusd8": "979000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x9347f5D61ee9c89CC26eF8AcEB9155dE27695d27",
+      "name": null,
+      "tusd8": "977877",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xa0Ce93eB5369d23f43704F41312c95F217Ecb7c1",
+      "name": null,
+      "tusd8": "976000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xd30D72981F2f735fd41e293b37d80F83cbbCC5d9",
+      "name": null,
+      "tusd8": "970000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xb40Ffe6974eE586a1CfE19E24E7Aac1BD6077EF4",
+      "name": null,
+      "tusd8": "960000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x48AE961094A35c56a19CE93639179706441EC8f4",
+      "name": "Stipend",
+      "tusd8": "950000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xB006D1FAad43d6e3E1c6715969b13d98A1b79Fc2",
+      "name": "UserAccount",
+      "tusd8": "900000",
+      "via": "owner()",
+      "owner": "0x37F26bB1717997428F5Ad547585d79e295b2F2e9",
+      "ownerNonce": 68,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x3F02da1FC392c91bCc3B3014480b558249D9c99B",
+      "name": null,
+      "tusd8": "880000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x0E9578a05BEc3D8BB21f0f4F8C00FF54eB3D7B2D",
+      "name": "SpendShield",
+      "tusd8": "860000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xE4Da3144EAa4AAfFAcf400F2d1Ac20153730Fe25",
+      "name": null,
+      "tusd8": "800000",
+      "via": "owner()",
+      "owner": "0x42917572d8b1B7C4d113079Ff40F4a464c204A69",
+      "ownerNonce": 5,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x3b619D330bcF6Fc44173bE569F4eD4fdc6edF0CA",
+      "name": null,
+      "tusd8": "780000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x15Bc8eB8e182B4961ace0F0ebDB2f9eB20AaC629",
+      "name": null,
+      "tusd8": "750000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x238b9Ec92292D89d4b3C9AC7768c24BeC87A4572",
+      "name": null,
+      "tusd8": "750000",
+      "via": "owner()",
+      "owner": "0xA903d243889f868D39b8C57dE309355F95ee9F11",
+      "ownerNonce": 175,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xCFe9F9D24b5bD17109AB82a286d0482b35E4B85c",
+      "name": null,
+      "tusd8": "750000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x13487DF8C92df39E8F71F86Fc2Da9873dBBD68aA",
+      "name": null,
+      "tusd8": "730000",
+      "via": "owner()",
+      "owner": "0x849f989f7374ecf3247F4E2602A8BD7335B763e2",
+      "ownerNonce": 23,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x8FBA7Dd67E294B3ba5cA164748b9f41C03bad13C",
+      "name": "ClearedVault",
+      "tusd8": "700000",
+      "via": "owner()",
+      "owner": "0xEDaDfbfe8A02a70990e04a65A6fd9802ADe691bD",
+      "ownerNonce": 28,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x92Be42e972FEd6838eC512B002debB7cBa75Bb43",
+      "name": null,
+      "tusd8": "700000",
+      "via": "owner()",
+      "owner": "0x3888c0a1D91897dB5E0794c82C6f3b3d1a2dB0B9",
+      "ownerNonce": 7,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xd317FA61F125D3dFB67AB40e86D17C0B6A869770",
+      "name": "AevumPay",
+      "tusd8": "700000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x88f4CceafDF6c90664117CC8E0A3bB3C4C275BBE",
+      "name": null,
+      "tusd8": "690500",
+      "via": "owner()",
+      "owner": "0xcd9282b3aA13a0e89b392af8c95fD7CdcD48a7d1",
+      "ownerNonce": 9,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x21ec605296510FAe5d0e2b399a36032c7F1fAD3d",
+      "name": "PaymentPolicy",
+      "tusd8": "690000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x440aa658b7058Bc95da24366b9dF8cA17C3581E6",
+      "name": null,
+      "tusd8": "680000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x31337c75c93A72b101dBcEf0Bf249AF4cCF8D22f",
+      "name": null,
+      "tusd8": "650000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xbbac11A23fdA2d664f1d6d866724cEa5A7f49A48",
+      "name": null,
+      "tusd8": "650000",
+      "via": "owner()",
+      "owner": "0x9AFe5CeF11fC10756faef213f7A30D9873B5d372",
+      "ownerNonce": 129,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x89668E1BB01d13300cC3416FA2E65c8D8E57812d",
+      "name": null,
+      "tusd8": "644000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x2C6B1E294FE5E5729360aAC73e817800BEB675cf",
+      "name": null,
+      "tusd8": "640000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x79875b095360e9d05cBd7aA953fF7Fba0303D72B",
+      "name": null,
+      "tusd8": "613321",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xF69c84650C0DF4b617d2e85F65924DE8ba78b3FC",
+      "name": null,
+      "tusd8": "600000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xf4DB0afA2782Ba1bAcDe666305e695daeDCE1deA",
+      "name": null,
+      "tusd8": "550000",
+      "via": "owner()",
+      "owner": "0xC31eb75D40fcFFe80467486BEba8b2F6210A2c9d",
+      "ownerNonce": 45,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x03da130aeDC71013F6310167d6D8A6D917E2B139",
+      "name": null,
+      "tusd8": "500000",
+      "via": "owner()",
+      "owner": "0xaaEE5e651CcEbc1b5371f547cBAfcce02f7A4ad1",
+      "ownerNonce": 315,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x09454808fdacb7e0DCF858AA884d3D866B137140",
+      "name": null,
+      "tusd8": "500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x0B9165e8665e76485Ac8Cf48C69E09352A7aE1aA",
+      "name": null,
+      "tusd8": "500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x10925Bdbba3E8B6E29f4a3732113A5803DB9c3e6",
+      "name": null,
+      "tusd8": "500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x171290CcBA179A9B8f89ff408134F09F33Da3C76",
+      "name": null,
+      "tusd8": "500000",
+      "via": "owner()",
+      "owner": "0xaaEE5e651CcEbc1b5371f547cBAfcce02f7A4ad1",
+      "ownerNonce": 315,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x2BBfa0Af42b7e3C35430CAE8606A40360304067e",
+      "name": null,
+      "tusd8": "500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x5335aa5e0923e45D60eD6FB712417EEC53535fB5",
+      "name": null,
+      "tusd8": "500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x626cc0CDFeA414d28CF8804dAD0fbadD31179B0A",
+      "name": null,
+      "tusd8": "500000",
+      "via": "owner()",
+      "owner": "0xE5e31bAB0976A568f009980Ed1da2B6A56D8D898",
+      "ownerNonce": 106,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x655a895477fBb38fB4A7c279cad04A4e218F284b",
+      "name": null,
+      "tusd8": "500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xa1c2Ec201127E49a02A1a8A333C702c7D224Ab9a",
+      "name": null,
+      "tusd8": "500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xa37f27487562a1595768A681Ee21D3e93FFcE05c",
+      "name": "PocketRails",
+      "tusd8": "500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xA66A1B46f0454B0ed098A7f335210105D59cF087",
+      "name": null,
+      "tusd8": "500000",
+      "via": "owner()",
+      "owner": "0xb7CEd4f529D4AD660C0fBCEc2EBc05aD7933564B",
+      "ownerNonce": 1,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xc25762b7Faf8A5ca3063286f441A51762240E1F7",
+      "name": null,
+      "tusd8": "500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xdBAD0Dfe7a9c3723Fa0c3D25Caa972302186F4BF",
+      "name": null,
+      "tusd8": "500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xDf0D3EF4d3E99B813940A5fCF31dc02e21f1dD1A",
+      "name": "CallGuarantee",
+      "tusd8": "500000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xdF9231B897E6BeeDDeB025b334b541912B7b7eB7",
+      "name": null,
+      "tusd8": "500000",
+      "via": "owner()",
+      "owner": "0x951807963fE6E2E57A2BA8aa394116e9e6b75C71",
+      "ownerNonce": 19,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x67f73d1fCdbE4539B8560079B08A6AfDD55Bb53A",
+      "name": null,
+      "tusd8": "499000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x8289B94d31c6067A17c9c45Ff5066194Ef34BA78",
+      "name": "CallGuarantee",
+      "tusd8": "499000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xe271a7af38E6eb1cBAC4BE3D5EFAfa452878066b",
+      "name": null,
+      "tusd8": "499000",
+      "via": "owner()",
+      "owner": "0x5857D41600CA608B83049938A14FA74A415535F1",
+      "ownerNonce": 4,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x82740E26a428aA05932753ADf287BE5bD5Ffb74f",
+      "name": null,
+      "tusd8": "490000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xCFE7D25e4aF4A657aA17D727Aebd6520e275Cfd7",
+      "name": null,
+      "tusd8": "490000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x631b67F29593618CC4Cd19Eb1a5Fd299e1E2FD42",
+      "name": null,
+      "tusd8": "489000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xa9b84Ee7A323B67EfDBC1f289A0bFdCBea57965b",
+      "name": null,
+      "tusd8": "450000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xA683eda291282A45374Bd40934A2FFf0105096f8",
+      "name": null,
+      "tusd8": "425000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x516B4ccB43a7875bD2FDe8eB536BBE9C7E083728",
+      "name": null,
+      "tusd8": "400000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x7d54567d9D40641907B76A6b2fe6cb046e2B40Df",
+      "name": "PocketRails",
+      "tusd8": "400000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x8BeA68022996BA8736beDA05F296d45ABd6a6Eef",
+      "name": "AgentPolicyVault",
+      "tusd8": "400000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xE8Ec4599E43f6d735603e5d7b0d2eB5D49Ec6209",
+      "name": null,
+      "tusd8": "380000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x3438513Ca98021c976D07D4584Ea6742eF2E5B22",
+      "name": null,
+      "tusd8": "350000",
+      "via": "owner()",
+      "owner": "0xEb20E349d5CBDa98AA8EBf1500390b96F7535B6b",
+      "ownerNonce": 22,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xB332eea4bBb9CA78371C63BccB0B5b50C213383E",
+      "name": null,
+      "tusd8": "350000",
+      "via": "owner()",
+      "owner": "0x45C5B3c807Da0f46eD82539924a5EFe0A010ba6f",
+      "ownerNonce": 9,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xa7e10A06D1a333BA7437712833595Fb4aeBfC288",
+      "name": "AllowanceVault",
+      "tusd8": "312500",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x368F6FC3c8f918EBA24e600267781E77399f5348",
+      "name": "Leash",
+      "tusd8": "300000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4782B9a99605aA07DbF60166e71bd3712379c654",
+      "name": null,
+      "tusd8": "300000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x85a151991548874636bBC15e1b18B437B8e23517",
+      "name": null,
+      "tusd8": "300000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xde333fC2330EadB1F2c51BD2CDFD0713D12E2b63",
+      "name": "MandateAccount",
+      "tusd8": "300000",
+      "via": "owner()",
+      "owner": "0xf462E0E9525AEAA4298344F55FB75D41a9d90189",
+      "ownerNonce": 7,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xEAc397A9399CaA53475eB91f9FAE084F68EF9581",
+      "name": null,
+      "tusd8": "300000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xeffa00e1bd88c19534FBF4Edf0c47cbe36f04AF6",
+      "name": null,
+      "tusd8": "300000",
+      "via": "owner()",
+      "owner": "0x597AA27Ba277800a9e5C188fA08398dfF5Eb8644",
+      "ownerNonce": 16,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xc33931b9D236EF2CB9f7A95877998B0B11D34b7C",
+      "name": null,
+      "tusd8": "299548",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xaD814Bb1759B85059547f9ed09CdF26A5343003B",
+      "name": null,
+      "tusd8": "288103",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x8a33919ec8020134D82b32a48EDE321D58982180",
+      "name": "TUSD8Paymaster",
+      "tusd8": "275000",
+      "via": "owner()",
+      "owner": "0xCcAB0f039e658e1cB78c0Ed982460622E55a1E70",
+      "ownerNonce": 48,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xf41aA12e0F4152953e7bAe68a1E562a6CD7967B8",
+      "name": null,
+      "tusd8": "271000",
+      "via": "owner()",
+      "owner": "0x0ED18b8fAC50ee0F8e665a2d6278E6A847fBcA02",
+      "ownerNonce": 8,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x4122869Db62E124ECDc5a958ACe83059F8818cBd",
+      "name": "ImmuneVault",
+      "tusd8": "270000",
+      "via": "owner()",
+      "owner": "0xf73ac10F2890076fB0e4d12884eE4b0cB4A73fD4",
+      "ownerNonce": 36,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x41671638E555a0E78bA7aA6541e3593eDC4D5Dca",
+      "name": null,
+      "tusd8": "250000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x883bC4F7a60aae4C51aF8cb57E43eb2ea6A1B263",
+      "name": null,
+      "tusd8": "250000",
+      "via": "owner()",
+      "owner": "0x0d7616d4CF2310Ccb3dCd5526e36D0649c94cDD3",
+      "ownerNonce": 47,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xBC035C0AfC512062d303806D4f76992327F053F3",
+      "name": null,
+      "tusd8": "250000",
+      "via": "owner()",
+      "owner": "0x71F42fD0d3ec9F941c8dcd0594829E6f361EF65c",
+      "ownerNonce": 13,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xc0bC2ab048dCa250417bEaFf6B68A222a4ae2d1C",
+      "name": null,
+      "tusd8": "250000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xEeDD6affB8D82cF3a7470410d4a9f3704FA82757",
+      "name": null,
+      "tusd8": "250000",
+      "via": "owner()",
+      "owner": "0xd876044DFE04545EEc7ACB9fEe7865Bb549A0d01",
+      "ownerNonce": 87,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xea44B3a2481ceA281B1Cad4fFf631868D2b50cB3",
+      "name": null,
+      "tusd8": "236000",
+      "via": "owner()",
+      "owner": "0xd876044DFE04545EEc7ACB9fEe7865Bb549A0d01",
+      "ownerNonce": 87,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x2337c81805e5bd909C0696e50C2343749dB775A5",
+      "name": null,
+      "tusd8": "230000",
+      "via": "owner()",
+      "owner": "0xf73ac10F2890076fB0e4d12884eE4b0cB4A73fD4",
+      "ownerNonce": 36,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xB1fEf37F01900E0adA9ED96F74d6c2aE0f3b3DEF",
+      "name": null,
+      "tusd8": "220000",
+      "via": "owner()",
+      "owner": "0xdE68a9391600B77E1337aeDd7ECFB86494eC7698",
+      "ownerNonce": 80,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xdB09d34Cf40Ac0cDEEAdAFDe753C8c6bB0548793",
+      "name": "AllowanceAccount",
+      "tusd8": "220000",
+      "via": "owner()",
+      "owner": "0xBDfd16b135A9112A528Db2A301CeF82C8Da7D648",
+      "ownerNonce": 35,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x699d045bb5aCfe677e7B0A44257eb4C9a5C73674",
+      "name": null,
+      "tusd8": "215000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x1439355EAAA9557a909655a145792Aa487122D62",
+      "name": null,
+      "tusd8": "200000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x72a532Ed8dee8E9c8173DE4F7054f89918c72087",
+      "name": null,
+      "tusd8": "200000",
+      "via": "owner()",
+      "owner": "0x998d6F202D1067A76a10209196f17E852b72eaf4",
+      "ownerNonce": 6,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xB0B90911AA24f5a09dd70817069CF219D4483229",
+      "name": "GuardedAccount",
+      "tusd8": "200000",
+      "via": "owner()",
+      "owner": "0xEA3135f7b0a17d812DA28670994B26fD9753C26A",
+      "ownerNonce": 20,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x22feee1148EBC4eC9727060649adF1711d04ECC3",
+      "name": "SeatRelist",
+      "tusd8": "180000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x453ac8bBc326385c8e14B7b8fd267Ef8d1f02e4a",
+      "name": "GuardedAccount",
+      "tusd8": "166000",
+      "via": "owner()",
+      "owner": "0xCcAB0f039e658e1cB78c0Ed982460622E55a1E70",
+      "ownerNonce": 48,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x8f37285Ac224546098d59D0C1A9aF09B8C35126F",
+      "name": null,
+      "tusd8": "160000",
+      "via": "owner()",
+      "owner": "0xE8E91Ee4cdAe6aCaD5c2a069Ad79a1dFA0b9cD07",
+      "ownerNonce": 5,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xadD7E275a42F093a9c05b5919841AD2796C761ef",
+      "name": null,
+      "tusd8": "150000",
+      "via": "owner()",
+      "owner": "0xee2b2f61A71580d6aAE41C421D85b8C54181a5Bc",
+      "ownerNonce": 4,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xbF9FDA37701De0d8d8b9b69cb9A36dd2D2372Bd3",
+      "name": null,
+      "tusd8": "150000",
+      "via": "owner()",
+      "owner": "0xC1E4bd88a98EA76aA7bEe514d3E47895757629F6",
+      "ownerNonce": 6,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x9F2bbc7CB95df0067211158D0d722919e022bf93",
+      "name": null,
+      "tusd8": "145000",
+      "via": "owner()",
+      "owner": "0xd876044DFE04545EEc7ACB9fEe7865Bb549A0d01",
+      "ownerNonce": 87,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x207041a9C025492C2A107343Cf24ED7cba3a0115",
+      "name": null,
+      "tusd8": "133100",
+      "via": "owner()",
+      "owner": "0x6f5aB0EC5755b025978087D45F6c842B61eAD24A",
+      "ownerNonce": 66,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x4484A98deaafB84197FF58E50A709Cfd3330BEEB",
+      "name": null,
+      "tusd8": "120000",
+      "via": "owner()",
+      "owner": "0xC31eb75D40fcFFe80467486BEba8b2F6210A2c9d",
+      "ownerNonce": 45,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xD94b8212C87402ABf527806a360E0aE0bb5735d4",
+      "name": null,
+      "tusd8": "114000",
+      "via": "owner()",
+      "owner": "0xd876044DFE04545EEc7ACB9fEe7865Bb549A0d01",
+      "ownerNonce": 87,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xA3CeCF15F39A9fdfB6317c7DaaF8e35Dea32f2B8",
+      "name": null,
+      "tusd8": "111232",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x9B81f177BBeF03432981f9C41715dc15f5837e14",
+      "name": null,
+      "tusd8": "110000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x1711429be3dF9125453E7A25c9e0C59dB4A59907",
+      "name": null,
+      "tusd8": "105000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x5722b15e763a696F7E927268a03fA8DA3e9e72f4",
+      "name": null,
+      "tusd8": "105000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x04B8154b8DD43dF3a6dab96A982cfa8868874712",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xaaEE5e651CcEbc1b5371f547cBAfcce02f7A4ad1",
+      "ownerNonce": 315,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x06223AD6C8936799a9AC7B981E1D5Db7d08A2aed",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x082990B0F61d455fe1D7b05C17c6D5F75270DFF3",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x08cfC1A474782a9627121cE42a33D76320dC4817",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xbE213deEEf489afDf67842F411472Aa90f8f8D77",
+      "ownerNonce": 22,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x1B742Af57524a30467DD2FF4F2689D51286128DB",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x23dD5B9457F22d575fecb15E918834e77D6961D4",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x3A1C95F8C52584a3937c32eCCc53BB9a63205213",
+      "name": null,
+      "tusd8": "100000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x3b46fab96FC62644F4E3b3b0849E69637e79CeB5",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x5B98915745F4bf6A77997FBF210E1f7559f549bB",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x62b33b59500f9569b3996e51ee9E486eaaA9F788",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xDbFe5c4d0256D2459bB216caB905999Ca41bE349",
+      "ownerNonce": 42,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x69C55160949e1A3F3D343f1d56ea488486Eba5c4",
+      "name": null,
+      "tusd8": "100000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x6aAe15686801824B6a0DFdF2FF67D09C95C0683c",
+      "name": null,
+      "tusd8": "100000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x7E55E84c33a925c21D45CCC600ADD6FAC64FbBCd",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x837E966C0fb32A63f2111Ca2B009613f6Fd31F18",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x8Dde2f17266d903fAA536FF82b2c8243d244ecCc",
+      "name": null,
+      "tusd8": "100000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x9fA8C07B6cf04f87ce1b969DEFb9ebBe56D9D2EA",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xA38A8D54406d417EcFcd884BBA12E18079f74418",
+      "name": "GuardRailVault",
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0x67765b6355fA70f2667Df4A138d8f02c1257Fd14",
+      "ownerNonce": 11,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xa4a27c8FaeAF5d51aC62d0a5f0D369970A29A765",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xaCA6f49D7634F38C65963BBaaCfA88bab439614c",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xAd49f10538e5111cd8FeAc91a365457D43C302F9",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xC3Cd5BEF962C78e5f673386f808046E9812e905e",
+      "name": "WarrantVault",
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0x8BB62baFe74e1Ca18f95BDa5218495DD1ae237eA",
+      "ownerNonce": 31,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xd06bcC42EC9Ce7BD5aedebD4C6d9D870713458e4",
+      "name": null,
+      "tusd8": "100000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xe0930c0895C0877e364Eb78D1F76091Ef59102f8",
+      "name": "SeatRelist",
+      "tusd8": "100000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xE265f5B781DbB8B82691217376bCAAdC9B2113C0",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xeba9689206d93716356b50e8B94B582F619ACA78",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xF7Cbd0ca6c7A7360C9792fE3CE94656a4A01070B",
+      "name": null,
+      "tusd8": "100000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xfE04e6B99874d391e7D2bd0289DeC76D343FB300",
+      "name": null,
+      "tusd8": "100000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x8e89e845CC83e2c83fb8E514e33dC7f5954C5986",
+      "name": null,
+      "tusd8": "99900",
+      "via": "owner()",
+      "owner": "0x41427DC7FfabDBE255eAB0Da6218B9019eba1d20",
+      "ownerNonce": 8,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x0A5Ff6f8026C6cC36558F1FB5ed90cd9f1B9D7a3",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xBDfd16b135A9112A528Db2A301CeF82C8Da7D648",
+      "ownerNonce": 35,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x14b8c956521705bf5E1f187a44c77C3b50726e1f",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x18A2e50C76035583669126dda1C92288975566F1",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x407d8C9aecFcA1f6E2b847f3e601FDAe10464d50",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x50F36febfBa8FC2aF980bD4493FF1138B0e01ED0",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x53A1851c14dE76983Bf5b1D5f1F3fD81B80a03C7",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x5F7c8Be372a36851d55ab30343B7d39a933884fB",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x74e34F8a011EcFEc42Bd39129ff3aBEEa36C2d6C",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x8f1229Ff2572743b209686ce874649656c4222DF",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x92949fFc220b6552365cbF83B79227f9A9FB98c6",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xBA47675bfbd36cA5a814b6193c440b4e2e2cc7Be",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xD57ecCfbE37C39589Bf101b231963ddFD67D2855",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xd7ddBAE290e122a3352Aea59b3e5Ea42e076571A",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xDE5569503A45Ca073e5cD59D1F2BBbde16777483",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xe7251B770cBd1Be2796C82170F260F4cB0c1Cd42",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xed74b6f636047c0d9A50384D80eE4c4289536ee7",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xf6b1fDEd2c94448B153D664397295B1004BfD7C9",
+      "name": null,
+      "tusd8": "90000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x0F4194468ad21e557ce39038785146BD5cF4E2a5",
+      "name": null,
+      "tusd8": "80000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x1E0844D51d04b6170a1b14353Da031c86F4d453D",
+      "name": null,
+      "tusd8": "80000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x326ee3c2aB3ed4c52708aA5Ac786f5966adbAC9E",
+      "name": "TaskEscrow",
+      "tusd8": "80000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x988C7780a9d8912Cbc8603D2Ee2A227c3B4148aA",
+      "name": null,
+      "tusd8": "80000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xBe2e7be053F00BeE829187cDfBf928547bBD0219",
+      "name": null,
+      "tusd8": "80000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xe5030D54d9528e2A00798Dc9842f7636fC6eEDD9",
+      "name": null,
+      "tusd8": "80000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xEa2431009808bcCab3e515E0a0a45072d5d2AD27",
+      "name": null,
+      "tusd8": "80000",
+      "via": "owner()",
+      "owner": "0xFE6729F699Ef2407661FF50Aadd3c0127e606A2F",
+      "ownerNonce": 195,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x16553B26Be191119014E7cA310f9551701eD1cF5",
+      "name": "AllowanceAccount",
+      "tusd8": "70000",
+      "via": "owner()",
+      "owner": "0xBDfd16b135A9112A528Db2A301CeF82C8Da7D648",
+      "ownerNonce": 35,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x1B4ecd08476f2CD15Fea2686255556C35e47D249",
+      "name": null,
+      "tusd8": "70000",
+      "via": "owner()",
+      "owner": "0x3dCe28873Fe151475D01522BA242C0859800d8aE",
+      "ownerNonce": 15,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xf74269212d041589Fe7B2930428012CBcb4f60Dc",
+      "name": null,
+      "tusd8": "70000",
+      "via": "owner()",
+      "owner": "0xEFdB1c7144a36ca1B9F52447617e4880449Dfe14",
+      "ownerNonce": 42,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x16321d887fb0AEf460806e44E066f509cf93bD8B",
+      "name": null,
+      "tusd8": "60000",
+      "via": "owner()",
+      "owner": "0x4829523561F734aeAeBE9f3947053F98Ac8C82D8",
+      "ownerNonce": 15,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x0C728b8FA4e16b6F9A3C88f382209981B5b4B2f4",
+      "name": null,
+      "tusd8": "50000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x104AECB02462A67059d02A224fFD2b458969A786",
+      "name": null,
+      "tusd8": "50000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x34Cc65C6c8b2fc44090c8d5168A89099bD570E93",
+      "name": "MerchantPaywall",
+      "tusd8": "50000",
+      "via": "owner()",
+      "owner": "0xC644D1056AbbC7bE6843d2D5E500ADD8D9505143",
+      "ownerNonce": 17,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x782C5De983Aaf4E27B34ec3DF938dB6e49D96Ba5",
+      "name": null,
+      "tusd8": "50000",
+      "via": "owner()",
+      "owner": "0xE8E91Ee4cdAe6aCaD5c2a069Ad79a1dFA0b9cD07",
+      "ownerNonce": 5,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x7DBE009B0b4FE1de962dbD28BA60f782785CF278",
+      "name": null,
+      "tusd8": "50000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x8Df80bC67E09686C1250a408e8042c0B7A415a0f",
+      "name": null,
+      "tusd8": "50000",
+      "via": "owner()",
+      "owner": "0x925A55c047af596EA98dF5E902E099E0490F16f3",
+      "ownerNonce": 28,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x90F02EaDDdeE9b99D06868792D9792fEC0BdE0d8",
+      "name": null,
+      "tusd8": "50000",
+      "via": "owner()",
+      "owner": "0xC31eb75D40fcFFe80467486BEba8b2F6210A2c9d",
+      "ownerNonce": 45,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x9b3bFF6592b4E3d1c82E506e97af8A3f4E92a842",
+      "name": null,
+      "tusd8": "50000",
+      "via": "owner()",
+      "owner": "0xdb03374034ca16Afe997038266886327d1efd3af",
+      "ownerNonce": 96,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xA1488a7f4F43FCC99470C09474480B9264392662",
+      "name": null,
+      "tusd8": "50000",
+      "via": "owner()",
+      "owner": "0xdb03374034ca16Afe997038266886327d1efd3af",
+      "ownerNonce": 96,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x62ae3cAA2B4aB5B710C59Cb884a107f4F0124625",
+      "name": null,
+      "tusd8": "49000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xFd2b1aEecf62c7D904F2c1dFfee90b17BE1bFFd7",
+      "name": null,
+      "tusd8": "47000",
+      "via": "owner()",
+      "owner": "0x5905c9Dea6Ae52AA0947D8F7F218263889eDfC4E",
+      "ownerNonce": 20,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x01cF8C908eBC6b908E22bCb941eC008BE6D85B7e",
+      "name": "RelayPools",
+      "tusd8": "40000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x1762f60D504C6A15e30563B2aec1CA5745c5Ad86",
+      "name": null,
+      "tusd8": "40000",
+      "via": "owner()",
+      "owner": "0xCDB8793ec57DcdcC432CA083792dE9fb78d46750",
+      "ownerNonce": 18,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xfa36b0c170CB9BD020610350986d27e11B4c2Fc1",
+      "name": null,
+      "tusd8": "40000",
+      "via": "owner()",
+      "owner": "0xdb03374034ca16Afe997038266886327d1efd3af",
+      "ownerNonce": 96,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xa81D0B14D94036C51D7f15e492Ed11637Bd21B13",
+      "name": "MeterPass",
+      "tusd8": "36000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x1f44B96627199Cc4b39FdB806ef26Fc01eadbc96",
+      "name": null,
+      "tusd8": "35000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x68A983D2297691D1a68fcb37bA92831F90E2C729",
+      "name": null,
+      "tusd8": "35000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xE8B20244e0aADEEA50E930E75a8383C8A64b2a14",
+      "name": null,
+      "tusd8": "35000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x005e646E5646BFEF7C4F563867478c3EfFF856dF",
+      "name": null,
+      "tusd8": "30000",
+      "via": "owner()",
+      "owner": "0xdb03374034ca16Afe997038266886327d1efd3af",
+      "ownerNonce": 96,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x16928306E24C32318435334C239677f9Fb572b33",
+      "name": null,
+      "tusd8": "30000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x2649c049603c218deD74fA88c868F6a5a3F784C8",
+      "name": "Earmark",
+      "tusd8": "30000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4093B15d3F1c7a16c6B9f78EcF5A84c2F222D44A",
+      "name": null,
+      "tusd8": "30000",
+      "via": "owner()",
+      "owner": "0x9deF7070074E11a319f4b5D80902eF04b7BeE0EC",
+      "ownerNonce": 4,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x61730C9EfbEe6bD8d367b86e20c3dc501E579Eff",
+      "name": null,
+      "tusd8": "30000",
+      "via": "owner()",
+      "owner": "0xdb03374034ca16Afe997038266886327d1efd3af",
+      "ownerNonce": 96,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x66Eca518ED9aF1c8537Df88406D12a727e7A4e4F",
+      "name": null,
+      "tusd8": "30000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x7e6fdbAD5E29C0186F267241919ECa6ac22ACCf5",
+      "name": null,
+      "tusd8": "30000",
+      "via": "owner()",
+      "owner": "0xdb03374034ca16Afe997038266886327d1efd3af",
+      "ownerNonce": 96,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x8D86d3fEE0c2420192d82716c82bc2e79585d5c9",
+      "name": "AevumPaymentGateway",
+      "tusd8": "30000",
+      "via": "owner()",
+      "owner": "0x7F6f8d310dD5523D2B222c61Bb013c6a80ddB66E",
+      "ownerNonce": 157,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x967B223b6003C94B7A655582E0C29549797da07E",
+      "name": null,
+      "tusd8": "30000",
+      "via": "owner()",
+      "owner": "0xdb03374034ca16Afe997038266886327d1efd3af",
+      "ownerNonce": 96,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xA15c40ccDF582D419b9B0D0f78c21Df8032deE93",
+      "name": null,
+      "tusd8": "30000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xDCa21050E62506B7043713e7F26A958ed2bA9c7a",
+      "name": null,
+      "tusd8": "30000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x2bB50ad7f113E42884b1629db5438F67799E1115",
+      "name": null,
+      "tusd8": "29000",
+      "via": "owner()",
+      "owner": "0x0Aa2b99A91442a81Fa9504aeAd09dCbeEb354544",
+      "ownerNonce": null,
+      "kind": "contract owner (multisig, account or proxy admin)"
+    },
+    {
+      "contract": "0x87648439007fE8b7d156b1BD07b18CAcab50F8aA",
+      "name": null,
+      "tusd8": "24309",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x6e7616a5629C79797a8de73b4C0CD29159C60dc6",
+      "name": null,
+      "tusd8": "21231",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x9FA2771297aE08F994D5516ea62Be1ED02b5Bdd9",
+      "name": null,
+      "tusd8": "20900",
+      "via": "owner()",
+      "owner": "0xBC6f31fB67e832b61E9563cdbCA7B4F37778419f",
+      "ownerNonce": 79,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x155dbfF7a3686647ccB8B90A511eeEB68cC60679",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x174E141be868cf9ae1F798734b208f826381DA54",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x209434EC180BC13f5f7f85dAe02dDCA80326a28F",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x261C22E61F7053267CF5311E3d591268b345E24C",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x290c8D279E60a61C2c8339E36Ee7afeF928c83EC",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x32F1b72762763dBB449FB02a26D71f2B0A476Adc",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x36729FD74d4D5d73269B1a1Bd9287f8F52bF129A",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x3c6cBe115b0826577f6f299e639346075821CD8B",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4caB2c546Ac23562762d8A3921813660920093b2",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4D89b26B06a2DC573B4717B85DC24Aa73313eE9d",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x73296dEC3147736BE4DCA313B6cc2C5b31B99C5e",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x7ef46Fa7b82D6663bcFb9cbb241887994fFFb9d8",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x8DaD0ec5667F774F20c13ac64e3D6885aC19D7e8",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x9A0cFCf8498F8C09Be25E8B5A28771eD3CE7C4B5",
+      "name": null,
+      "tusd8": "20000",
+      "via": "owner()",
+      "owner": "0x5905c9Dea6Ae52AA0947D8F7F218263889eDfC4E",
+      "ownerNonce": 20,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xA92dC48d3E2d3A0DEf15977Cc2dFed5f9c93EFd3",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xB43717cf69b03BBfBbbdf47eC3c830aBd20E9aC0",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xbb3cF617cf2e5A857E86CC1D16E2895CC3b75e77",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xcA2a6Ffbe9D6d7fe03Db83328C732Fae86f63839",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xd7DB026161B86BA669339f1F28c4510d26CdBecE",
+      "name": null,
+      "tusd8": "20000",
+      "via": "owner()",
+      "owner": "0xd876044DFE04545EEc7ACB9fEe7865Bb549A0d01",
+      "ownerNonce": 87,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xE9e86F226f55AEf1f798e26314b083E6f37D0e5D",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xF4379bC5e045F47faB14Fe0bd9A0498313F71f87",
+      "name": "SealedPayouts",
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xF6D98535Fe4a9478B09D1bB975510b705f3CBad7",
+      "name": null,
+      "tusd8": "20000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x6935DC350d790A11FF227841130B9de1642A865a",
+      "name": "AevumPaymentGateway",
+      "tusd8": "17500",
+      "via": "owner()",
+      "owner": "0x7F6f8d310dD5523D2B222c61Bb013c6a80ddB66E",
+      "ownerNonce": 157,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x3dBa57303B65f2e7B69719819374cD020A47f287",
+      "name": null,
+      "tusd8": "16879",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x0e8E15468CAC9d633fB3434A2A61FD82ccff7C54",
+      "name": null,
+      "tusd8": "15000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xEEBF571b76fBD3b08c38f3338488B2c6CD04fDc2",
+      "name": null,
+      "tusd8": "15000",
+      "via": "owner()",
+      "owner": "0x3Cd8ad29Fc4da00930438549b78643cD98fa7C00",
+      "ownerNonce": 35,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xa40CF7cdC3db4e59F06934AA225359dAc47910AF",
+      "name": null,
+      "tusd8": "13397",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x26c8D3B7E403FA20955aB7Fe50fE6881eC99f47F",
+      "name": "AevumPaymentGateway",
+      "tusd8": "12500",
+      "via": "owner()",
+      "owner": "0x7F6f8d310dD5523D2B222c61Bb013c6a80ddB66E",
+      "ownerNonce": 157,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x363da8C670ea2e75DE6aEAD0a26bE6f219037D55",
+      "name": null,
+      "tusd8": "12232",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4a1748e8d010813CA12CA048d0a060f14935a413",
+      "name": null,
+      "tusd8": "12232",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x01EbAd6e6509A654D7EF9560145e488B4da37710",
+      "name": null,
+      "tusd8": "11232",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x2ef838D2552FdCAA806318Ad5e1E557cFcaf9c61",
+      "name": null,
+      "tusd8": "11232",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x62c61EDBbdd21A095C76B46F99788D64C9ed5D1c",
+      "name": null,
+      "tusd8": "11232",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x65F2189905Bd7ea258Dd864e78eb962766a29f88",
+      "name": null,
+      "tusd8": "11232",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x6CB37F7771362e7cCD3B4a09FF97a8df19A99B88",
+      "name": null,
+      "tusd8": "11232",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x950203CBbdc2D06E412F835fa4366776f8D954e2",
+      "name": null,
+      "tusd8": "11232",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x3aCc0CE55B57f1176D650913ab43D7bdA3bFaE23",
+      "name": null,
+      "tusd8": "10000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x9e31C9Dc9c30825E20a3b5e552A3648703Db04c9",
+      "name": null,
+      "tusd8": "10000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xD6866533B8463d7E01A2149e181199ad5Aa2dd7B",
+      "name": null,
+      "tusd8": "10000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x5aE87a52F3110651f886849e21793993D8D390f2",
+      "name": null,
+      "tusd8": "8000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x74a57C4b7D7681EeE2Ed5e1A41daC4F57d7103bc",
+      "name": null,
+      "tusd8": "8000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xFDD30Eb60A5f838f671B50Ca6B2c21D08adA07f3",
+      "name": null,
+      "tusd8": "8000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x312C39A25dc5215F1E5bD834Ad36bfa36796A99C",
+      "name": null,
+      "tusd8": "5000",
+      "via": "owner()",
+      "owner": "0xeFb2d8441a01Ff1260879adf125aBda30F85f9e5",
+      "ownerNonce": 64,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x40F5887B516900e628ff4915b0C138Fb3fb48F7e",
+      "name": null,
+      "tusd8": "5000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4a55778F6D8Ff9c6a0619254451905a38Ad1aB73",
+      "name": null,
+      "tusd8": "5000",
+      "via": "owner()",
+      "owner": "0xeFb2d8441a01Ff1260879adf125aBda30F85f9e5",
+      "ownerNonce": 64,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x4c97d6a052cc2a63b0038a1D5Af7C6b3A288C356",
+      "name": null,
+      "tusd8": "5000",
+      "via": "owner()",
+      "owner": "0xeFb2d8441a01Ff1260879adf125aBda30F85f9e5",
+      "ownerNonce": 64,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x5aC68d7b4c4ede27F380f3f522D5D01E2be497e9",
+      "name": null,
+      "tusd8": "5000",
+      "via": "owner()",
+      "owner": "0xeFb2d8441a01Ff1260879adf125aBda30F85f9e5",
+      "ownerNonce": 64,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x7e881BeceAef930F0a4108cD766BF02C3C5B1834",
+      "name": null,
+      "tusd8": "5000",
+      "via": "owner()",
+      "owner": "0xeFb2d8441a01Ff1260879adf125aBda30F85f9e5",
+      "ownerNonce": 64,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x8272BBc57302e26b42b04aEA810beFf7d2a2dFc1",
+      "name": null,
+      "tusd8": "5000",
+      "via": "owner()",
+      "owner": "0xeFb2d8441a01Ff1260879adf125aBda30F85f9e5",
+      "ownerNonce": 64,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x88FBca247062f848D7Fc61a45b20f43348DfdAAF",
+      "name": null,
+      "tusd8": "5000",
+      "via": "owner()",
+      "owner": "0xeFb2d8441a01Ff1260879adf125aBda30F85f9e5",
+      "ownerNonce": 64,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x9c098cFB08d2e91340030eE8a2fEF5F855d3b706",
+      "name": null,
+      "tusd8": "5000",
+      "via": "owner()",
+      "owner": "0xeFb2d8441a01Ff1260879adf125aBda30F85f9e5",
+      "ownerNonce": 64,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xaffBE247997b071ea76445D240Aa3315513cB213",
+      "name": null,
+      "tusd8": "5000",
+      "via": "owner()",
+      "owner": "0xeFb2d8441a01Ff1260879adf125aBda30F85f9e5",
+      "ownerNonce": 64,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x925bA11E306e23C2d52a48B0E61D07A24CBf6080",
+      "name": null,
+      "tusd8": "4000",
+      "via": "owner()",
+      "owner": "0xAaA631995fF0462F85cF9616ED6bb76AF6bCAaC6",
+      "ownerNonce": 9,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0x766d9f3995949Bc9A00ead7E841838721676c37e",
+      "name": null,
+      "tusd8": "3000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xA2F747fAAC076F34Ef43f1c0d1DB7Df22358EBBC",
+      "name": null,
+      "tusd8": "1000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xb8f3f7d36756C48B5E3c76a28b11177F0106cA2D",
+      "name": null,
+      "tusd8": "1000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xEFd4735BBc9bdC098b9723114Fc3Bb575274E57C",
+      "name": null,
+      "tusd8": "1000",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x1F12969e4a4e9c255d674cd7883B92a8310372D8",
+      "name": null,
+      "tusd8": "200",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x43a78FAF6d903a147dc987b4Ba82A7C891229F9F",
+      "name": null,
+      "tusd8": "110",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x3474B6DA42E26A59B9B914411cf491Ce979bE602",
+      "name": null,
+      "tusd8": "100",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x8435B9701036c280A081f96C516081124c64e631",
+      "name": null,
+      "tusd8": "100",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xcEC46BB0D4A380955d451DBcb3412887924c6Ebf",
+      "name": "SessionVault",
+      "tusd8": "100",
+      "via": "owner()",
+      "owner": "0xB3d77D3058ee580bD28ba9C4b69281424f7eF7F0",
+      "ownerNonce": 537,
+      "kind": "ECDSA owner, public key visible"
+    },
+    {
+      "contract": "0xd99B126e285393045dE17BDE71cEedB6f3131De3",
+      "name": null,
+      "tusd8": "100",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xDba996F4C96DF2fD8084D255195de02456628399",
+      "name": null,
+      "tusd8": "100",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xE94A0e6135F13826aFEF4e15C4bca1C8777c3D65",
+      "name": "PaymentGate",
+      "tusd8": "100",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x45aBf1d8c2c0BE67dfbF0e05CD41E680195d9216",
+      "name": "PaymentGate",
+      "tusd8": "50",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x39D08B09A1737a5b05D83C1D9c5d0506EBB1aB0D",
+      "name": null,
+      "tusd8": "10",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x4dC7189E73C40682A07C13419d3FaA5a4a2519E1",
+      "name": null,
+      "tusd8": "10",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0x83d96651745AB8C4E3f39135425ab674C80f4154",
+      "name": null,
+      "tusd8": "10",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    },
+    {
+      "contract": "0xe3Af4Ce48f6DFb707d50D092127cAD1d4A89a110",
+      "name": null,
+      "tusd8": "10",
+      "via": null,
+      "owner": null,
+      "ownerNonce": null,
+      "kind": "no owner() or admin()"
+    }
+  ]
+}

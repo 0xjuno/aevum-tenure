@@ -64,7 +64,7 @@ function header(run) {
 }
 
 // Screen 1
-function screenList(list, run) {
+function screenList(list, run, scan) {
   const rows = list.rows;
   const exposed = rows.filter((r) => r.publicKeyExposed).length;
   const held = rows.reduce((s, r) => s + BigInt(r.tusd8Held), 0n);
@@ -97,6 +97,7 @@ function screenList(list, run) {
       <div class="tile"><div class="k">Committed or hybrid</div><div class="v">${moving}<small>of ${rows.length}</small></div><div class="s">${open} with no commit</div></div>
     </div>
     <table class="t stack"><thead><tr><th>Vault</th><th>Admin key</th><th>Public key visible</th><th class="r">tUSD8 held</th><th class="r">Still owed</th><th>Ends</th><th>Commit</th><th>Mode</th><th>Changing a payee needs</th></tr></thead><tbody>${body}</tbody></table>
+    ${scan ? `<div class="key" style="margin-top:22px"><b>Aevum testnet today</b> (block ${n0(scan.summary.block)}, ${scan.summary.readAt.slice(0, 10)}): ${n0(scan.summary.exposedOwnerContracts)} of the ${n0(scan.summary.contractHolders)} contracts that hold tUSD8 answer owner() or admin() with a single ECDSA account whose public key is visible. What each owner can do differs per contract; the count is who holds the key. Read by scripts/aevum-scan.ts.</div>` : ""}
     <div class="two" style="margin-top:22px">
       <div class="box"><div class="bt">How the list is built</div><ul>
         <li>An EVM account's public key can be recovered from any transaction it signed, so an admin with nonce above 0 is exposed. The first signed transaction is the evidence.</li>
@@ -389,11 +390,12 @@ async function main() {
   const app = document.getElementById("app");
   try {
     const [run, list] = await Promise.all([load("run"), load("list")]);
-    let tests = null;
+    let tests = null, scan = null;
     try { tests = await load("tests"); } catch { tests = null; }
+    try { scan = await load("scan"); } catch { scan = null; }
     NET = run.network;
     const only = q.get("only");
-    const parts = { list: () => screenList(list, run), race: () => screenRace(run), payroll: () => screenPayroll(run), how: () => screenHow(run, tests) };
+    const parts = { list: () => screenList(list, run, scan), race: () => screenRace(run), payroll: () => screenPayroll(run), how: () => screenHow(run, tests) };
     const body = only && parts[only] ? parts[only]() : Object.values(parts).map((f) => f()).join("");
     app.innerHTML = header(run) + `<main class="wrap">${body}
       <div class="foot">Data: ${esc(run.network)} run, ${run.steps.length} transactions, read from the result file written by scripts/demo.ts and from the chain by scripts/exposure.ts.</div></main>`;

@@ -15,4 +15,8 @@ const run = JSON.parse(readFileSync(given ? given : root("results", runFile), "u
 const list = JSON.parse(readFileSync(root("results", listFile), "utf8"));
 writeJson(root("dashboard", "data", "run.json"), run);
 writeJson(root("dashboard", "data", "list.json"), list);
+try {
+  const scan = JSON.parse(readFileSync(root("results", "aevum-scan-44005.json"), "utf8"));
+  writeJson(root("dashboard", "data", "scan.json"), { summary: scan.summary });
+} catch { /* scan optional */ }
 console.log(`dashboard/data <- ${runFile}, ${listFile}`);
