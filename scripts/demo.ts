@@ -125,6 +125,22 @@ async function main() {
   await payDue(run, vB, "agent pays vault B month 3");
   scene(3, from);
 
+  // Stable keys for the dashboard (labels are for people, keys for code).
+  const KEYS: [RegExp, string][] = [
+    [/^schedule (\d) added/, "schedule$1"], [/^agent session issued/, "session"], [/^vault B schedule/, "scheduleB"],
+    [/^vault B agent session/, "sessionB"], [/^agent pays month (\d)/, "pay$1"], [/^agent pays vault B month (\d)/, "payB$1"],
+    [/^employer commits/, "commitE"], [/^stand-in \(same ECDSA key\) commits/, "commitS"], [/^stand-in tries to register at once/, "regNow"],
+    [/^stand-in changes payee 0 with ECDSA alone$/, "queue"], [/^stand-in tries again/, "regLater"], [/^employer registers/, "regE"],
+    [/^employer turns on the hybrid policy/, "policy"], [/^stand-in changes payee 0 with ECDSA alone again/, "ecdsaAgain"],
+    [/^stand-in executes its queued/, "execQ"],
+  ];
+  for (const st of run.steps) {
+    for (const [re, k] of KEYS) {
+      const m = st.label.match(re);
+      if (m) { (st as Step & { key?: string }).key = k.replace("$1", m[1] ?? ""); break; }
+    }
+  }
+
   // Checks written into the result file.
   const endBal = await balA();
   const paidA = run.steps.filter((s) => s.actor === "agent").flatMap((s) => s.events).filter((e) => e.name === "Paid" && (e.address as string).toLowerCase() === vA.toLowerCase());
