@@ -25,7 +25,7 @@ export function verifierInitCode(): Hex {
 }
 
 // Our own salt, so the deployment is ours and not the existing salt-0 copy at 0x3066...
-export const TENURE_SALT = keccak256(toHex("tenure.verifier.mldsa65.v3"));
+export const TENURE_SALT = keccak256(toHex("payroll-key-migration.verifier.mldsa65.v3"));
 
 export function predictVerifier(deployer: Hex, salt: Hex = TENURE_SALT): Hex {
   return getContractAddress({ opcode: "CREATE2", from: deployer, salt, bytecode: verifierInitCode() });

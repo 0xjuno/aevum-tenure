@@ -1,5 +1,7 @@
 // Tenure dashboard: four screens from one demo run (data/run.json) and the migration list (data/list.json).
 // No build step. Diagrams are drawn at the box's real pixel width and redrawn on resize.
+import { BRAND } from "./brand.js";
+import { p1, p2, p3 } from "./product.js";
 const EXPLORER = "https://explorer-test.qday.info";
 const q = new URLSearchParams(location.search);
 const DATA = q.get("data") || "data";
@@ -54,12 +56,12 @@ function header(run) {
   const net = run.network === "testnet" ? `QDay Aevum testnet, chain ${run.chainId}` : `Local copy of Aevum, chain ${run.chainId} (rehearsal)`;
   return `
   <div class="top"><div class="wrap">
-    <div class="logo">T</div>
-    <div><div class="brand">Tenure</div><div class="def">Move a running payroll's admin key from ECDSA to hybrid ML-DSA-65 without stopping pay.</div></div>
+    <div class="logo">${esc(BRAND.initial)}</div>
+    <div><div class="brand">${esc(BRAND.name)}</div><div class="def">${esc(BRAND.line)}</div></div>
     <div class="chips"><span class="chip">Payroll and Vesting</span><span class="chip">${esc(net)}</span><span class="chip">Run ${when} UTC</span></div>
   </div></div>
   <nav class="nav"><div class="wrap">
-    <a href="#list">1 Migration list</a><a href="#race">2 Commit race</a><a href="#payroll">3 Payroll</a><a href="#how">4 How it works and evidence</a>
+    <a href="#product">Product</a><a href="#race">Commit race on chain</a><a href="#payroll">Pay on one time axis</a><a href="#how">How it works and evidence</a>
   </div></nav>`;
 }
 
@@ -91,10 +93,10 @@ function screenList(list, run, scan) {
     <h2 class="concl">${exposed} of ${rows.length} payroll admin keys have a visible public key. ${moving} ${moving === 1 ? "is" : "are"} migrating or hybrid; ${open} ${open === 1 ? "has" : "have"} no commit and ${open === 1 ? "is" : "are"} flagged.</h2>
     <p class="lead">Read from the chain: each vault's admin, whether that key has ever signed, what it still controls, and what signature a payee change needs today.</p>
     <div class="tiles">
-      <div class="tile"><div class="k">Admin keys with a visible public key</div><div class="v">${exposed}<small>of ${rows.length}</small></div><div class="s">Every signed transaction reveals it</div></div>
+      <div class="tile"><div class="k">Admin keys with a visible public key</div><div class="v">${exposed} <small>of ${rows.length}</small></div><div class="s">Every signed transaction reveals it</div></div>
       <div class="tile"><div class="k">tUSD8 those keys control</div><div class="v">${t8(held)}</div><div class="s">Held in the vaults now</div></div>
       <div class="tile"><div class="k">Still owed to contractors</div><div class="v">${t8(owed)}</div><div class="s">Up to ${months} more monthly payments</div></div>
-      <div class="tile"><div class="k">Committed or hybrid</div><div class="v">${moving}<small>of ${rows.length}</small></div><div class="s">${open} with no commit</div></div>
+      <div class="tile"><div class="k">Committed or hybrid</div><div class="v">${moving} <small>of ${rows.length}</small></div><div class="s">${open} with no commit</div></div>
     </div>
     <table class="t stack"><thead><tr><th>Vault</th><th>Admin key</th><th>Public key visible</th><th class="r">tUSD8 held</th><th class="r">Still owed</th><th>Ends</th><th>Commit</th><th>Mode</th><th>Changing a payee needs</th></tr></thead><tbody>${body}</tbody></table>
     ${scan ? `<div class="key" style="margin-top:22px"><b>Aevum testnet today</b> (block ${n0(scan.summary.block)}, ${scan.summary.readAt.slice(0, 10)}): ${n0(scan.summary.exposedOwnerContracts)} of the ${n0(scan.summary.contractHolders)} contracts that hold tUSD8 answer owner() or admin() with a single ECDSA account whose public key is visible. What each owner can do differs per contract; the count is who holds the key. Read by scripts/aevum-scan.ts.</div>` : ""}
@@ -141,7 +143,7 @@ function raceRows(run, S) {
     ["queue", "Stand-in", "act(CHANGE_PAYEE) with ECDSA alone", [k.queue.time, eta, `waits ${eta - k.queue.time} s`]],
     ["regLater", "Stand-in", "registerPQCCredential after its own lock", null],
     ["regE", "Employer", "registerPQCCredential(reveal, ML-DSA-65 proof), sent by a relayer", null],
-    ["hybridAct", "Employer", "act(CHANGE_PAYEE contractor 3) with ECDSA + ML-DSA-65", null],
+    ["hybridAct", "Employer", "actHybrid(CHANGE_PAYEE contractor 3), both signatures, sent by a relayer", null],
     ["ecdsaAgain", "Stand-in", "act(CHANGE_PAYEE) with ECDSA alone", null],
     ["pauseRefused", "Stand-in", "act(PAUSE) with ECDSA alone", null],
     ["execQ", "Stand-in", "executeQueued(payee change)", null],
@@ -173,7 +175,7 @@ function screenRace(run) {
     ["2", "Commit to the hash of a new ML-DSA-65 key", "commitPQCCredential", k.commitE, "ECDSA"],
     ["3", "Wait out the time lock", "30 days (demo 60 s)", null, ""],
     ["4", "Register: reveal the key and prove possession; the hybrid policy is on from this transaction", "registerPQCCredential (anyone may submit it)", k.regE, "ML-DSA-65 proof"],
-    ["5", "Every admin action now needs both signatures", "act(action, publicKey, sig)", k.hybridAct, "ECDSA + ML-DSA-65"],
+    ["5", "Every admin action now needs both signatures; anyone may submit them", "actHybrid(action, {publicKey, sig, deadline, ecdsaSig})", k.hybridAct, "ECDSA + ML-DSA-65"],
     ["6", "Later: rotate or revoke the credential", "rotatePQCCredential, revokePQCCredential", null, "both keys"],
   ].map(([n, what, fn, s, sig]) => `
     <div class="ostep"><div class="on">${n}</div><div class="ob"><div class="ow">${what}</div>
@@ -181,7 +183,7 @@ function screenRace(run) {
       <div class="sub">${s ? `${tx(s.hash, 6, 4)}${Number(s.gasUsed) > 1e6 ? `, ${n0(s.gasUsed)} gas` : ""}` : n === "6" ? "In tests: rotate, then the old key is refused; revoke freezes until a new commit registers" : "Payments continue (screen 3)"}${sig ? ` <span class="tag ${sig === "ECDSA" ? "ecdsa" : sig === "both keys" ? "hyb" : "hyb"}">${sig}</span>` : ""}</div></div></div>`).join("");
   return `
   <section class="screen" id="race">
-    ${head("race", 2, "Commit race", [["Innovation and originality", 20], ["Safety, trust and control", 15], ["Demo", 10]])}
+    ${head("race", "E1", "Commit race, on chain", [["Innovation and originality", 20], ["Safety, trust and control", 15], ["Demo", 10]])}
     <h2 class="concl">The stand-in signed with the same ECDSA key as the employer and still lost: the older commit won, two registration attempts were refused on chain, and the queued payee change died.</h2>
     <p class="lead">The stand-in plays whoever derives the employer's ECDSA key after Q-Day. ECDSA cannot tell the two apart; the order of commits can.</p>
     <h3>On chain, in order <span class="hint">time from the employer's commit; 60 s here stands for 30 days</span></h3>
@@ -195,7 +197,7 @@ function screenRace(run) {
         <div class="order">${order}</div>
       </div>
       <div>
-        <div class="key" style="margin-top:0"><b>Rule:</b> the earliest live commit of an account wins. A commit can be registered only after its time lock and within its reveal window, with an ML-DSA-65 signature by the committed key over a digest bound to that commit. Anyone may submit it, so the owner never depends on its exposed account to land it, and the hybrid policy is on from that transaction. While a commit waits, ECDSA-only changes to where money goes are queued for longer than the commit can live and die at registration.</div>
+        <div class="key" style="margin-top:0"><b>Rule:</b> the earliest live commit of an account wins. A commit can be registered only after its time lock and within its reveal window, with an ML-DSA-65 signature by the committed key over a digest bound to that commit. Anyone may submit it, and the hybrid policy is on from that transaction. After that every admin action carries both signatures and a deadline and can also be submitted by anyone, so the holder of the old key can neither censor the owner nor hold a signed action back for later. While a commit waits, ECDSA-only changes to where money goes are queued for longer than the commit can live and die at registration.</div>
         <div class="box"><div class="bt">Verification cost on Aevum</div><ul>
           <li>Registration with its ML-DSA-65 check: ${n0(k.regE.gasUsed)} gas. A hybrid admin action: ${n0(k.hybridAct.gasUsed)} gas, about ${(Number(k.hybridAct.gasUsed) / 1e9).toFixed(4)} tQDAY at 1 gwei.</li>
           <li>Verifier ${ad(dep.verifier.address)}: eth-act/ml-dsa-fv v3, ${n0(dep.verifier.bytes)} bytes, identical to the upstream file.</li></ul></div>
@@ -203,7 +205,7 @@ function screenRace(run) {
           <li>The commit has to exist before the ECDSA key is broken.</li>
           <li>If the employer misses its own reveal window, a later commit can register (test_limit_ownerMissesRevealWindow).</li>
           <li>While a commit waits, the ECDSA holder can pause pay or issue a session (the owner can undo both at once); neither can send money anywhere new.</li>
-          <li>After migration, admin transactions still come from the ECDSA account, so its holder could delay them; it cannot move money or stop pay.</li></ul></div>
+          <li>A pause slipped in just before registration stays until the owner undoes it with both signatures, which any relayer can submit.</li></ul></div>
       </div>
     </div>
   </section>`;
@@ -225,10 +227,14 @@ function screenPayroll(run) {
   const end = S + (months + 0.45) * P;
   const x = (t) => (((t - A0) / (end - A0)) * 100).toFixed(2);
   const payees = dep.vaults.A.payees;
+  const changes = run.steps.flatMap((s) => s.events.filter((e) => e.name === "PayeeChanged" && e.address.toLowerCase() === vA).map((e) => ({ s, e })));
   const lane = (i) => {
     const marks = paid.filter(({ e }) => Number(e.args.scheduleId) === i).map(({ s, e }) =>
       `<i class="pm" style="left:${x(s.time)}%" title="month ${e.args.periodIndex}"></i><span class="pl" style="left:${x(s.time)}%">${t8(e.args.amount)}</span>`).join("");
-    return `<div class="plane"><div class="pn">Payee ${i + 1} <span class="mono sub">${short(payees[i], 6, 4)}</span></div><div class="pk">${marks}</div></div>`;
+    const ch = changes.filter(({ e }) => Number(e.args.id) === i);
+    const chMarks = ch.map(({ s }) => `<i class="pc" style="left:${x(s.time)}%"></i><span class="pcl" style="left:${x(s.time)}%">new address, both signatures</span>`).join("");
+    const name = ch.length ? `${short(payees[i], 6, 4)} → ${short(ch[ch.length - 1].e.args.newPayee, 6, 4)}` : short(payees[i], 6, 4);
+    return `<div class="plane"><div class="pn">Payee ${i + 1} <span class="mono sub">${name}</span></div><div class="pk">${marks}${chMarks}</div></div>`;
   };
   const band = (a, b, cls, label) => `<div class="band ${cls}" style="left:${x(a)}%;width:${(x(b) - x(a)).toFixed(2)}%"><span>${label}</span></div>`;
   const tc = k.commitE.time, tr = k.regE.time;
@@ -244,11 +250,11 @@ function screenPayroll(run) {
   const capA = dep.vaults.A.perMonth.reduce((s, v) => s + BigInt(v), 0n);
   return `
   <section class="screen" id="payroll">
-    ${head("payroll", 3, "Payroll", [["User experience", 15], ["Real-world use", 15], ["Technical quality", 15]])}
+    ${head("payroll", "E2", "Pay on one time axis", [["User experience", 15], ["Real-world use", 15], ["Technical quality", 15]])}
     <h2 class="concl">Pay never stopped: months 0 to ${months - 1} were paid on time while the admin key migrated, and the vault balance moved only by those payments.</h2>
     <p class="lead">The payroll agent holds only a session key. Migration changes who may redirect money, not whether the scheduled money flows.</p>
     <div class="tiles">
-      <div class="tile"><div class="k">Months paid on time</div><div class="v">${c.monthsPaidA}<small>of ${months}</small></div><div class="s">${c.paymentsA} transfers to 3 contractors</div></div>
+      <div class="tile"><div class="k">Months paid on time</div><div class="v">${c.monthsPaidA} <small>of ${months}</small></div><div class="s">${c.paymentsA} transfers to 3 contractors</div></div>
       <div class="tile"><div class="k">tUSD8 moved by migration txs</div><div class="v">${c.tusd8TransfersInMigrationTxs}</div><div class="s">Across ${migr.length} admin and stand-in txs</div></div>
       <div class="tile"><div class="k">Vault A balance</div><div class="v" style="font-size:22px">${t8(c.vaultA.startBalance)} → ${t8(c.vaultA.endBalance)}</div><div class="s">Down by exactly the ${t8(c.vaultA.paidByAgent)} paid</div></div>
       <div class="tile"><div class="k">Payee 1 address</div><div class="v" style="font-size:22px">${c.payee0Unchanged ? "Unchanged" : "Changed"}</div><div class="s">The stand-in's payee changes and pause all failed</div></div>
@@ -284,7 +290,7 @@ function screenHow(run, tests) {
   const grade = [
     ["Pay a due month", "Agent session key", "Agent session key", "Agent session key"],
     ["Issue or revoke a session, pause, unpause", "ECDSA, at once", "ECDSA, at once", "ECDSA + ML-DSA-65"],
-    ["Change payee, amount or length; add schedule; claw back; set treasury", "ECDSA, at once", "ECDSA is queued 120 s+ (60 days) and dies at registration", "ECDSA + ML-DSA-65"],
+    ["Change payee, amount or length; add schedule; claw back; set treasury", "ECDSA, at once", "ECDSA is queued 60 days and 1 s (demo 121 s) and dies at registration", "ECDSA + ML-DSA-65"],
     ["Register the committed key", "", "Anyone submits; ML-DSA-65 proof", ""],
     ["Rotate the credential", "", "", "Old and new key"],
     ["Revoke the credential", "", "", "Hybrid; places the next commit in the same tx; frozen until it registers"],
@@ -299,7 +305,7 @@ function screenHow(run, tests) {
   const T = dep.time;
   const timeRows = [
     ["One month (pay period)", "30 days", `${T.period} s`], ["Time lock after a commit", "30 days", `${T.timelock} s`],
-    ["Reveal window after the lock", "30 days", `${T.reveal} s`], ["ECDSA-only route change wait", "60 days", `${Number(T.timelock) + Number(T.reveal)} s`],
+    ["Reveal window after the lock", "30 days", `${T.reveal} s`], ["ECDSA-only route change wait", "60 days and 1 s", `${Number(T.timelock) + Number(T.reveal) + 1} s`],
     ["Schedule length", "48 months", `${T.months} min`],
   ].map((r) => `<tr><td data-h="Value">${r[0]}</td><td data-h="Production">${r[1]}</td><td data-h="This demo" class="mono">${r[2]}</td></tr>`).join("");
   const crits = [
@@ -314,7 +320,7 @@ function screenHow(run, tests) {
   const tt = tests || {};
   return `
   <section class="screen" id="how">
-    ${head("how", 4, "How it works and evidence", [["Documentation", 10], ["Technical quality and platform integration", 15]])}
+    ${head("how", "E3", "How it works and evidence", [["Documentation", 10], ["Technical quality and platform integration", 15]])}
     <h2 class="concl">Two contracts and one unmodified ML-DSA-65 verifier. The employer's transactions stay ECDSA-signed; after registration every admin action also carries an ML-DSA-65 signature that the chain checks.</h2>
     <div class="diagram" id="arch"></div>
     <div class="two" style="margin-top:6px">
@@ -367,19 +373,24 @@ function drawArch(el, run) {
       <text x="${X(c) + bw - 14}" y="${Y(r) + 24}" font-size="11.5" fill="#6b7280" text-anchor="end" class="m">${a}</text>
       ${lines.map((l, i) => `<text x="${X(c) + 14}" y="${Y(r) + 50 + i * 19}" font-size="12.5" fill="#374151">${esc(l)}</text>`).join("")}</g>`;
   };
+  // Arrow heads are drawn as triangles (no SVG markers), so the diagram survives the Figma import unchanged.
+  const head = (x, y, ang) => {
+    const c = Math.cos(ang), s = Math.sin(ang), L = 8, W2 = 4;
+    const p = (dx, dy) => `${(x + dx * c - dy * s).toFixed(1)},${(y + dx * s + dy * c).toFixed(1)}`;
+    return `<path d="M ${p(0, 0)} L ${p(-L, -W2)} L ${p(-L, W2)} Z" fill="#4b5563"/>`;
+  };
   const arrow = (x1, y1, x2, y2, label, lx, ly, anchor = "middle") => `
-    <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#4b5563" stroke-width="1.4" marker-end="url(#ah)"/>
+    <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#4b5563" stroke-width="1.4"/>${head(x2, y2, Math.atan2(y2 - y1, x2 - x1))}
     <text x="${lx}" y="${ly}" font-size="11.5" fill="#374151" text-anchor="${anchor}">${esc(label)}</text>`;
   const midY0 = Y(0) + bh / 2, midY1 = Y(1) + bh / 2;
   const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-    <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4b5563"/></marker></defs>
     ${arrow(X(0) + bw, midY0 - 10, X(1) - 2, midY0 - 10, "commit, then register", X(0) + bw + gap / 2, midY0 - 30)}
     <text x="${X(0) + bw + gap / 2}" y="${midY0 - 17}" font-size="11.5" fill="#374151" text-anchor="middle">(anyone may submit)</text>
     ${arrow(X(1) + bw, midY0, X(2) - 2, midY0, "pk, sig, digest", X(1) + bw + gap / 2, midY0 - 10)}
     <text x="${X(1) + bw + gap / 2}" y="${midY0 + 18}" font-size="11.5" fill="#374151" text-anchor="middle">1 if the signature is valid</text>
     ${arrow(X(1) + bw / 2, Y(1) - 2 + 0, X(1) + bw / 2, Y(0) + bh + 2, "", 0, 0)}
     <text x="${X(1) + bw / 2 + 10}" y="${Y(0) + bh + rowGap / 2 - 4}" font-size="11.5" fill="#374151">modeOf, verifyHybrid(action)</text>
-    <path d="M ${X(0) + bw * 0.62} ${Y(0) + bh} C ${X(0) + bw * 0.62} ${Y(0) + bh + 40}, ${X(1) - 40} ${midY1 - 26}, ${X(1) - 2} ${midY1 - 26}" fill="none" stroke="#4b5563" stroke-width="1.4" marker-end="url(#ah)"/>
+    <path d="M ${X(0) + bw * 0.62} ${Y(0) + bh} C ${X(0) + bw * 0.62} ${Y(0) + bh + 40}, ${X(1) - 40} ${midY1 - 26}, ${X(1) - 2} ${midY1 - 26}" fill="none" stroke="#4b5563" stroke-width="1.4"/>${head(X(1) - 2, midY1 - 26, 0)}
     <text x="${X(0) + bw * 0.62 - 8}" y="${Y(0) + bh + 30}" font-size="11.5" fill="#374151" text-anchor="end">act(action, pk, sig)</text>
     ${arrow(X(0) + bw, midY1 + 14, X(1) - 2, midY1 + 14, "pay(ids)", X(0) + bw + gap / 2, midY1 + 6)}
     ${arrow(X(1) + bw, midY1, X(2) - 2, midY1, "transfer", X(1) + bw + gap / 2, midY1 - 8)}
@@ -397,8 +408,18 @@ async function main() {
     try { scan = await load("scan"); } catch { scan = null; }
     NET = run.network;
     const only = q.get("only");
-    const parts = { list: () => screenList(list, run, scan), race: () => screenRace(run), payroll: () => screenPayroll(run), how: () => screenHow(run, tests) };
-    const body = only && parts[only] ? parts[only]() : Object.values(parts).map((f) => f()).join("");
+    const phones = { p1: () => p1(list, run, scan), p2: () => p2(run), p3: () => p3(run) };
+    if (only && phones[only]) {
+      document.body.style.background = "#f2f4f6";
+      app.innerHTML = phones[only]().replace('class="phone"', 'class="phone solo"');
+      window.__tenure = { ready: true };
+      return;
+    }
+    const parts = { race: () => screenRace(run), payroll: () => screenPayroll(run), how: () => screenHow(run, tests) };
+    const product = `<div id="product" class="section-title">Product<b>What the employer sees</b></div>
+      <div class="products">${p1(list, run, scan)}${p2(run)}${p3(run)}</div>
+      <div id="evidence" class="section-title">Evidence<b>Every step on chain, and how it works</b></div>`;
+    const body = only && parts[only] ? parts[only]() : product + Object.values(parts).map((f) => f()).join("");
     app.innerHTML = header(run) + `<main class="wrap">${body}
       <div class="foot">Data: ${esc(run.network)} run, ${run.steps.length} transactions, read from the result file written by scripts/demo.ts and from the chain by scripts/exposure.ts.</div></main>`;
     const arch = document.getElementById("arch");

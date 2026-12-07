@@ -52,6 +52,7 @@ export async function migrationList(pub: PublicClient, network: string, auth: He
     const acct = await read<{ credential: Hex; registeredAt: bigint }>(pub, auth, AUTH().abi, "accountOf", [admin]);
     const exposed = nonce > 0;
     const pending = Number(await read<bigint>(pub, v, VAULT().abi, "pendingQueued"));
+    const paused = await read<boolean>(pub, v, VAULT().abi, "paused");
     const liveIdx = live === 2n ** 256n - 1n ? null : Number(live);
     let commitDeadline: number | null = null;
     if (liveIdx !== null) {
@@ -65,12 +66,13 @@ export async function migrationList(pub: PublicClient, network: string, auth: He
     else if (mode === "LEGACY_GUARDED" && pending > 0) risk = `${pending} ECDSA-only route change(s) queued: register before the commit expires and they die`;
     else if (mode === "LEGACY_GUARDED") risk = "register before the commit expires";
     else if (mode === "FROZEN") risk = "frozen: register the next commit";
+    if (paused) risk = (risk ? risk + "; " : "") + (mode === "HYBRID" ? "paused: unpause with both signatures (relayable)" : "paused");
     rows.push({
       vault: v, admin, publicKeyExposed: exposed, adminNonce: nonce, exposureEvidenceTx: exposed ? await firstTx(admin, network) : null,
       tusd8Held: held, stillOwed: owed, monthsLeft, scheduleEnds: Number(end), secondsToEnd: end > now ? Number(end - now) : 0,
       commits: Number(commits), liveCommit: liveIdx, commitDeadline, pendingQueuedChanges: pending,
       credentialRegistered: acct.credential !== "0x0000000000000000000000000000000000000000000000000000000000000000",
-      mode, routeChangeNeeds: NEED[mode],
+      mode, paused, routeChangeNeeds: NEED[mode],
       risk,
     });
   }

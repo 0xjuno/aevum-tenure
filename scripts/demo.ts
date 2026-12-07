@@ -67,14 +67,14 @@ async function main() {
   const expires = S + BigInt(months + 1) * period;
   for (let i = 0; i < 3; i++) {
     await run.send(`schedule ${i} added (ECDSA)`, "employer", vA, A, "act",
-      [action(Kind.ADD_SCHEDULE, { a: addr(roles.payees[i]), b: PAY_A[i], c: S, d: months }), "0x", "0x"], GAS.small);
+      [action(Kind.ADD_SCHEDULE, { a: addr(roles.payees[i]), b: PAY_A[i], c: S, d: months })], GAS.small);
   }
   await run.send("agent session issued (ECDSA)", "employer", vA, A, "act",
-    [action(Kind.ISSUE_SESSION, { a: addr(roles.agent), b: PAY_A.reduce((s, x) => s + x, 0n), c: expires }), "0x", "0x"], GAS.small);
+    [action(Kind.ISSUE_SESSION, { a: addr(roles.agent), b: PAY_A.reduce((s, x) => s + x, 0n), c: expires })], GAS.small);
   await run.send("vault B schedule added (ECDSA, no commit)", "ownerB", vB, A, "act",
-    [action(Kind.ADD_SCHEDULE, { a: PAYEE_B, b: PAY_B[0], c: S, d: months }), "0x", "0x"], GAS.small);
+    [action(Kind.ADD_SCHEDULE, { a: PAYEE_B, b: PAY_B[0], c: S, d: months })], GAS.small);
   await run.send("vault B agent session (ECDSA)", "ownerB", vB, A, "act",
-    [action(Kind.ISSUE_SESSION, { a: addr(roles.agent), b: PAY_B[0], c: expires }), "0x", "0x"], GAS.small);
+    [action(Kind.ISSUE_SESSION, { a: addr(roles.agent), b: PAY_B[0], c: expires })], GAS.small);
   await waitUntil(S + 2n);
   await payDue(run, vA, "agent pays month 0 (3 transfers)");
   await payDue(run, vB, "agent pays vault B month 0");
@@ -100,7 +100,7 @@ async function main() {
   const sPop = signDigest(await read<Hex>(pub, auth, U, "registrationDigest", [employer, sPkHash, sCommit, sEpoch]), sk.secretKey);
   await run.send("stand-in tries to register at once", "standin", auth, U, "registerPQCCredential", [employer, sIndex, toHex(sk.publicKey), sSalt, sPop], GAS.hybrid, "expected: TimelockActive");
   const steal = action(Kind.CHANGE_PAYEE, { id: 0n, a: addr(roles.funder) });
-  const queued = await run.send("stand-in changes payee 0 with ECDSA alone", "standin", vA, A, "act", [steal, "0x", "0x"], GAS.small, "expected: queued, not applied");
+  const queued = await run.send("stand-in changes payee 0 with ECDSA alone", "standin", vA, A, "act", [steal], GAS.small, "expected: queued, not applied");
   const qEv = queued.events.find((e) => e.name === "ActionQueued");
   const queueId = BigInt((qEv?.args.queueId as string) ?? "0");
   await waitUntil(S + period + 2n);
@@ -116,10 +116,11 @@ async function main() {
   from = run.steps.length;
   const newAddr = PAYEE_C_NEW;
   const update = action(Kind.CHANGE_PAYEE, { id: 2n, a: newAddr });
-  const hs = await hybridSig(pub, auth, employer, vA, await vaultActionHash(pub, vA, update), ek);
-  await run.send("employer moves contractor 3 to a new address (ECDSA + ML-DSA-65)", "employer", vA, A, "act", [update, hs.pk, hs.sig], GAS.hybrid);
-  await run.send("stand-in changes payee 0 with ECDSA alone again", "standin", vA, A, "act", [steal, "0x", "0x"], GAS.small, "expected: HybridRequired");
-  await run.send("stand-in tries to pause payroll with ECDSA alone", "standin", vA, A, "act", [action(Kind.PAUSE), "0x", "0x"], GAS.small, "expected: HybridRequired");
+  // Both halves are signed offline by the employer and submitted by a relayer: the exposed EOA sends nothing.
+  const hs = await hybridSig(pub, auth, employer, vA, await vaultActionHash(pub, vA, update), ek, roles.employer);
+  await run.send("employer moves contractor 3 to a new address (ECDSA + ML-DSA-65, relayed)", "relayer", vA, A, "actHybrid", [update, hs.hybrid], GAS.hybrid);
+  await run.send("stand-in changes payee 0 with ECDSA alone again", "standin", vA, A, "act", [steal], GAS.small, "expected: HybridRequired");
+  await run.send("stand-in tries to pause payroll with ECDSA alone", "standin", vA, A, "act", [action(Kind.PAUSE)], GAS.small, "expected: HybridRequired");
   await waitUntil(S + 2n * period + 2n);
   await payDue(run, vA, "agent pays month 2 (hybrid on)");
   await payDue(run, vB, "agent pays vault B month 2");

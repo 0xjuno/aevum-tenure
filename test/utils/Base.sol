@@ -112,22 +112,41 @@ abstract contract Base is Test {
     function _revoke(string memory current, string memory next, bytes32 nextSalt) internal returns (uint256 nextIndex) {
         bytes32 nc = auth.commitmentFor(employer, keccak256(_pk(next)), nextSalt);
         bytes32 h = keccak256(abi.encode("revokePQCCredential", nc));
-        (bytes memory pk, bytes memory sig) = _sign(current, auth.hybridDigest(employer, address(auth), h, auth.nonceOf(employer)));
+        (bytes memory pk, bytes memory sig) = _sign(current, auth.hybridDigest(employer, address(auth), h, auth.nonceOf(employer), dl()));
         nextIndex = auth.commitCount(employer);
         vm.prank(employer);
-        auth.revokePQCCredential(pk, sig, nc);
+        auth.revokePQCCredential(employer, MigrationAuthority.Hybrid(pk, sig, dl(), ""), nc);
     }
 
-    function _hybridAct(string memory name, PayrollVault.Action memory a) internal returns (uint256) {
+    function dl() internal view returns (uint64) {
+        return uint64(block.timestamp + 1 days);
+    }
+
+    function _hybridAct(string memory name, PayrollVault.Action memory a) internal {
         bytes32 h = keccak256(abi.encode(address(vault), a));
-        (bytes memory pk, bytes memory sig) = _sign(name, auth.hybridDigest(employer, address(vault), h, auth.nonceOf(employer)));
+        (bytes memory pk, bytes memory sig) = _sign(name, auth.hybridDigest(employer, address(vault), h, auth.nonceOf(employer), dl()));
         vm.prank(employer);
-        return vault.act(a, pk, sig);
+        vault.actHybrid(a, MigrationAuthority.Hybrid(pk, sig, dl(), ""));
+    }
+
+    /// The same action submitted by someone else: the employer's ECDSA half travels as a signature in calldata.
+    function _relayedHybrid(string memory name, PayrollVault.Action memory a, address submitter) internal {
+        bytes32 h = keccak256(abi.encode(address(vault), a));
+        bytes32 d = auth.hybridDigest(employer, address(vault), h, auth.nonceOf(employer), dl());
+        (bytes memory pk, bytes memory sig) = _sign(name, d);
+        vm.prank(submitter);
+        vault.actHybrid(a, MigrationAuthority.Hybrid(pk, sig, dl(), _ecdsa(d)));
+    }
+
+    function _ecdsa(bytes32 digest) internal pure returns (bytes memory) {
+        uint256 key = uint256(keccak256(abi.encodePacked("employer")));
+        (uint8 v, bytes32 r, bytes32 s) = vm.sign(key, keccak256(abi.encodePacked("\x19Ethereum Signed Message:\n32", digest)));
+        return abi.encodePacked(r, s, v);
     }
 
     function _ecdsaAct(PayrollVault.Action memory a) internal returns (uint256) {
         vm.prank(employer);
-        return vault.act(a, "", "");
+        return vault.act(a);
     }
 
     function _addSchedules(uint32 periods) internal {

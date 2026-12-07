@@ -70,7 +70,7 @@ contract VaultTest is Base {
         _migrate();
         vm.prank(employer);
         vm.expectRevert(PayrollVault.HybridRequired.selector);
-        vault.act(_simple(PayrollVault.Kind.PAUSE), "", "");
+        vault.act(_simple(PayrollVault.Kind.PAUSE));
         _hybridAct("employer", _simple(PayrollVault.Kind.PAUSE));
         vm.expectRevert(PayrollVault.IsPaused.selector);
         _payAll();
@@ -82,18 +82,18 @@ contract VaultTest is Base {
         _migrate();
         bytes memory newPk = _pk("rotate");
         bytes32 h = keccak256(abi.encode("rotatePQCCredential", keccak256(newPk)));
-        bytes32 d = auth.hybridDigest(employer, address(auth), h, auth.nonceOf(employer));
+        bytes32 d = auth.hybridDigest(employer, address(auth), h, auth.nonceOf(employer), dl());
         (bytes memory oldPk, bytes memory oldSig) = _sign("employer", d);
         (, bytes memory newSig) = _sign("rotate", d);
         vm.prank(employer);
-        auth.rotatePQCCredential(oldPk, oldSig, newPk, newSig);
+        auth.rotatePQCCredential(employer, MigrationAuthority.Hybrid(oldPk, oldSig, dl(), ""), newPk, newSig);
         assertEq(auth.accountOf(employer).credential, keccak256(newPk));
         PayrollVault.Action memory a = _payeeChange(0, makeAddr("p0b"));
         bytes32 ah = vault.actionHash(a);
-        (bytes memory pk, bytes memory sig) = _sign("employer", auth.hybridDigest(employer, address(vault), ah, auth.nonceOf(employer)));
+        (bytes memory pk, bytes memory sig) = _sign("employer", auth.hybridDigest(employer, address(vault), ah, auth.nonceOf(employer), dl()));
         vm.prank(employer);
         vm.expectRevert(MigrationAuthority.KeyMismatch.selector);
-        vault.act(a, pk, sig);
+        vault.actHybrid(a, MigrationAuthority.Hybrid(pk, sig, dl(), ""));
         _hybridAct("rotate", a);
         assertEq(vault.scheduleAt(0).payee, makeAddr("p0b"));
     }
@@ -104,7 +104,7 @@ contract VaultTest is Base {
         assertEq(uint256(auth.modeOf(employer)), uint256(MigrationAuthority.Mode.FROZEN));
         vm.prank(employer);
         vm.expectRevert(PayrollVault.Frozen.selector);
-        vault.act(_payeeChange(0, standInPayee), "", "");
+        vault.act(_payeeChange(0, standInPayee));
         _payAll(); // payments still run on the existing session
         vm.warp(block.timestamp + TIMELOCK);
         _register(n, "rotate", SALT_E);
@@ -114,10 +114,10 @@ contract VaultTest is Base {
     function test_notAdmin() public {
         vm.prank(makeAddr("x"));
         vm.expectRevert(PayrollVault.NotAdmin.selector);
-        vault.act(_payeeChange(0, standInPayee), "", "");
+        vault.act(_payeeChange(0, standInPayee));
         vm.prank(makeAddr("x"));
         vm.expectRevert(PayrollVault.NotAdmin.selector);
-        vault.act(_simple(PayrollVault.Kind.PAUSE), "", "");
+        vault.act(_simple(PayrollVault.Kind.PAUSE));
     }
 
     function test_clawbackGoesToTreasury() public {
@@ -131,6 +131,16 @@ contract VaultTest is Base {
         uint256 q = _ecdsaAct(_payeeChange(1, makeAddr("p1b")));
         _ecdsaAct(PayrollVault.Action(PayrollVault.Kind.CANCEL_QUEUED, q, address(0), 0, 0, 0));
         assertEq(vault.queuedAt(q).state, 3);
+        assertEq(vault.pendingQueued(), 0);
+    }
+
+    // Second review N2: queued entries that can no longer run are not counted.
+    function test_pendingQueuedIgnoresDeadEntries() public {
+        uint256 e = _commit("employer", SALT_E);
+        _ecdsaAct(_payeeChange(1, makeAddr("p1b")));
+        assertEq(vault.pendingQueued(), 1);
+        vm.warp(block.timestamp + TIMELOCK);
+        _register(e, "employer", SALT_E);
         assertEq(vault.pendingQueued(), 0);
     }
 

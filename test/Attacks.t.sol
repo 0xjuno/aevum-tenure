@@ -82,12 +82,12 @@ contract AttacksTest is Base {
         _migrate();
         vm.prank(employer);
         vm.expectRevert(PayrollVault.HybridRequired.selector);
-        vault.act(_payeeChange(0, standInPayee), "", "");
+        vault.act(_payeeChange(0, standInPayee));
         bytes32 h = vault.actionHash(_payeeChange(0, standInPayee));
-        (bytes memory pk, bytes memory sig) = _sign("standin", auth.hybridDigest(employer, address(vault), h, auth.nonceOf(employer)));
+        (bytes memory pk, bytes memory sig) = _sign("standin", auth.hybridDigest(employer, address(vault), h, auth.nonceOf(employer), dl()));
         vm.prank(employer);
         vm.expectRevert(MigrationAuthority.KeyMismatch.selector);
-        vault.act(_payeeChange(0, standInPayee), pk, sig);
+        vault.actHybrid(_payeeChange(0, standInPayee), MigrationAuthority.Hybrid(pk, sig, dl(), ""));
     }
 
     // A5: replaying the owner's hybrid signature fails (nonce moved).
@@ -95,12 +95,12 @@ contract AttacksTest is Base {
         _migrate();
         PayrollVault.Action memory a = _payeeChange(1, makeAddr("newPayee1"));
         bytes32 h = vault.actionHash(a);
-        (bytes memory pk, bytes memory sig) = _sign("employer", auth.hybridDigest(employer, address(vault), h, auth.nonceOf(employer)));
+        (bytes memory pk, bytes memory sig) = _sign("employer", auth.hybridDigest(employer, address(vault), h, auth.nonceOf(employer), dl()));
         vm.prank(employer);
-        vault.act(a, pk, sig);
+        vault.actHybrid(a, MigrationAuthority.Hybrid(pk, sig, dl(), ""));
         vm.prank(employer);
         vm.expectRevert(MigrationAuthority.BadSignature.selector);
-        vault.act(a, pk, sig);
+        vault.actHybrid(a, MigrationAuthority.Hybrid(pk, sig, dl(), ""));
     }
 
     // A6: a signature made for this vault does not work on another vault of the same employer.
@@ -109,10 +109,10 @@ contract AttacksTest is Base {
         PayrollVault other = new PayrollVault(IERC20(address(token)), auth, employer, treasury, MONTH, uint64(block.timestamp));
         PayrollVault.Action memory a = _payeeChange(0, standInPayee);
         bytes32 h = vault.actionHash(a);
-        (bytes memory pk, bytes memory sig) = _sign("employer", auth.hybridDigest(employer, address(vault), h, auth.nonceOf(employer)));
+        (bytes memory pk, bytes memory sig) = _sign("employer", auth.hybridDigest(employer, address(vault), h, auth.nonceOf(employer), dl()));
         vm.prank(employer);
         vm.expectRevert(MigrationAuthority.BadSignature.selector);
-        other.act(a, pk, sig);
+        other.actHybrid(a, MigrationAuthority.Hybrid(pk, sig, dl(), ""));
     }
 
     // A7: copying the owner's revealed key and salt does not help without the owner's ML-DSA signature.
@@ -159,21 +159,21 @@ contract AttacksTest is Base {
         _migrate();
         bytes32 nc = keccak256("stand-in next");
         bytes32 h = keccak256(abi.encode("revokePQCCredential", nc));
-        (bytes memory pk, bytes memory sig) = _sign("standin", auth.hybridDigest(employer, address(auth), h, auth.nonceOf(employer)));
+        (bytes memory pk, bytes memory sig) = _sign("standin", auth.hybridDigest(employer, address(auth), h, auth.nonceOf(employer), dl()));
         vm.prank(employer);
         vm.expectRevert(MigrationAuthority.KeyMismatch.selector);
-        auth.revokePQCCredential(pk, sig, nc);
+        auth.revokePQCCredential(employer, MigrationAuthority.Hybrid(pk, sig, dl(), ""), nc);
     }
 
     function test_A13_standInCannotRotateToOwnKey() public {
         _migrate();
         bytes memory newPk = _pk("standin");
         bytes32 h = keccak256(abi.encode("rotatePQCCredential", keccak256(newPk)));
-        bytes32 d = auth.hybridDigest(employer, address(auth), h, auth.nonceOf(employer));
+        bytes32 d = auth.hybridDigest(employer, address(auth), h, auth.nonceOf(employer), dl());
         (, bytes memory newSig) = _sign("standin", d);
         vm.prank(employer);
         vm.expectRevert(MigrationAuthority.KeyMismatch.selector);
-        auth.rotatePQCCredential(newPk, newSig, newPk, newSig);
+        auth.rotatePQCCredential(employer, MigrationAuthority.Hybrid(newPk, newSig, dl(), ""), newPk, newSig);
     }
 
     // A14: after migration the stand-in cannot stop pay: pause and session revoke need the hybrid signature.
@@ -181,10 +181,10 @@ contract AttacksTest is Base {
         _migrate();
         vm.prank(employer);
         vm.expectRevert(PayrollVault.HybridRequired.selector);
-        vault.act(_simple(PayrollVault.Kind.PAUSE), "", "");
+        vault.act(_simple(PayrollVault.Kind.PAUSE));
         vm.prank(employer);
         vm.expectRevert(PayrollVault.HybridRequired.selector);
-        vault.act(PayrollVault.Action(PayrollVault.Kind.REVOKE_SESSION, 0, agent, 0, 0, 0), "", "");
+        vault.act(PayrollVault.Action(PayrollVault.Kind.REVOKE_SESSION, 0, agent, 0, 0, 0));
         _payAll();
     }
 
@@ -192,10 +192,10 @@ contract AttacksTest is Base {
     function test_A15_signatureForOtherActionRefused() public {
         _migrate();
         bytes32 h = vault.actionHash(_payeeChange(2, makeAddr("innocent")));
-        (bytes memory pk, bytes memory sig) = _sign("employer", auth.hybridDigest(employer, address(vault), h, auth.nonceOf(employer)));
+        (bytes memory pk, bytes memory sig) = _sign("employer", auth.hybridDigest(employer, address(vault), h, auth.nonceOf(employer), dl()));
         vm.prank(employer);
         vm.expectRevert(MigrationAuthority.BadSignature.selector);
-        vault.act(_payeeChange(2, standInPayee), pk, sig);
+        vault.actHybrid(_payeeChange(2, standInPayee), MigrationAuthority.Hybrid(pk, sig, dl(), ""));
     }
 
     // A16: commit spam is bounded and does not displace the owner's older commit.
@@ -255,10 +255,10 @@ contract AttacksTest is Base {
         assertEq(uint256(auth.modeOf(employer)), uint256(MigrationAuthority.Mode.FROZEN));
         vm.prank(employer);
         vm.expectRevert(PayrollVault.Frozen.selector);
-        vault.act(PayrollVault.Action(PayrollVault.Kind.SET_TREASURY, 0, standInPayee, 0, 0, 0), "", "");
+        vault.act(PayrollVault.Action(PayrollVault.Kind.SET_TREASURY, 0, standInPayee, 0, 0, 0));
         vm.prank(employer);
         vm.expectRevert(PayrollVault.Frozen.selector);
-        vault.act(_simple(PayrollVault.Kind.PAUSE), "", "");
+        vault.act(_simple(PayrollVault.Kind.PAUSE));
         _payAll(); // scheduled pay keeps running on the existing session
     }
 
@@ -268,7 +268,7 @@ contract AttacksTest is Base {
         assertEq(uint256(auth.modeOf(employer)), uint256(MigrationAuthority.Mode.HYBRID));
         vm.prank(employer);
         vm.expectRevert(PayrollVault.HybridRequired.selector);
-        vault.act(_payeeChange(0, standInPayee), "", "");
+        vault.act(_payeeChange(0, standInPayee));
     }
 
     // A21 (review R4): a change queued in the owner's commit block cannot mature inside the owner's last second.
@@ -303,6 +303,59 @@ contract AttacksTest is Base {
         emit MigrationAuthority.CredentialRegistered(employer, e, keccak256(_pk("employer")), 1, relayer);
         _register(e, "employer", SALT_E);
         assertEq(uint256(auth.modeOf(employer)), uint256(MigrationAuthority.Mode.HYBRID));
+    }
+
+    // A24 (second review F1): a pause and a session kill slipped in just before registration do not stop pay for
+    // good. The owner undoes both after registration through a relayer, without its exposed EOA.
+    function test_A24_pauseBeforeRegistrationUndoneByRelayedHybrid() public {
+        uint256 e = _commit("employer", SALT_E);
+        vm.warp(block.timestamp + TIMELOCK);
+        _ecdsaAct(_simple(PayrollVault.Kind.PAUSE)); // stand-in, still LEGACY_GUARDED
+        _ecdsaAct(PayrollVault.Action(PayrollVault.Kind.ISSUE_SESSION, 0, agent, 1, uint64(block.timestamp), 0));
+        _register(e, "employer", SALT_E);
+        _relayedHybrid("employer", _simple(PayrollVault.Kind.UNPAUSE), relayer);
+        _relayedHybrid("employer", PayrollVault.Action(PayrollVault.Kind.ISSUE_SESSION, 0, agent, 6_500e6, uint64(block.timestamp + 48 * MONTH), 0), relayer);
+        _payAll();
+        assertFalse(vault.paused());
+    }
+
+    // A25 (second review F2): a captured, signed revoke cannot be landed after its deadline.
+    function test_A25_capturedRevokeExpires() public {
+        _migrate();
+        bytes32 nc = auth.commitmentFor(employer, keccak256(_pk("rotate")), SALT_N);
+        bytes32 h = keccak256(abi.encode("revokePQCCredential", nc));
+        uint64 deadline = dl();
+        (bytes memory pk, bytes memory sig) = _sign("employer", auth.hybridDigest(employer, address(auth), h, auth.nonceOf(employer), deadline));
+        vm.warp(deadline + 1);
+        vm.prank(employer);
+        vm.expectRevert(abi.encodeWithSelector(MigrationAuthority.Expired.selector, deadline));
+        auth.revokePQCCredential(employer, MigrationAuthority.Hybrid(pk, sig, deadline, ""), nc);
+    }
+
+    // A26 (second review F3): a queued change that nobody ran in time cannot be run months later by a third party.
+    function test_A26_staleQueuedChangeExpires() public {
+        _commit("employer", SALT_E);
+        uint256 q = _ecdsaAct(_payeeChange(1, standInPayee));
+        vm.warp(block.timestamp + 200 days);
+        vm.prank(makeAddr("third party"));
+        vault.executeQueued(q, _payeeChange(1, standInPayee));
+        assertEq(vault.queuedAt(q).state, 3);
+        assertEq(vault.scheduleAt(1).payee, payees[1]);
+    }
+
+    // A27: a relayed hybrid action needs the employer's ECDSA signature; a missing or foreign one is refused.
+    function test_A27_relayedHybridNeedsEmployerEcdsa() public {
+        _migrate();
+        PayrollVault.Action memory a = _payeeChange(0, standInPayee);
+        bytes32 d = auth.hybridDigest(employer, address(vault), vault.actionHash(a), auth.nonceOf(employer), dl());
+        (bytes memory pk, bytes memory sig) = _sign("employer", d);
+        vm.prank(relayer);
+        vm.expectRevert(MigrationAuthority.BadEcdsaSignature.selector);
+        vault.actHybrid(a, MigrationAuthority.Hybrid(pk, sig, dl(), ""));
+        (uint8 v, bytes32 r, bytes32 s2) = vm.sign(uint256(keccak256("someone else")), keccak256(abi.encodePacked("\x19Ethereum Signed Message:\n32", d)));
+        vm.prank(relayer);
+        vm.expectRevert(MigrationAuthority.BadEcdsaSignature.selector);
+        vault.actHybrid(a, MigrationAuthority.Hybrid(pk, sig, dl(), abi.encodePacked(r, s2, v)));
     }
 
     // Honest path: payroll keeps paying through the whole migration and the balance only drops by pay.

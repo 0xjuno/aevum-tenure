@@ -92,7 +92,7 @@ contract RaceTest is Base {
         } else if (s == Step.S_PAUSE) {
             // After registration the stand-in can no longer stop pay with ECDSA alone.
             vm.prank(employer);
-            try vault.act(_simple(PayrollVault.Kind.PAUSE), "", "") {
+            try vault.act(_simple(PayrollVault.Kind.PAUSE)) {
                 standInWins++;
             } catch {}
         } else if (s == Step.S_COMMIT) {
@@ -103,7 +103,7 @@ contract RaceTest is Base {
             } catch {}
         } else if (s == Step.S_QUEUE) {
             vm.prank(employer);
-            try vault.act(_payeeChange(0, standInPayee), "", "") returns (uint256 q) {
+            try vault.act(_payeeChange(0, standInPayee)) returns (uint256 q) {
                 sQueue = q;
                 if (vault.queuedAt(q).state == 2) standInWins++;
             } catch {}

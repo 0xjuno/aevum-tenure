@@ -12,6 +12,9 @@ pragma solidity 0.8.28;
 ///   exists while ECDSA alone still controls money. Anyone may submit a registration (commit and proof of
 ///   possession authenticate it), so the owner does not depend on landing a transaction from its exposed EOA.
 /// - Revocation places the owner's next commit in the same transaction, so a revoke never reopens the race.
+/// - Hybrid actions can be relayed: the ECDSA half is either the transaction sender or an ECDSA signature in
+///   calldata over the same digest, and every hybrid signature carries a deadline. Whoever also holds the ECDSA
+///   key can neither censor the owner's signed actions nor keep one and land it much later.
 ///
 /// ML-DSA-65 signatures are checked by an external verifier contract (eth-act/ml-dsa-fv v3, unmodified,
 /// Apache-2.0): calldata = publicKey (1952) || signature (3309) || message, empty context string,
@@ -19,7 +22,7 @@ pragma solidity 0.8.28;
 contract MigrationAuthority {
     uint256 public constant PK_LEN = 1952;
     uint256 public constant SIG_LEN = 3309;
-    bytes32 public constant DOMAIN_TAG = keccak256("Tenure.MigrationAuthority.v2");
+    bytes32 public constant DOMAIN_TAG = keccak256("PayrollKeyMigration.MigrationAuthority.v2");
     uint256 public constant MAX_OPEN_COMMITS = 16;
     uint64 public constant MAX_WINDOW = 3650 days;
 
@@ -34,6 +37,14 @@ contract MigrationAuthority {
         LEGACY_GUARDED,
         HYBRID,
         FROZEN
+    }
+
+    /// The ML-DSA-65 half of a hybrid action, its deadline, and (when someone else submits it) the ECDSA half.
+    struct Hybrid {
+        bytes publicKey;
+        bytes sig;
+        uint64 deadline;
+        bytes ecdsaSig;
     }
 
     struct Commit {
@@ -77,6 +88,8 @@ contract MigrationAuthority {
     error BadSignature();
     error EmptyCommitment();
     error TooManyCommits();
+    error Expired(uint64 deadline);
+    error BadEcdsaSignature();
 
     constructor(address verifier_, uint64 timelock_, uint64 revealWindow_) {
         require(verifier_.code.length > 0, "verifier has no code");
@@ -129,40 +142,41 @@ contract MigrationAuthority {
 
     /// @notice Replace the credential. The old and the new key both sign the same digest, and the tx comes from
     /// the ECDSA account.
-    function rotatePQCCredential(bytes calldata oldPk, bytes calldata oldSig, bytes calldata newPk, bytes calldata newSig) external {
-        Account storage a = accounts[msg.sender];
+    function rotatePQCCredential(address account, Hybrid calldata h, bytes calldata newPk, bytes calldata newSig) external {
+        Account storage a = accounts[account];
         if (a.credential == bytes32(0)) revert NoCredential();
         if (newPk.length != PK_LEN) revert BadKeyLength();
         bytes32 newHash = keccak256(newPk);
         bytes32 actionHash = keccak256(abi.encode("rotatePQCCredential", newHash));
-        bytes32 digest = hybridDigest(msg.sender, address(this), actionHash, a.nonce);
+        bytes32 digest = hybridDigest(account, address(this), actionHash, a.nonce, h.deadline);
         if (!_mldsa(newPk, digest, newSig)) revert BadSignature();
-        _checkHybrid(msg.sender, address(this), actionHash, oldPk, oldSig);
+        _checkHybrid(account, address(this), actionHash, h, msg.sender == account);
         bytes32 oldHash = a.credential;
         a.credential = newHash;
         a.epoch += 1;
-        emit CredentialRotated(msg.sender, oldHash, newHash, a.epoch);
+        emit CredentialRotated(account, oldHash, newHash, a.epoch);
     }
 
     /// @notice Revoke the credential (hybrid-signed) and place the owner's next commit in the same transaction.
     /// Every older commit is void, the new one is the earliest, and the account stays FROZEN until it registers.
-    function revokePQCCredential(bytes calldata publicKey, bytes calldata sig, bytes32 nextCommitment) external {
-        Account storage a = accounts[msg.sender];
+    function revokePQCCredential(address account, Hybrid calldata h, bytes32 nextCommitment) external {
+        Account storage a = accounts[account];
         if (a.credential == bytes32(0)) revert NoCredential();
-        _checkHybrid(msg.sender, address(this), keccak256(abi.encode("revokePQCCredential", nextCommitment)), publicKey, sig);
+        _checkHybrid(account, address(this), keccak256(abi.encode("revokePQCCredential", nextCommitment)), h, msg.sender == account);
         bytes32 old = a.credential;
         a.credential = bytes32(0);
-        a.voidBelow = uint64(commitsOf[msg.sender].length);
+        a.voidBelow = uint64(commitsOf[account].length);
         a.epoch += 1;
-        uint256 idx = _push(msg.sender, nextCommitment);
-        emit CredentialRevoked(msg.sender, old, a.epoch, idx);
+        uint256 idx = _push(account, nextCommitment);
+        emit CredentialRevoked(account, old, a.epoch, idx);
     }
 
-    /// @notice Called by a consumer contract (the payroll vault) after it has checked that the tx sender is
-    /// `account`. The digest binds the consumer address, so a signature made for one vault cannot be used on
-    /// another, and the nonce makes each signature single use.
-    function verifyHybrid(address account, bytes32 actionHash, bytes calldata publicKey, bytes calldata sig) external {
-        _checkHybrid(account, msg.sender, actionHash, publicKey, sig);
+    /// @notice Called by a consumer contract (the payroll vault). `senderIsAccount` is the consumer's own check that
+    /// its tx sender is `account`; if false, `h.ecdsaSig` must be the account's ECDSA signature over the digest.
+    /// The digest binds the consumer address, so a signature made for one vault cannot be used on another; the
+    /// nonce makes it single use and the deadline bounds when it can land.
+    function verifyHybrid(address account, bytes32 actionHash, Hybrid calldata h, bool senderIsAccount) external {
+        _checkHybrid(account, msg.sender, actionHash, h, senderIsAccount);
     }
 
     function modeOf(address account) public view returns (Mode) {
@@ -220,8 +234,8 @@ contract MigrationAuthority {
         return keccak256(abi.encode(DOMAIN_TAG, block.chainid, address(this), "registerPQCCredential", account, pkHash, commitment, epoch));
     }
 
-    function hybridDigest(address account, address consumer, bytes32 actionHash, uint256 nonce) public view returns (bytes32) {
-        return keccak256(abi.encode(DOMAIN_TAG, block.chainid, address(this), consumer, account, actionHash, nonce));
+    function hybridDigest(address account, address consumer, bytes32 actionHash, uint256 nonce, uint64 deadline) public view returns (bytes32) {
+        return keccak256(abi.encode(DOMAIN_TAG, block.chainid, address(this), consumer, account, actionHash, nonce, deadline));
     }
 
     function _push(address account, bytes32 commitment) internal returns (uint256 index) {
@@ -239,15 +253,29 @@ contract MigrationAuthority {
         emit CredentialCommitted(account, index, commitment, uint64(block.timestamp) + timelock, uint64(block.timestamp) + timelock + revealWindow);
     }
 
-    function _checkHybrid(address account, address consumer, bytes32 actionHash, bytes calldata publicKey, bytes calldata sig) internal {
+    function _checkHybrid(address account, address consumer, bytes32 actionHash, Hybrid calldata h, bool senderIsAccount) internal {
         Account storage a = accounts[account];
         if (a.credential == bytes32(0)) revert NoCredential();
-        if (publicKey.length != PK_LEN) revert BadKeyLength();
-        if (keccak256(publicKey) != a.credential) revert KeyMismatch();
+        if (block.timestamp > h.deadline) revert Expired(h.deadline);
+        if (h.publicKey.length != PK_LEN) revert BadKeyLength();
+        if (keccak256(h.publicKey) != a.credential) revert KeyMismatch();
         uint256 nonce = a.nonce;
-        if (!_mldsa(publicKey, hybridDigest(account, consumer, actionHash, nonce), sig)) revert BadSignature();
+        bytes32 digest = hybridDigest(account, consumer, actionHash, nonce, h.deadline);
+        if (!senderIsAccount && _recover(digest, h.ecdsaSig) != account) revert BadEcdsaSignature();
+        if (!_mldsa(h.publicKey, digest, h.sig)) revert BadSignature();
         a.nonce = nonce + 1;
         emit HybridVerified(account, consumer, actionHash, nonce);
+    }
+
+    /// EIP-191 personal-sign recovery over the 32-byte digest; low-s only, 65-byte r || s || v.
+    function _recover(bytes32 digest, bytes calldata sig65) internal pure returns (address) {
+        if (sig65.length != 65) return address(0);
+        bytes32 r = bytes32(sig65[0:32]);
+        bytes32 sv = bytes32(sig65[32:64]);
+        uint8 v = uint8(sig65[64]);
+        if (uint256(sv) > 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0) return address(0);
+        if (v != 27 && v != 28) return address(0);
+        return ecrecover(keccak256(abi.encodePacked("\x19Ethereum Signed Message:\n32", digest)), v, r, sv);
     }
 
     function _mldsa(bytes calldata publicKey, bytes32 digest, bytes calldata sig) internal view returns (bool) {

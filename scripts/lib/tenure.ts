@@ -3,6 +3,7 @@ import {
   type Abi, type Chain, type Hex, type PublicClient,
 } from "viem";
 import { AUTH, ERC20_ABI, GAS_PRICE, VAULT, decodeLogs, wallet, type Step, type Wallet } from "./contracts.ts";
+import { privateKeyToAccount } from "viem/accounts";
 import { signDigest, type PqKey } from "./mldsa.ts";
 
 export const Kind = { ADD_SCHEDULE: 0, CHANGE_PAYEE: 1, CHANGE_SCHEDULE: 2, CLAWBACK: 3, SET_TREASURY: 4, ISSUE_SESSION: 5, REVOKE_SESSION: 6, PAUSE: 7, UNPAUSE: 8, CANCEL_QUEUED: 9 } as const;
@@ -87,10 +88,15 @@ export async function read<T>(pub: PublicClient, address: Hex, abi: Abi, functio
   return (await pub.readContract({ address, abi, functionName, args } as never)) as T;
 }
 
-export async function hybridSig(pub: PublicClient, auth: Hex, account: Hex, consumer: Hex, actionHash: Hex, key: PqKey) {
+// Builds the Hybrid bundle for an action: ML-DSA-65 signature, deadline, and (if ecdsaKey is given, for a relayed
+// submission) the account's EIP-191 ECDSA signature over the same digest.
+export async function hybridSig(pub: PublicClient, auth: Hex, account: Hex, consumer: Hex, actionHash: Hex, key: PqKey, ecdsaKey?: Hex, ttl = 600) {
   const nonce = await read<bigint>(pub, auth, AUTH().abi, "nonceOf", [account]);
-  const digest = await read<Hex>(pub, auth, AUTH().abi, "hybridDigest", [account, consumer, actionHash, nonce]);
-  return { pk: toHex(key.publicKey), sig: signDigest(digest, key.secretKey), digest, nonce };
+  const deadline = BigInt((await pub.getBlock({ blockTag: "latest" })).timestamp) + BigInt(ttl);
+  const digest = await read<Hex>(pub, auth, AUTH().abi, "hybridDigest", [account, consumer, actionHash, nonce, deadline]);
+  const ecdsaSig = ecdsaKey ? await privateKeyToAccount(ecdsaKey).signMessage({ message: { raw: digest } }) : ("0x" as Hex);
+  const sig = signDigest(digest, key.secretKey);
+  return { pk: toHex(key.publicKey), sig, digest, nonce, deadline, hybrid: { publicKey: toHex(key.publicKey), sig, deadline, ecdsaSig } };
 }
 
 export async function vaultActionHash(pub: PublicClient, vault: Hex, a: Action): Promise<Hex> {

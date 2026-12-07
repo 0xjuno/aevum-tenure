@@ -15,7 +15,8 @@ interface IERC20 {
 /// admin key can move from ECDSA to a hybrid ECDSA + ML-DSA-65 policy while payments keep going and the vault
 /// balance never moves.
 ///
-/// Every admin action goes through act() and is graded by the admin's mode:
+/// Every admin action goes through act() (ECDSA alone) or actHybrid() (ECDSA and ML-DSA-65, relayable) and is
+/// graded by the admin's mode:
 ///                    money-route actions                operating actions
 ///                    (add schedule, change payee,       (issue or revoke a session, pause, unpause,
 ///                    amount or length, claw back,       cancel a queued change)
@@ -66,6 +67,7 @@ contract PayrollVault {
     struct Queued {
         bytes32 actionHash;
         uint64 eta;
+        uint64 expires; // a queued change that is not run within one time lock after its eta is void
         uint64 epoch;
         uint8 state; // 1 queued, 2 executed, 3 voided or cancelled
     }
@@ -146,32 +148,37 @@ contract PayrollVault {
         spentInPeriod[msg.sender][pIdx] = spent;
     }
 
-    /// @notice Every admin action. ECDSA alone: pass an empty publicKey. Hybrid: the tx from the admin plus an
-    /// ML-DSA-65 signature over the authority's digest for this vault, this action and the current nonce.
-    /// @return queueId the queue slot (executed at once or waiting), or type(uint256).max for a hybrid action
-    function act(Action calldata action, bytes calldata publicKey, bytes calldata sig) external returns (uint256 queueId) {
+    /// @notice Admin action with ECDSA alone: the tx must come from the admin. Graded by mode (see above).
+    /// @return queueId the queue slot (executed at once or waiting)
+    function act(Action calldata action) external returns (uint256 queueId) {
         if (msg.sender != admin) revert NotAdmin();
         bytes32 h = actionHash(action);
         MigrationAuthority.Mode mode = authority.modeOf(admin);
         if (mode == MigrationAuthority.Mode.FROZEN) revert Frozen();
-        if (publicKey.length > 0) {
-            authority.verifyHybrid(admin, h, publicKey, sig);
-            _apply(action);
-            emit ActionExecuted(type(uint256).max, action.kind, h, mode, true);
-            return type(uint256).max;
-        }
         if (mode == MigrationAuthority.Mode.HYBRID) revert HybridRequired();
         queueId = queue.length;
         if (mode == MigrationAuthority.Mode.LEGACY_OPEN || !isRoute(action.kind)) {
-            queue.push(Queued(h, uint64(block.timestamp), authority.epochOf(admin), 2));
+            queue.push(Queued(h, uint64(block.timestamp), uint64(block.timestamp), authority.epochOf(admin), 2));
             _apply(action);
             emit ActionExecuted(queueId, action.kind, h, mode, false);
         } else {
             uint64 eta = uint64(block.timestamp) + authority.guardDelay();
             uint64 ep = authority.epochOf(admin);
-            queue.push(Queued(h, eta, ep, 1));
+            queue.push(Queued(h, eta, eta + authority.timelock(), ep, 1));
             emit ActionQueued(queueId, action.kind, h, eta, ep);
         }
+    }
+
+    /// @notice Admin action with both signatures. Anyone may submit it: the ECDSA half is the tx sender if the
+    /// admin sends it, otherwise an ECDSA signature by the admin in `h.ecdsaSig`. The ML-DSA-65 half and the
+    /// deadline are checked by the authority over a digest bound to this vault, this action and the nonce.
+    function actHybrid(Action calldata action, MigrationAuthority.Hybrid calldata hyb) external {
+        bytes32 h = actionHash(action);
+        MigrationAuthority.Mode mode = authority.modeOf(admin);
+        if (mode == MigrationAuthority.Mode.FROZEN) revert Frozen();
+        authority.verifyHybrid(admin, h, hyb, msg.sender == admin);
+        _apply(action);
+        emit ActionExecuted(type(uint256).max, action.kind, h, mode, true);
     }
 
     /// @notice Run a queued ECDSA-only action after its wait, if the admin is still in a legacy mode and its epoch
@@ -182,7 +189,7 @@ contract PayrollVault {
         if (q.actionHash != actionHash(action)) revert BadAction();
         if (block.timestamp < q.eta) revert TooEarly(q.eta);
         MigrationAuthority.Mode mode = authority.modeOf(admin);
-        if (authority.epochOf(admin) != q.epoch || mode == MigrationAuthority.Mode.HYBRID || mode == MigrationAuthority.Mode.FROZEN) {
+        if (authority.epochOf(admin) != q.epoch || mode == MigrationAuthority.Mode.HYBRID || mode == MigrationAuthority.Mode.FROZEN || block.timestamp > q.expires) {
             q.state = 3;
             emit QueuedVoided(queueId, q.actionHash);
             return;
@@ -267,9 +274,15 @@ contract PayrollVault {
         return queue[id];
     }
 
-    /// @notice Queued ECDSA-only route changes still waiting (shown in the migration list).
+    /// @notice Queued ECDSA-only route changes that could still run (shown in the migration list).
     function pendingQueued() external view returns (uint256 n) {
-        for (uint256 i = 0; i < queue.length; i++) if (queue[i].state == 1) n++;
+        MigrationAuthority.Mode mode = authority.modeOf(admin);
+        if (mode == MigrationAuthority.Mode.HYBRID || mode == MigrationAuthority.Mode.FROZEN) return 0;
+        uint64 ep = authority.epochOf(admin);
+        for (uint256 i = 0; i < queue.length; i++) {
+            Queued memory q = queue[i];
+            if (q.state == 1 && q.epoch == ep && block.timestamp <= q.expires) n++;
+        }
     }
 
     /// @notice Amount still owed under all schedules (unpaid periods times amount).
