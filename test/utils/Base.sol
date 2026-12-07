@@ -98,18 +98,24 @@ abstract contract Base is Test {
         index = auth.commitPQCCredential(c);
     }
 
+    address relayer = makeAddr("relayer");
+
+    /// Registration may be submitted by anyone; the tests use a relayer, not the employer's EOA.
     function _register(uint256 index, string memory name, bytes32 salt) internal {
         bytes memory pk = _pk(name);
-        (, bytes memory pop) = _sign(name, auth.registrationDigest(employer, keccak256(pk)));
-        vm.prank(employer);
-        auth.registerPQCCredential(index, pk, salt, pop);
+        bytes32 c = auth.commitmentFor(employer, keccak256(pk), salt);
+        (, bytes memory pop) = _sign(name, auth.registrationDigest(employer, keccak256(pk), c, auth.epochOf(employer)));
+        vm.prank(relayer);
+        auth.registerPQCCredential(employer, index, pk, salt, pop);
     }
 
-    function _policyOn(string memory name) internal {
-        bytes32 h = keccak256(abi.encode("setAccountPolicy", MigrationAuthority.Policy.HYBRID));
-        (bytes memory pk, bytes memory sig) = _sign(name, auth.hybridDigest(employer, address(auth), h, auth.nonceOf(employer)));
+    function _revoke(string memory current, string memory next, bytes32 nextSalt) internal returns (uint256 nextIndex) {
+        bytes32 nc = auth.commitmentFor(employer, keccak256(_pk(next)), nextSalt);
+        bytes32 h = keccak256(abi.encode("revokePQCCredential", nc));
+        (bytes memory pk, bytes memory sig) = _sign(current, auth.hybridDigest(employer, address(auth), h, auth.nonceOf(employer)));
+        nextIndex = auth.commitCount(employer);
         vm.prank(employer);
-        auth.setAccountPolicy(MigrationAuthority.Policy.HYBRID, pk, sig);
+        auth.revokePQCCredential(pk, sig, nc);
     }
 
     function _hybridAct(string memory name, PayrollVault.Action memory a) internal returns (uint256) {
@@ -146,5 +152,9 @@ abstract contract Base is Test {
 
     function _payeeChange(uint256 id, address to) internal pure returns (PayrollVault.Action memory) {
         return PayrollVault.Action(PayrollVault.Kind.CHANGE_PAYEE, id, to, 0, 0, 0);
+    }
+
+    function _simple(PayrollVault.Kind k) internal pure returns (PayrollVault.Action memory) {
+        return PayrollVault.Action(k, 0, address(0), 0, 0, 0);
     }
 }

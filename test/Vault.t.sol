@@ -15,14 +15,18 @@ contract VaultTest is Base {
         _issueSession(6_500e6, uint64(block.timestamp + 12 * MONTH));
     }
 
+    function _migrate() internal {
+        uint256 e = _commit("employer", SALT_E);
+        vm.warp(block.timestamp + TIMELOCK);
+        _register(e, "employer", SALT_E);
+    }
+
     function test_modes() public {
         assertEq(uint256(auth.modeOf(employer)), uint256(MigrationAuthority.Mode.LEGACY_OPEN));
         uint256 e = _commit("employer", SALT_E);
         assertEq(uint256(auth.modeOf(employer)), uint256(MigrationAuthority.Mode.LEGACY_GUARDED));
         vm.warp(block.timestamp + TIMELOCK);
         _register(e, "employer", SALT_E);
-        assertEq(uint256(auth.modeOf(employer)), uint256(MigrationAuthority.Mode.LEGACY_GUARDED));
-        _policyOn("employer");
         assertEq(uint256(auth.modeOf(employer)), uint256(MigrationAuthority.Mode.HYBRID));
     }
 
@@ -36,12 +40,10 @@ contract VaultTest is Base {
         _commit("employer", SALT_E);
         uint256 q = _ecdsaAct(_payeeChange(1, makeAddr("p1b")));
         uint64 eta = uint64(block.timestamp) + auth.guardDelay();
-        vm.prank(employer);
         vm.expectRevert(abi.encodeWithSelector(PayrollVault.TooEarly.selector, eta));
         vault.executeQueued(q, _payeeChange(1, makeAddr("p1b")));
         // The owner never registers: the commit expires, nothing moved the epoch, so the change runs.
-        vm.warp(block.timestamp + auth.guardDelay());
-        vm.prank(employer);
+        vm.warp(eta);
         vault.executeQueued(q, _payeeChange(1, makeAddr("p1b")));
         assertEq(vault.scheduleAt(1).payee, makeAddr("p1b"));
     }
@@ -52,26 +54,27 @@ contract VaultTest is Base {
         _ecdsaAct(PayrollVault.Action(PayrollVault.Kind.ISSUE_SESSION, 0, agent2, 1e6, uint64(block.timestamp + MONTH), 0));
         (uint128 cap,) = vault.sessions(agent2);
         assertEq(cap, 1e6);
+        _ecdsaAct(_simple(PayrollVault.Kind.PAUSE));
+        assertTrue(vault.paused());
+        _ecdsaAct(_simple(PayrollVault.Kind.UNPAUSE));
+        assertFalse(vault.paused());
     }
 
-    function test_hybridActsAtOnceWhenCredentialRegistered() public {
-        uint256 e = _commit("employer", SALT_E);
-        vm.warp(block.timestamp + TIMELOCK);
-        _register(e, "employer", SALT_E);
+    function test_hybridRouteActsAtOnce() public {
+        _migrate();
         _hybridAct("employer", _payeeChange(2, makeAddr("p2b")));
         assertEq(vault.scheduleAt(2).payee, makeAddr("p2b"));
     }
 
-    function test_pauseAlwaysEcdsa_unpauseNeedsHybridAfterMigration() public {
+    function test_pauseAndUnpauseNeedHybridAfterMigration() public {
         _migrate();
         vm.prank(employer);
-        vault.pause();
+        vm.expectRevert(PayrollVault.HybridRequired.selector);
+        vault.act(_simple(PayrollVault.Kind.PAUSE), "", "");
+        _hybridAct("employer", _simple(PayrollVault.Kind.PAUSE));
         vm.expectRevert(PayrollVault.IsPaused.selector);
         _payAll();
-        vm.prank(employer);
-        vm.expectRevert(PayrollVault.HybridRequired.selector);
-        vault.act(PayrollVault.Action(PayrollVault.Kind.UNPAUSE, 0, address(0), 0, 0, 0), "", "");
-        _hybridAct("employer", PayrollVault.Action(PayrollVault.Kind.UNPAUSE, 0, address(0), 0, 0, 0));
+        _hybridAct("employer", _simple(PayrollVault.Kind.UNPAUSE));
         _payAll();
     }
 
@@ -95,19 +98,16 @@ contract VaultTest is Base {
         assertEq(vault.scheduleAt(0).payee, makeAddr("p0b"));
     }
 
-    function test_revokeFreezesUntilNewCredential() public {
+    function test_revokeFreezesUntilNextCommitRegisters() public {
         _migrate();
-        (bytes memory pk, bytes memory sig) = _sign("employer", auth.hybridDigest(employer, address(auth), keccak256("revokePQCCredential"), auth.nonceOf(employer)));
-        vm.prank(employer);
-        auth.revokePQCCredential(pk, sig);
+        uint256 n = _revoke("employer", "rotate", SALT_E);
         assertEq(uint256(auth.modeOf(employer)), uint256(MigrationAuthority.Mode.FROZEN));
         vm.prank(employer);
         vm.expectRevert(PayrollVault.Frozen.selector);
         vault.act(_payeeChange(0, standInPayee), "", "");
         _payAll(); // payments still run on the existing session
-        uint256 e2 = _commit("rotate", SALT_E);
         vm.warp(block.timestamp + TIMELOCK);
-        _register(e2, "rotate", SALT_E);
+        _register(n, "rotate", SALT_E);
         assertEq(uint256(auth.modeOf(employer)), uint256(MigrationAuthority.Mode.HYBRID));
     }
 
@@ -117,13 +117,21 @@ contract VaultTest is Base {
         vault.act(_payeeChange(0, standInPayee), "", "");
         vm.prank(makeAddr("x"));
         vm.expectRevert(PayrollVault.NotAdmin.selector);
-        vault.pause();
+        vault.act(_simple(PayrollVault.Kind.PAUSE), "", "");
     }
 
     function test_clawbackGoesToTreasury() public {
         _migrate();
         _hybridAct("employer", PayrollVault.Action(PayrollVault.Kind.CLAWBACK, 0, address(0), 10_000e6, 0, 0));
         assertEq(token.balanceOf(treasury), 10_000e6);
+    }
+
+    function test_cancelQueued() public {
+        _commit("employer", SALT_E);
+        uint256 q = _ecdsaAct(_payeeChange(1, makeAddr("p1b")));
+        _ecdsaAct(PayrollVault.Action(PayrollVault.Kind.CANCEL_QUEUED, q, address(0), 0, 0, 0));
+        assertEq(vault.queuedAt(q).state, 3);
+        assertEq(vault.pendingQueued(), 0);
     }
 
     function testFuzz_payOncePerDuePeriod(uint8 months, uint16 extraCalls) public {
@@ -148,21 +156,14 @@ contract VaultTest is Base {
     function test_limit_ownerMissesRevealWindow() public {
         _commit("employer", SALT_E);
         vm.warp(block.timestamp + 1 days);
-        bytes32 c = auth.commitmentFor(employer, keccak256(_pk("standin")), keccak256("s"));
+        bytes memory pk = _pk("standin");
+        bytes32 c = auth.commitmentFor(employer, keccak256(pk), keccak256("s"));
         vm.prank(employer);
         uint256 s = auth.commitPQCCredential(c);
         vm.warp(block.timestamp + TIMELOCK + REVEAL);
-        bytes memory pk = _pk("standin");
-        (, bytes memory pop) = _sign("standin", auth.registrationDigest(employer, keccak256(pk)));
+        (, bytes memory pop) = _sign("standin", auth.registrationDigest(employer, keccak256(pk), c, auth.epochOf(employer)));
         vm.prank(employer);
-        auth.registerPQCCredential(s, pk, keccak256("s"), pop);
+        auth.registerPQCCredential(employer, s, pk, keccak256("s"), pop);
         assertEq(auth.accountOf(employer).credential, keccak256(pk));
-    }
-
-    function _migrate() internal {
-        uint256 e = _commit("employer", SALT_E);
-        vm.warp(block.timestamp + TIMELOCK);
-        _register(e, "employer", SALT_E);
-        _policyOn("employer");
     }
 }

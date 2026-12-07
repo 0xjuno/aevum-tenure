@@ -13,9 +13,9 @@ type Sched = { payee: Hex; amountPerPeriod: bigint; start: bigint; periods: numb
 
 const NEED: Record<string, string> = {
   LEGACY_OPEN: "ECDSA alone, applies at once",
-  LEGACY_GUARDED: "ECDSA alone waits out the guard delay, hybrid applies at once",
+  LEGACY_GUARDED: "ECDSA alone is queued and dies at registration",
   HYBRID: "ECDSA + ML-DSA-65 (hybrid)",
-  FROZEN: "refused until a new credential is registered",
+  FROZEN: "refused until the next commit registers",
 };
 
 async function firstTx(address: Hex, network: string): Promise<string | null> {
@@ -51,13 +51,27 @@ export async function migrationList(pub: PublicClient, network: string, auth: He
     const live = await read<bigint>(pub, auth, AUTH().abi, "liveCommitIndex", [admin]);
     const acct = await read<{ credential: Hex; registeredAt: bigint }>(pub, auth, AUTH().abi, "accountOf", [admin]);
     const exposed = nonce > 0;
+    const pending = Number(await read<bigint>(pub, v, VAULT().abi, "pendingQueued"));
+    const liveIdx = live === 2n ** 256n - 1n ? null : Number(live);
+    let commitDeadline: number | null = null;
+    if (liveIdx !== null) {
+      const c = await read<{ at: bigint }>(pub, auth, AUTH().abi, "commitAt", [admin, BigInt(liveIdx)]);
+      const tl = await read<bigint>(pub, auth, AUTH().abi, "timelock");
+      const rw = await read<bigint>(pub, auth, AUTH().abi, "revealWindow");
+      commitDeadline = Number(c.at + tl + rw);
+    }
+    let risk: string | null = null;
+    if (mode === "LEGACY_OPEN" && exposed && owed > 0n) risk = "exposed key, no commit: commit before Q-Day";
+    else if (mode === "LEGACY_GUARDED" && pending > 0) risk = `${pending} ECDSA-only route change(s) queued: register before the commit expires and they die`;
+    else if (mode === "LEGACY_GUARDED") risk = "register before the commit expires";
+    else if (mode === "FROZEN") risk = "frozen: register the next commit";
     rows.push({
       vault: v, admin, publicKeyExposed: exposed, adminNonce: nonce, exposureEvidenceTx: exposed ? await firstTx(admin, network) : null,
       tusd8Held: held, stillOwed: owed, monthsLeft, scheduleEnds: Number(end), secondsToEnd: end > now ? Number(end - now) : 0,
-      commits: Number(commits), liveCommit: live === 2n ** 256n - 1n ? null : Number(live),
+      commits: Number(commits), liveCommit: liveIdx, commitDeadline, pendingQueuedChanges: pending,
       credentialRegistered: acct.credential !== "0x0000000000000000000000000000000000000000000000000000000000000000",
       mode, routeChangeNeeds: NEED[mode],
-      risk: exposed && mode === "LEGACY_OPEN" && owed > 0n ? "exposed key, no commit: commit before Q-Day" : null,
+      risk,
     });
   }
   return { network, readAt: Number(now), authority: auth, rows };

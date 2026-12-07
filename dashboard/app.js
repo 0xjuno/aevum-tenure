@@ -44,9 +44,9 @@ const MODE_TAG = {
 };
 const NEEDS = {
   LEGACY_OPEN: "ECDSA alone, applied at once",
-  LEGACY_GUARDED: "ECDSA alone waits 60 days (demo 120 s); hybrid applies at once",
+  LEGACY_GUARDED: "ECDSA alone is queued and dies when the credential registers",
   HYBRID: "ECDSA and ML-DSA-65 together",
-  FROZEN: "Refused until a new credential is registered",
+  FROZEN: "Refused until the next commit registers",
 };
 
 function header(run) {
@@ -126,8 +126,8 @@ function raceRows(run, S) {
     if (s.status === "reverted") return `<span class="tag ref">Refused: ${esc((s.revert || "").replace(/\(.*\)$/, (m) => (m === "()" ? "" : m.replace(/\d{6,}/, "…"))))}</span>`;
     if (s.events.some((e) => e.name === "ActionQueued")) return '<span class="tag que">Queued, not applied</span>';
     if (s.events.some((e) => e.name === "QueuedVoided")) return '<span class="tag que">Voided</span>';
-    if (s.events.some((e) => e.name === "CommitVoided")) return '<span class="tag hyb">Registered, commit #1 voided</span>';
-    if (s.events.some((e) => e.name === "PolicySet")) return '<span class="tag hyb">Hybrid on</span>';
+    if (s.events.some((e) => e.name === "CommitVoided")) return '<span class="tag hyb">Registered, hybrid on, #1 voided</span>';
+    if (s.events.some((e) => e.name === "HybridVerified")) return '<span class="tag hyb">Applied with both signatures</span>';
     if (s.events.some((e) => e.name === "CredentialCommitted")) {
       const c = s.events.find((e) => e.name === "CredentialCommitted");
       return `<span class="tag ok">Commit #${c.args.index}</span>`;
@@ -138,14 +138,15 @@ function raceRows(run, S) {
     ["commitE", "Employer", "commitPQCCredential(hash of new key)", [t0, t0 + tl, "time lock"]],
     ["commitS", "Stand-in", "commitPQCCredential(its own key)", [k.commitS.time, k.commitS.time + tl, "its time lock"]],
     ["regNow", "Stand-in", "registerPQCCredential right away", null],
-    ["queue", "Stand-in", "act(CHANGE_PAYEE) with ECDSA alone", [k.queue.time, eta, "waits 120 s"]],
+    ["queue", "Stand-in", "act(CHANGE_PAYEE) with ECDSA alone", [k.queue.time, eta, `waits ${eta - k.queue.time} s`]],
     ["regLater", "Stand-in", "registerPQCCredential after its own lock", null],
-    ["regE", "Employer", "registerPQCCredential(reveal, ML-DSA-65 proof)", null],
-    ["policy", "Employer", "setAccountPolicy(HYBRID)", null],
+    ["regE", "Employer", "registerPQCCredential(reveal, ML-DSA-65 proof), sent by a relayer", null],
+    ["hybridAct", "Employer", "act(CHANGE_PAYEE contractor 3) with ECDSA + ML-DSA-65", null],
     ["ecdsaAgain", "Stand-in", "act(CHANGE_PAYEE) with ECDSA alone", null],
+    ["pauseRefused", "Stand-in", "act(PAUSE) with ECDSA alone", null],
     ["execQ", "Stand-in", "executeQueued(payee change)", null],
   ].filter(([key]) => k[key]);
-  const dot = (s) => (s.status === "reverted" ? "var(--ref)" : s.events.some((e) => /Queued/.test(e.name)) ? "var(--que)" : s.actor === "employer" ? "var(--hyb-mid)" : "#6b7280");
+  const dot = (s) => (s.status === "reverted" ? "var(--ref)" : s.events.some((e) => /Queued/.test(e.name)) ? "var(--que)" : s.actor === "employer" || s.actor === "relayer" ? "var(--hyb-mid)" : "#6b7280");
   const html = rows.map(([key, who, what, bar]) => {
     const s = k[key];
     const b = bar ? `<div class="rbar" style="left:${pct(bar[0])}%;width:${(pct(bar[1]) - pct(bar[0])).toFixed(2)}%"><span>${bar[2]}</span></div>` : "";
@@ -171,8 +172,8 @@ function screenRace(run) {
     ["1", "ECDSA admin runs payroll", "act(ADD_SCHEDULE), act(ISSUE_SESSION)", k.schedule0, "ECDSA"],
     ["2", "Commit to the hash of a new ML-DSA-65 key", "commitPQCCredential", k.commitE, "ECDSA"],
     ["3", "Wait out the time lock", "30 days (demo 60 s)", null, ""],
-    ["4", "Register: reveal the key, prove possession with an ML-DSA-65 signature", "registerPQCCredential", k.regE, "ECDSA + ML-DSA-65"],
-    ["5", "Turn on the hybrid policy", "setAccountPolicy(HYBRID)", k.policy, "ECDSA + ML-DSA-65"],
+    ["4", "Register: reveal the key and prove possession; the hybrid policy is on from this transaction", "registerPQCCredential (anyone may submit it)", k.regE, "ML-DSA-65 proof"],
+    ["5", "Every admin action now needs both signatures", "act(action, publicKey, sig)", k.hybridAct, "ECDSA + ML-DSA-65"],
     ["6", "Later: rotate or revoke the credential", "rotatePQCCredential, revokePQCCredential", null, "both keys"],
   ].map(([n, what, fn, s, sig]) => `
     <div class="ostep"><div class="on">${n}</div><div class="ob"><div class="ow">${what}</div>
@@ -194,14 +195,15 @@ function screenRace(run) {
         <div class="order">${order}</div>
       </div>
       <div>
-        <div class="key" style="margin-top:0"><b>Rule:</b> the earliest live commit of an account wins. A commit can be registered only after its time lock and within its reveal window, and only with an ML-DSA-65 signature by the committed key. While a commit waits, ECDSA-only changes to where money goes are queued for a full commit life and die when the employer registers.</div>
+        <div class="key" style="margin-top:0"><b>Rule:</b> the earliest live commit of an account wins. A commit can be registered only after its time lock and within its reveal window, with an ML-DSA-65 signature by the committed key over a digest bound to that commit. Anyone may submit it, so the owner never depends on its exposed account to land it, and the hybrid policy is on from that transaction. While a commit waits, ECDSA-only changes to where money goes are queued for longer than the commit can live and die at registration.</div>
         <div class="box"><div class="bt">Verification cost on Aevum</div><ul>
-          <li>Registration with its ML-DSA-65 check: ${n0(k.regE.gasUsed)} gas. Policy switch: ${n0(k.policy.gasUsed)} gas, about ${(Number(k.policy.gasUsed) / 1e9).toFixed(4)} tQDAY at 1 gwei.</li>
+          <li>Registration with its ML-DSA-65 check: ${n0(k.regE.gasUsed)} gas. A hybrid admin action: ${n0(k.hybridAct.gasUsed)} gas, about ${(Number(k.hybridAct.gasUsed) / 1e9).toFixed(4)} tQDAY at 1 gwei.</li>
           <li>Verifier ${ad(dep.verifier.address)}: eth-act/ml-dsa-fv v3, ${n0(dep.verifier.bytes)} bytes, identical to the upstream file.</li></ul></div>
         <div class="box" style="margin-top:12px"><div class="bt">Known limits</div><ul>
           <li>The commit has to exist before the ECDSA key is broken.</li>
           <li>If the employer misses its own reveal window, a later commit can register (test_limit_ownerMissesRevealWindow).</li>
-          <li>Whoever holds the ECDSA key can still pause pay or revoke a session; it cannot move money.</li></ul></div>
+          <li>While a commit waits, the ECDSA holder can pause pay or issue a session (the owner can undo both at once); neither can send money anywhere new.</li>
+          <li>After migration, admin transactions still come from the ECDSA account, so its holder could delay them; it cannot move money or stop pay.</li></ul></div>
       </div>
     </div>
   </section>`;
@@ -229,8 +231,8 @@ function screenPayroll(run) {
     return `<div class="plane"><div class="pn">Payee ${i + 1} <span class="mono sub">${short(payees[i], 6, 4)}</span></div><div class="pk">${marks}</div></div>`;
   };
   const band = (a, b, cls, label) => `<div class="band ${cls}" style="left:${x(a)}%;width:${(x(b) - x(a)).toFixed(2)}%"><span>${label}</span></div>`;
-  const tc = k.commitE.time, tr = k.regE.time, tp = k.policy.time;
-  const bands = band(A0, tc, "b-ecdsa", "ECDSA only") + band(tc, tr, "b-que", "Commit waiting") + band(tr, tp, "b-que2", "") + band(tp, end, "b-hyb", "Hybrid");
+  const tc = k.commitE.time, tr = k.regE.time;
+  const bands = band(A0, tc, "b-ecdsa", "ECDSA only") + band(tc, tr, "b-que", "Commit waiting") + band(tr, end, "b-hyb", "Hybrid");
   const ticks = Array.from({ length: months + 1 }, (_, m) => `<span style="left:${x(S + m * P)}%">Month ${m}</span>`).join("");
   const rows = pays.map((s) => {
     const ev = s.events.filter((e) => e.name === "Paid" && e.address.toLowerCase() === vA);
@@ -249,7 +251,7 @@ function screenPayroll(run) {
       <div class="tile"><div class="k">Months paid on time</div><div class="v">${c.monthsPaidA}<small>of ${months}</small></div><div class="s">${c.paymentsA} transfers to 3 contractors</div></div>
       <div class="tile"><div class="k">tUSD8 moved by migration txs</div><div class="v">${c.tusd8TransfersInMigrationTxs}</div><div class="s">Across ${migr.length} admin and stand-in txs</div></div>
       <div class="tile"><div class="k">Vault A balance</div><div class="v" style="font-size:22px">${t8(c.vaultA.startBalance)} → ${t8(c.vaultA.endBalance)}</div><div class="s">Down by exactly the ${t8(c.vaultA.paidByAgent)} paid</div></div>
-      <div class="tile"><div class="k">Payee 1 address</div><div class="v" style="font-size:22px">${c.payee0Unchanged ? "Unchanged" : "Changed"}</div><div class="s">Two stand-in attempts and its queued change failed</div></div>
+      <div class="tile"><div class="k">Payee 1 address</div><div class="v" style="font-size:22px">${c.payee0Unchanged ? "Unchanged" : "Changed"}</div><div class="s">The stand-in's payee changes and pause all failed</div></div>
     </div>
     <h3>Payments and the admin key on one time axis <span class="hint">60 s here stands for one month</span></h3>
     <div class="ptl">
@@ -272,7 +274,6 @@ function screenPayroll(run) {
 function modeAt(t, k) {
   if (t < k.commitE.time) return '<span class="tag ecdsa">ECDSA only</span>';
   if (t < k.regE.time) return '<span class="tag que">Commit waiting</span>';
-  if (t < k.policy.time) return '<span class="tag que">Registered</span>';
   return '<span class="tag hyb">Hybrid</span>';
 }
 
@@ -282,10 +283,11 @@ function screenHow(run, tests) {
   const k = stepsByKey(run);
   const grade = [
     ["Pay a due month", "Agent session key", "Agent session key", "Agent session key"],
-    ["Issue a session, unpause", "ECDSA, at once", "ECDSA, at once", "Hybrid"],
-    ["Change payee, amount, length; add schedule; claw back; set treasury", "ECDSA, at once", "ECDSA waits 60 days and dies on registration; hybrid at once", "Hybrid"],
-    ["Pause, revoke a session", "ECDSA", "ECDSA", "ECDSA (can only stop things)"],
-    ["Rotate or revoke the credential", "", "", "Both keys, hybrid"],
+    ["Issue or revoke a session, pause, unpause", "ECDSA, at once", "ECDSA, at once", "ECDSA + ML-DSA-65"],
+    ["Change payee, amount or length; add schedule; claw back; set treasury", "ECDSA, at once", "ECDSA is queued 120 s+ (60 days) and dies at registration", "ECDSA + ML-DSA-65"],
+    ["Register the committed key", "", "Anyone submits; ML-DSA-65 proof", ""],
+    ["Rotate the credential", "", "", "Old and new key"],
+    ["Revoke the credential", "", "", "Hybrid; places the next commit in the same tx; frozen until it registers"],
   ].map((r) => `<tr><td data-h="Action">${r[0]}</td><td data-h="No commit">${r[1]}</td><td data-h="Commit waiting">${r[2]}</td><td data-h="Hybrid">${r[3]}</td></tr>`).join("");
   const contracts = [
     ["ML-DSA-65 verifier", dep.verifier.address, dep.verifier.deployTx, `eth-act/ml-dsa-fv v3, unmodified, ${n0(dep.verifier.bytes)} bytes, CREATE2 with our salt`],
@@ -313,7 +315,7 @@ function screenHow(run, tests) {
   return `
   <section class="screen" id="how">
     ${head("how", 4, "How it works and evidence", [["Documentation", 10], ["Technical quality and platform integration", 15]])}
-    <h2 class="concl">Two contracts and one unmodified ML-DSA-65 verifier. The employer's transactions stay ECDSA-signed; after migration each money-route change also carries an ML-DSA-65 signature that the chain checks.</h2>
+    <h2 class="concl">Two contracts and one unmodified ML-DSA-65 verifier. The employer's transactions stay ECDSA-signed; after registration every admin action also carries an ML-DSA-65 signature that the chain checks.</h2>
     <div class="diagram" id="arch"></div>
     <div class="two" style="margin-top:6px">
       <div><h3>What each action needs</h3>
@@ -340,7 +342,7 @@ function drawArch(el, run) {
   const sa = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
   const boxes = {
     emp: ["Employer", ["ECDSA admin key signs each tx", "ML-DSA-65 key from 18 words"], sa(dep.vaults.A.admin)],
-    auth: ["MigrationAuthority", ["commit, time lock, register", "hybrid policy, rotate, revoke"], sa(dep.authority.address)],
+    auth: ["MigrationAuthority", ["commit, time lock, earliest wins", "register = hybrid on; rotate, revoke"], sa(dep.authority.address)],
     ver: ["ML-DSA-65 verifier", ["eth-act/ml-dsa-fv v3, unmodified", "pk 1952 B, sig 3309 B, empty context"], sa(dep.verifier.address)],
     agent: ["Payroll agent", ["session key only", "cap per month, expiry"], sa(dep.agent)],
     vault: ["PayrollVault", ["schedules, sessions", "graded admin actions, queue"], sa(dep.vaults.A.address)],
@@ -348,7 +350,7 @@ function drawArch(el, run) {
   };
   if (W < 720) {
     el.innerHTML = `<ol class="archlist">${[
-      ["emp", "signs commit, register, setAccountPolicy, act"], ["auth", "checks the ML-DSA-65 signature through the verifier"], ["ver", "returns 1 for a valid signature"],
+      ["emp", "signs the commit and every admin action"], ["auth", "checks the ML-DSA-65 signature through the verifier"], ["ver", "returns 1 for a valid signature"],
       ["vault", "asks MigrationAuthority which signature an action needs"], ["agent", "calls pay(ids) within its session"], ["pay", "receives each due month"],
     ].map(([id, verb]) => `<li><b>${boxes[id][0]}</b> <span class="mono sub">${boxes[id][2]}</span><div class="sub">${boxes[id][1].join(", ")}</div><div>${verb}</div></li>`).join("")}</ol>`;
     return;
@@ -371,8 +373,8 @@ function drawArch(el, run) {
   const midY0 = Y(0) + bh / 2, midY1 = Y(1) + bh / 2;
   const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
     <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4b5563"/></marker></defs>
-    ${arrow(X(0) + bw, midY0 - 10, X(1) - 2, midY0 - 10, "commit, register,", X(0) + bw + gap / 2, midY0 - 30)}
-    <text x="${X(0) + bw + gap / 2}" y="${midY0 - 17}" font-size="11.5" fill="#374151" text-anchor="middle">setAccountPolicy</text>
+    ${arrow(X(0) + bw, midY0 - 10, X(1) - 2, midY0 - 10, "commit, then register", X(0) + bw + gap / 2, midY0 - 30)}
+    <text x="${X(0) + bw + gap / 2}" y="${midY0 - 17}" font-size="11.5" fill="#374151" text-anchor="middle">(anyone may submit)</text>
     ${arrow(X(1) + bw, midY0, X(2) - 2, midY0, "pk, sig, digest", X(1) + bw + gap / 2, midY0 - 10)}
     <text x="${X(1) + bw + gap / 2}" y="${midY0 + 18}" font-size="11.5" fill="#374151" text-anchor="middle">1 if the signature is valid</text>
     ${arrow(X(1) + bw / 2, Y(1) - 2 + 0, X(1) + bw / 2, Y(0) + bh + 2, "", 0, 0)}

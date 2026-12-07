@@ -3,11 +3,15 @@ pragma solidity 0.8.28;
 
 /// @title MigrationAuthority
 /// @notice Moves an existing ECDSA admin key to a hybrid (ECDSA + ML-DSA-65) policy without moving funds.
-/// Follows the migration order in QDay's PQC roadmap (register an ML-DSA credential, enable a hybrid policy,
-/// rotate or revoke later) and uses its planned function names. Adds one thing the roadmap does not have:
-/// a credential must be committed first and can only be registered after a time lock, and the earliest
-/// live commit wins. Someone who later derives the ECDSA key (Q-Day) cannot register their own credential
-/// ahead of the owner, because the owner's commit is older.
+/// Follows the migration order in QDay's PQC roadmap (register an ML-DSA credential, hybrid policy, rotate or
+/// revoke later) and uses its planned function names, with three additions for accounts that already run money:
+/// - Commit first. A credential is committed by hash from the ECDSA account, can only be registered after a time
+///   lock and within a reveal window, and the earliest live commit wins. Someone who derives the ECDSA key after
+///   the commit (Q-Day) cannot register ahead of the owner.
+/// - Registration turns the hybrid policy on in the same transaction, so there is no moment where a credential
+///   exists while ECDSA alone still controls money. Anyone may submit a registration (commit and proof of
+///   possession authenticate it), so the owner does not depend on landing a transaction from its exposed EOA.
+/// - Revocation places the owner's next commit in the same transaction, so a revoke never reopens the race.
 ///
 /// ML-DSA-65 signatures are checked by an external verifier contract (eth-act/ml-dsa-fv v3, unmodified,
 /// Apache-2.0): calldata = publicKey (1952) || signature (3309) || message, empty context string,
@@ -15,20 +19,16 @@ pragma solidity 0.8.28;
 contract MigrationAuthority {
     uint256 public constant PK_LEN = 1952;
     uint256 public constant SIG_LEN = 3309;
-    bytes32 public constant DOMAIN_TAG = keccak256("Tenure.MigrationAuthority.v1");
+    bytes32 public constant DOMAIN_TAG = keccak256("Tenure.MigrationAuthority.v2");
     uint256 public constant MAX_OPEN_COMMITS = 16;
+    uint64 public constant MAX_WINDOW = 3650 days;
 
-    enum Policy {
-        ECDSA_ONLY,
-        HYBRID
-    }
-
-    /// LEGACY_OPEN: no live commit, no credential. ECDSA alone acts at once (the risky state).
-    /// LEGACY_GUARDED: a live commit or a registered credential while the policy is still ECDSA_ONLY.
-    ///   ECDSA alone still acts, but changes to where money goes must wait out the time lock.
-    /// HYBRID: credential registered and hybrid policy on. Money-route changes need ECDSA and ML-DSA together.
-    /// FROZEN: hybrid policy on but the credential was revoked. Money-route changes are refused until a new
-    ///   credential goes through commit, time lock and registration again.
+    /// LEGACY_OPEN: no credential, no live commit. ECDSA alone acts at once (the risky state).
+    /// LEGACY_GUARDED: no credential yet, a live commit waits. ECDSA alone still operates the vault, but changes
+    ///   to where money goes are queued and die when a credential is registered.
+    /// HYBRID: credential registered. Every admin action needs ECDSA and ML-DSA-65 together.
+    /// FROZEN: the credential was revoked; the owner's next commit waits. Admin actions are refused until it
+    ///   registers. Scheduled pay keeps running on existing sessions.
     enum Mode {
         LEGACY_OPEN,
         LEGACY_GUARDED,
@@ -43,8 +43,8 @@ contract MigrationAuthority {
 
     struct Account {
         bytes32 credential; // keccak256 of the registered ML-DSA-65 public key, zero if none
-        Policy policy;
-        uint64 epoch; // bumps on register, policy change, rotate, revoke; voids queued ECDSA-only actions
+        bool hybrid; // set at the first registration and never cleared
+        uint64 epoch; // bumps on register, rotate, revoke; kills queued ECDSA-only actions
         uint64 voidBelow; // commits with index below this are void
         uint64 registeredAt;
         uint256 nonce; // hybrid signature nonce
@@ -58,11 +58,10 @@ contract MigrationAuthority {
     mapping(address => Commit[]) internal commitsOf;
 
     event CredentialCommitted(address indexed account, uint256 indexed index, bytes32 commitment, uint64 revealAfter, uint64 expiresAt);
-    event CredentialRegistered(address indexed account, uint256 indexed index, bytes32 pkHash, uint64 epoch);
+    event CredentialRegistered(address indexed account, uint256 indexed index, bytes32 pkHash, uint64 epoch, address submitter);
     event CommitVoided(address indexed account, uint256 indexed index, bytes32 commitment);
-    event PolicySet(address indexed account, Policy policy, uint64 epoch);
     event CredentialRotated(address indexed account, bytes32 oldPkHash, bytes32 newPkHash, uint64 epoch);
-    event CredentialRevoked(address indexed account, bytes32 pkHash, uint64 epoch);
+    event CredentialRevoked(address indexed account, bytes32 pkHash, uint64 epoch, uint256 nextCommitIndex);
     event HybridVerified(address indexed account, address indexed consumer, bytes32 actionHash, uint256 nonce);
 
     error CredentialExists();
@@ -76,83 +75,60 @@ contract MigrationAuthority {
     error BadKeyLength();
     error KeyMismatch();
     error BadSignature();
-    error PolicyDowngrade();
-    error PolicyUnchanged();
     error EmptyCommitment();
     error TooManyCommits();
 
     constructor(address verifier_, uint64 timelock_, uint64 revealWindow_) {
         require(verifier_.code.length > 0, "verifier has no code");
         require(timelock_ > 0 && revealWindow_ > 0, "zero window");
+        require(timelock_ <= MAX_WINDOW && revealWindow_ <= MAX_WINDOW, "window too long");
         verifier = verifier_;
         timelock = timelock_;
         revealWindow = revealWindow_;
     }
 
-    // Commit and register. msg.sender is the legacy ECDSA account.
-
-    /// @notice Commit to a future ML-DSA-65 credential. Only while no credential is registered.
+    /// @notice Commit to a future ML-DSA-65 credential. Sent by the ECDSA account itself, before its key is at
+    /// risk. Only while no credential is registered.
     function commitPQCCredential(bytes32 commitment) external returns (uint256 index) {
-        if (commitment == bytes32(0)) revert EmptyCommitment();
-        Account storage a = accounts[msg.sender];
-        if (a.credential != bytes32(0)) revert CredentialExists();
-        Commit[] storage cs = commitsOf[msg.sender];
-        // Drop expired commits at the front so every loop over open commits stays under MAX_OPEN_COMMITS.
-        uint256 v = a.voidBelow;
-        while (v < cs.length && block.timestamp > cs[v].at + timelock + revealWindow) v++;
-        a.voidBelow = uint64(v);
-        if (cs.length - v >= MAX_OPEN_COMMITS) revert TooManyCommits();
-        index = cs.length;
-        commitsOf[msg.sender].push(Commit(commitment, uint64(block.timestamp)));
-        emit CredentialCommitted(msg.sender, index, commitment, uint64(block.timestamp) + timelock, uint64(block.timestamp) + timelock + revealWindow);
+        if (accounts[msg.sender].credential != bytes32(0)) revert CredentialExists();
+        index = _push(msg.sender, commitment);
     }
 
-    /// @notice Reveal a commit and register its credential. Needs: the commit's time lock is over, it has not
-    /// expired, no earlier commit of this account is still live, and a proof of possession (an ML-DSA-65
-    /// signature by the new key over the registration digest).
-    function registerPQCCredential(uint256 index, bytes calldata publicKey, bytes32 salt, bytes calldata popSig) external {
-        Account storage a = accounts[msg.sender];
+    /// @notice Reveal a commit and register its credential; the account is hybrid from this transaction on.
+    /// Anyone may submit it. Needs: the commit's time lock is over, its reveal window is open, no earlier commit of
+    /// the account is still live, and an ML-DSA-65 signature by the new key over a digest bound to this commit.
+    function registerPQCCredential(address account, uint256 index, bytes calldata publicKey, bytes32 salt, bytes calldata popSig) external {
+        Account storage a = accounts[account];
         if (a.credential != bytes32(0)) revert CredentialExists();
-        Commit[] storage cs = commitsOf[msg.sender];
+        Commit[] storage cs = commitsOf[account];
         if (index >= cs.length) revert BadCommitIndex();
         if (index < a.voidBelow) revert CommitVoid();
         if (publicKey.length != PK_LEN) revert BadKeyLength();
         bytes32 pkHash = keccak256(publicKey);
         Commit memory c = cs[index];
-        if (c.commitment != commitmentFor(msg.sender, pkHash, salt)) revert CommitMismatch();
+        if (c.commitment != commitmentFor(account, pkHash, salt)) revert CommitMismatch();
         uint64 revealAfter = c.at + timelock;
         if (block.timestamp < revealAfter) revert TimelockActive(revealAfter);
         if (block.timestamp > revealAfter + revealWindow) revert CommitExpired(revealAfter + revealWindow);
         for (uint256 j = a.voidBelow; j < index; j++) {
             if (block.timestamp <= cs[j].at + timelock + revealWindow) revert EarlierCommitPending(j);
         }
-        if (!_mldsa(publicKey, registrationDigest(msg.sender, pkHash), popSig)) revert BadSignature();
+        if (!_mldsa(publicKey, registrationDigest(account, pkHash, c.commitment, a.epoch), popSig)) revert BadSignature();
 
         uint256 from = a.voidBelow;
         a.voidBelow = uint64(cs.length);
         a.credential = pkHash;
+        a.hybrid = true;
         a.registeredAt = uint64(block.timestamp);
         a.epoch += 1;
-        emit CredentialRegistered(msg.sender, index, pkHash, a.epoch);
+        emit CredentialRegistered(account, index, pkHash, a.epoch, msg.sender);
         for (uint256 j = from; j < cs.length; j++) {
-            if (j != index) emit CommitVoided(msg.sender, j, cs[j].commitment);
+            if (j != index) emit CommitVoided(account, j, cs[j].commitment);
         }
     }
 
-    /// @notice Turn on the hybrid policy. One way: there is no switch back to ECDSA_ONLY.
-    function setAccountPolicy(Policy policy, bytes calldata publicKey, bytes calldata sig) external {
-        Account storage a = accounts[msg.sender];
-        if (a.credential == bytes32(0)) revert NoCredential();
-        if (policy == a.policy) revert PolicyUnchanged();
-        if (policy == Policy.ECDSA_ONLY) revert PolicyDowngrade();
-        _checkHybrid(msg.sender, address(this), keccak256(abi.encode("setAccountPolicy", policy)), publicKey, sig);
-        a.policy = policy;
-        a.epoch += 1;
-        emit PolicySet(msg.sender, policy, a.epoch);
-    }
-
-    /// @notice Replace the credential. The old and the new key both sign the same digest, and the tx comes
-    /// from the ECDSA account, so rotation is always hybrid.
+    /// @notice Replace the credential. The old and the new key both sign the same digest, and the tx comes from
+    /// the ECDSA account.
     function rotatePQCCredential(bytes calldata oldPk, bytes calldata oldSig, bytes calldata newPk, bytes calldata newSig) external {
         Account storage a = accounts[msg.sender];
         if (a.credential == bytes32(0)) revert NoCredential();
@@ -168,30 +144,31 @@ contract MigrationAuthority {
         emit CredentialRotated(msg.sender, oldHash, newHash, a.epoch);
     }
 
-    /// @notice Revoke the credential (hybrid-signed). If the hybrid policy was on, the account becomes FROZEN:
-    /// money-route changes stop until a new credential goes through commit, time lock and registration.
-    function revokePQCCredential(bytes calldata publicKey, bytes calldata sig) external {
+    /// @notice Revoke the credential (hybrid-signed) and place the owner's next commit in the same transaction.
+    /// Every older commit is void, the new one is the earliest, and the account stays FROZEN until it registers.
+    function revokePQCCredential(bytes calldata publicKey, bytes calldata sig, bytes32 nextCommitment) external {
         Account storage a = accounts[msg.sender];
         if (a.credential == bytes32(0)) revert NoCredential();
-        _checkHybrid(msg.sender, address(this), keccak256("revokePQCCredential"), publicKey, sig);
+        _checkHybrid(msg.sender, address(this), keccak256(abi.encode("revokePQCCredential", nextCommitment)), publicKey, sig);
         bytes32 old = a.credential;
         a.credential = bytes32(0);
         a.voidBelow = uint64(commitsOf[msg.sender].length);
         a.epoch += 1;
-        emit CredentialRevoked(msg.sender, old, a.epoch);
+        uint256 idx = _push(msg.sender, nextCommitment);
+        emit CredentialRevoked(msg.sender, old, a.epoch, idx);
     }
 
     /// @notice Called by a consumer contract (the payroll vault) after it has checked that the tx sender is
-    /// `account`. The digest binds the consumer address, so a signature made for one vault cannot be used
-    /// on another, and the nonce makes each signature single use.
+    /// `account`. The digest binds the consumer address, so a signature made for one vault cannot be used on
+    /// another, and the nonce makes each signature single use.
     function verifyHybrid(address account, bytes32 actionHash, bytes calldata publicKey, bytes calldata sig) external {
         _checkHybrid(account, msg.sender, actionHash, publicKey, sig);
     }
 
     function modeOf(address account) public view returns (Mode) {
         Account storage a = accounts[account];
-        if (a.policy == Policy.HYBRID) return a.credential == bytes32(0) ? Mode.FROZEN : Mode.HYBRID;
-        if (a.credential != bytes32(0)) return Mode.LEGACY_GUARDED;
+        if (a.credential != bytes32(0)) return Mode.HYBRID;
+        if (a.hybrid) return Mode.FROZEN;
         return liveCommitIndex(account) == type(uint256).max ? Mode.LEGACY_OPEN : Mode.LEGACY_GUARDED;
     }
 
@@ -206,12 +183,11 @@ contract MigrationAuthority {
         return type(uint256).max;
     }
 
-    /// @notice How long an ECDSA-only money-route change waits while a commit is live or a credential is
-    /// registered without the hybrid policy. Equal to a commit's whole life (time lock plus reveal window), so a
-    /// change queued after the owner's commit can never mature before the owner's commit has had its full
-    /// chance to register, and registration voids it.
+    /// @notice How long an ECDSA-only money-route change waits while a commit is live: one second more than a
+    /// commit's whole life, so a change queued after the owner's commit cannot mature while that commit can still
+    /// register, and registration (which moves the epoch) kills it.
     function guardDelay() public view returns (uint64) {
-        return timelock + revealWindow;
+        return timelock + revealWindow + 1;
     }
 
     function epochOf(address account) external view returns (uint64) {
@@ -238,12 +214,29 @@ contract MigrationAuthority {
         return keccak256(abi.encode(account, pkHash, salt));
     }
 
-    function registrationDigest(address account, bytes32 pkHash) public view returns (bytes32) {
-        return keccak256(abi.encode(DOMAIN_TAG, block.chainid, address(this), "registerPQCCredential", account, pkHash));
+    /// @notice What the new key signs to prove possession: bound to this chain and contract, the account, the
+    /// key, the exact commit and the account epoch, so an old proof cannot be replayed after a revoke.
+    function registrationDigest(address account, bytes32 pkHash, bytes32 commitment, uint64 epoch) public view returns (bytes32) {
+        return keccak256(abi.encode(DOMAIN_TAG, block.chainid, address(this), "registerPQCCredential", account, pkHash, commitment, epoch));
     }
 
     function hybridDigest(address account, address consumer, bytes32 actionHash, uint256 nonce) public view returns (bytes32) {
         return keccak256(abi.encode(DOMAIN_TAG, block.chainid, address(this), consumer, account, actionHash, nonce));
+    }
+
+    function _push(address account, bytes32 commitment) internal returns (uint256 index) {
+        if (commitment == bytes32(0)) revert EmptyCommitment();
+        Account storage a = accounts[account];
+        Commit[] storage cs = commitsOf[account];
+        // Drop expired commits at the front so every loop over open commits stays under MAX_OPEN_COMMITS.
+        uint256 v = a.voidBelow;
+        while (v < cs.length && block.timestamp > cs[v].at + timelock + revealWindow) v++;
+        // forge-lint: disable-next-line(unsafe-typecast)
+        a.voidBelow = uint64(v);
+        if (cs.length - v >= MAX_OPEN_COMMITS) revert TooManyCommits();
+        index = cs.length;
+        cs.push(Commit(commitment, uint64(block.timestamp)));
+        emit CredentialCommitted(account, index, commitment, uint64(block.timestamp) + timelock, uint64(block.timestamp) + timelock + revealWindow);
     }
 
     function _checkHybrid(address account, address consumer, bytes32 actionHash, bytes calldata publicKey, bytes calldata sig) internal {

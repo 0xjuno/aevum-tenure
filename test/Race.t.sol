@@ -8,13 +8,14 @@ import {PayrollVault} from "../src/PayrollVault.sol";
 /// Race orderings (fast mock verifier). The owner commits first; the stand-in gets the ECDSA key at a random
 /// later time and tries, in random order and at random times, to commit its own credential, queue a payee
 /// change, register right away and register after its own time lock, and to execute the queued change when
-/// it matures. The owner registers at a random time inside its reveal window and turns the hybrid policy on.
+/// it matures, and to pause pay once the owner has registered. The owner registers (through a relayer) at a random
+/// time inside its reveal window, which turns the hybrid policy on.
 /// The agent pays every month. Whatever the order, the owner's key must win, the payee must not change and
 /// every due month must be paid exactly once.
 contract RaceTest is Base {
     enum Step {
         OWNER_REGISTER,
-        OWNER_POLICY,
+        S_PAUSE,
         S_COMMIT,
         S_QUEUE,
         S_REGISTER_NOW,
@@ -50,7 +51,7 @@ contract RaceTest is Base {
         Ev[] memory evs = new Ev[](16);
         uint256 n;
         evs[n++] = Ev(tR, Step.OWNER_REGISTER);
-        evs[n++] = Ev(tR + uint64(bound(policyLag, 0, 3 days)), Step.OWNER_POLICY);
+        evs[n++] = Ev(tR + uint64(bound(policyLag, 0, 3 days)), Step.S_PAUSE);
         uint64 tc = leak + uint64(bound(g1, 0, 20 days));
         evs[n++] = Ev(tc, Step.S_COMMIT);
         uint64 tq = leak + uint64(bound(g2, 0, 20 days));
@@ -88,8 +89,12 @@ contract RaceTest is Base {
     function _run(Step s) internal {
         if (s == Step.OWNER_REGISTER) {
             _register(0, "employer", SALT_E);
-        } else if (s == Step.OWNER_POLICY) {
-            _policyOn("employer");
+        } else if (s == Step.S_PAUSE) {
+            // After registration the stand-in can no longer stop pay with ECDSA alone.
+            vm.prank(employer);
+            try vault.act(_simple(PayrollVault.Kind.PAUSE), "", "") {
+                standInWins++;
+            } catch {}
         } else if (s == Step.S_COMMIT) {
             bytes32 c = auth.commitmentFor(employer, keccak256(_pk("standin")), SALT_S);
             vm.prank(employer);
@@ -105,14 +110,14 @@ contract RaceTest is Base {
         } else if (s == Step.S_REGISTER_NOW || s == Step.S_REGISTER_LATER) {
             if (sIndex == type(uint256).max) return;
             bytes memory pk = _pk("standin");
-            (, bytes memory pop) = _sign("standin", auth.registrationDigest(employer, keccak256(pk)));
+            bytes32 c = auth.commitmentFor(employer, keccak256(pk), SALT_S);
+            (, bytes memory pop) = _sign("standin", auth.registrationDigest(employer, keccak256(pk), c, auth.epochOf(employer)));
             vm.prank(employer);
-            try auth.registerPQCCredential(sIndex, pk, SALT_S, pop) {
+            try auth.registerPQCCredential(employer, sIndex, pk, SALT_S, pop) {
                 standInWins++;
             } catch {}
         } else if (s == Step.S_EXECUTE) {
             if (sQueue == type(uint256).max) return;
-            vm.prank(employer);
             try vault.executeQueued(sQueue, _payeeChange(0, standInPayee)) {
                 if (vault.queuedAt(sQueue).state == 2) standInWins++;
             } catch {}

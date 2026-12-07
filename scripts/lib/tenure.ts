@@ -5,7 +5,7 @@ import {
 import { AUTH, ERC20_ABI, GAS_PRICE, VAULT, decodeLogs, wallet, type Step, type Wallet } from "./contracts.ts";
 import { signDigest, type PqKey } from "./mldsa.ts";
 
-export const Kind = { ADD_SCHEDULE: 0, CHANGE_PAYEE: 1, CHANGE_SCHEDULE: 2, CLAWBACK: 3, SET_TREASURY: 4, ISSUE_SESSION: 5, UNPAUSE: 6 } as const;
+export const Kind = { ADD_SCHEDULE: 0, CHANGE_PAYEE: 1, CHANGE_SCHEDULE: 2, CLAWBACK: 3, SET_TREASURY: 4, ISSUE_SESSION: 5, REVOKE_SESSION: 6, PAUSE: 7, UNPAUSE: 8, CANCEL_QUEUED: 9 } as const;
 export type KindT = (typeof Kind)[keyof typeof Kind];
 export type Action = { kind: KindT; id: bigint; a: Hex; b: bigint; c: bigint; d: number };
 export const ZERO = "0x0000000000000000000000000000000000000000" as Hex;
@@ -98,8 +98,7 @@ export async function vaultActionHash(pub: PublicClient, vault: Hex, a: Action):
 }
 
 // Same action hashes the authority computes for its own hybrid-signed calls.
-export const policyActionHash = (policy = 1) =>
-  keccak256(encodeAbiParameters([{ type: "string" }, { type: "uint8" }], ["setAccountPolicy", policy]));
 export const rotateActionHash = (newPkHash: Hex) =>
   keccak256(encodeAbiParameters([{ type: "string" }, { type: "bytes32" }], ["rotatePQCCredential", newPkHash]));
-export const revokeActionHash = () => keccak256(toHex("revokePQCCredential"));
+export const revokeActionHash = (nextCommitment: Hex) =>
+  keccak256(encodeAbiParameters([{ type: "string" }, { type: "bytes32" }], ["revokePQCCredential", nextCommitment]));

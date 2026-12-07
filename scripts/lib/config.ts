@@ -7,3 +7,5 @@ export const PAY_B = [10_000n];
 // Vault B pays one contractor; the address is derived from a fixed label (no key exists for it).
 export const PAYEE_B = getAddress("0x" + keccak256(toHex("tenure demo vault B payee")).slice(-40));
 
+// Contractor 3's new address in step 3 (a legitimate hybrid-signed change); derived from a fixed label.
+export const PAYEE_C_NEW = getAddress("0x" + keccak256(toHex("tenure demo contractor 3 new address")).slice(-40));

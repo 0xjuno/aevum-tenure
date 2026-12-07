@@ -1,7 +1,7 @@
 // Aevum runs Shanghai: Cancun opcodes (TLOAD 0x5c, TSTORE 0x5d, MCOPY 0x5e, BLOBHASH 0x49, BLOBBASEFEE 0x4a)
 // deploy but fail at run time. Scan our compiled runtime bytecode, skipping PUSH data, and fail if any appear.
-// The verifier bytecode is reported separately: a linear scan can read data bytes as opcodes there, and it is
-// known to run on Aevum (our fork tests and the existing salt-0 copy).
+// The verifier bytecode is reported separately: it has two real MCOPY instructions (offsets 14563, 14594) in a
+// branch that 32-byte messages never take; test/VerifierShanghai.t.sol checks random vectors under Shanghai.
 import { readFileSync } from "node:fs";
 import { root } from "./lib/contracts.ts";
 import { verifierRuntime } from "./lib/verifier.ts";

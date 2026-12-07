@@ -42,7 +42,6 @@ contract Timeline48Test is Base {
             if (m == 7) {
                 uint256 before = t.balanceOf(address(vault));
                 _register(e, "employer", SALT_E);
-                _policyOn("employer");
                 assertEq(t.balanceOf(address(vault)), before, "migration moved funds");
                 assertEq(uint256(auth.modeOf(employer)), uint256(MigrationAuthority.Mode.HYBRID));
             }

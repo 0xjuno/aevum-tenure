@@ -17,7 +17,7 @@ What the run shows, in three steps:
 
 1. Setup: the employer runs a 48-month payroll under its ECDSA key. The agent pays month 0. The employer commits to the hash of a new ML-DSA-65 key.
 2. Race: a stand-in that holds a copy of the same ECDSA key (what Q-Day would give an attacker) commits its own ML-DSA-65 key, tries to register it, and tries to redirect a payee. The older commit wins.
-3. Hybrid on: the employer registers with an ML-DSA-65 proof of possession and turns on the hybrid policy. ECDSA alone can no longer redirect money. Payroll never pauses.
+3. Hybrid: the employer's registration (submitted by a relayer, not the exposed account) carries an ML-DSA-65 proof of possession and turns the hybrid policy on in the same transaction. From then on ECDSA alone can neither redirect money nor pause pay; the employer's own change goes through with both signatures. The agent pays every month throughout.
 
 <!-- gen:run -->
 <!-- /gen -->
@@ -44,15 +44,15 @@ QDay's roadmap already describes the way out: "existing accounts register an ML-
 ## What Tenure does
 
 - Migration list (`scripts/exposure.ts`): for each payroll vault, whether the admin key has signed before, what it still controls (tUSD8 held, still owed, months left), whether a commit exists, and what signature a payee change needs right now. Vaults with an exposed key and no commit are flagged.
-- Commit first, then register: the employer commits to the hash of its new ML-DSA-65 key. A commit can be registered only after a time lock and within a reveal window, only with an ML-DSA-65 signature by the committed key, and only if no older commit of the same account is still live. The earliest commit wins.
-- Graded admin actions (`PayrollVault.act`): what signature an action needs depends on the migration state. While a commit waits, ECDSA-only changes to where money goes are queued for a full commit life and die if the employer registers. After the hybrid policy is on, they need ECDSA and ML-DSA-65 together.
+- Commit first, then register: the employer commits to the hash of its new ML-DSA-65 key. A commit can be registered only after a time lock and within a reveal window, only with an ML-DSA-65 signature by the committed key over a digest bound to that commit, and only if no older commit of the same account is still live. The earliest commit wins. Anyone may submit the registration, so the owner does not depend on landing a transaction from its exposed account, and the hybrid policy is on from that transaction: there is no moment where a credential exists while ECDSA alone still rules.
+- Graded admin actions (`PayrollVault.act`): what signature an action needs depends on the migration state. While a commit waits, ECDSA-only changes to where money goes are queued for longer than a commit can live and die at registration. After registration every admin action, pause included, needs ECDSA and ML-DSA-65 together.
 - Payroll that never stops: the agent pays with a session key that is capped per month and expires. Migration does not touch sessions, schedules or the vault balance.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  E["Employer<br/>ECDSA admin key<br/>+ ML-DSA-65 key"] -- "commit, register,<br/>setAccountPolicy" --> MA["MigrationAuthority"]
+  E["Employer<br/>ECDSA admin key<br/>+ ML-DSA-65 key"] -- "commit, then register<br/>(anyone may submit)" --> MA["MigrationAuthority"]
   MA -- "staticcall pk‖sig‖digest" --> V["ML-DSA-65 verifier<br/>eth-act/ml-dsa-fv v3"]
   E -- "act(action, pk, sig)" --> PV["PayrollVault"]
   PV -- "modeOf, verifyHybrid" --> MA
@@ -60,31 +60,32 @@ flowchart LR
   PV -- "tUSD8 transfer" --> P["Contractors"]
 ```
 
-- `src/MigrationAuthority.sol`: commits, time lock, earliest-commit rule, registration with proof of possession, one-way hybrid policy, rotation (old and new key both sign), revocation (the account freezes until a new credential goes through commit and registration again), and `verifyHybrid` for vaults. Each hybrid signature covers chain id, the authority, the calling vault, the account, the action hash and a nonce, so it works once and only on the vault it was made for.
+- `src/MigrationAuthority.sol`: commits, time lock, earliest-commit rule, registration with proof of possession that also turns the hybrid policy on, rotation (old and new key both sign), revocation (hybrid-signed; it places the owner's next commit in the same transaction, so a revoke never reopens the race, and the account stays frozen until that commit registers), and `verifyHybrid` for vaults. Each hybrid signature covers chain id, the authority, the calling vault, the account, the action hash and a nonce, so it works once and only on the vault it was made for.
 - `src/PayrollVault.sol`: schedules, agent sessions with a cap per month and an expiry, graded admin actions, the queue for ECDSA-only changes while a commit waits.
 - ML-DSA-65 verification runs in an external contract: the eth-act/ml-dsa-fv v3 bytecode, unmodified (Apache-2.0, see `NOTICE`), deployed with CREATE2 under our own salt. `scripts/deploy.ts` checks the deployed runtime against `verifier/mldsa65_v3_runtime.hex` byte for byte. Calldata is public key (1952 bytes), signature (3309 bytes) and message, with the empty context string of FIPS 204.
 - Keys: the ML-DSA-65 key comes from an 18-word mnemonic, derived the same way as QDay's Go SDK (`pqc/mnemonic.go`). `test/sdk-vector.test.ts` reproduces the SDK's published test vector. Signing uses `@noble/post-quantum`.
 
 ### What each action needs
 
-| Action | No commit | Commit waiting or credential registered | Hybrid policy on |
-|---|---|---|---|
-| Pay a due month | agent session key | agent session key | agent session key |
-| Issue a session, unpause | ECDSA, at once | ECDSA, at once | ECDSA + ML-DSA-65 |
-| Add a schedule, change a payee, amount or length, claw back, set treasury | ECDSA, at once | ECDSA is queued for time lock plus reveal window and dies on registration; ECDSA + ML-DSA-65 at once | ECDSA + ML-DSA-65 |
-| Pause, revoke a session | ECDSA | ECDSA | ECDSA |
-| Rotate or revoke the credential | | | old and new key, hybrid |
+| Action | No commit | Commit waiting | Registered (hybrid) | Revoked, next commit waiting |
+|---|---|---|---|---|
+| Pay a due month | agent session key | agent session key | agent session key | agent session key |
+| Issue or revoke a session, pause, unpause, cancel a queued change | ECDSA, at once | ECDSA, at once | ECDSA + ML-DSA-65 | refused |
+| Add a schedule, change a payee, amount or length, claw back, set treasury | ECDSA, at once | ECDSA is queued one second longer than a commit can live and dies at registration | ECDSA + ML-DSA-65 | refused |
+| Register the committed key | | anyone submits, with the ML-DSA-65 proof | | anyone submits, with the ML-DSA-65 proof |
+| Rotate the credential | | | old and new key | |
+| Revoke the credential | | | hybrid, with the next commit | |
 
-Issuing a session and unpausing cannot send money anywhere new, so they stay ECDSA-only before migration; that is what keeps pay running while a commit waits.
+Operating actions cannot send money anywhere new, so before registration they stay ECDSA-only; that keeps pay running while a commit waits.
 
 ### Mapping to QDay's PQC roadmap
 
 | QDay roadmap (planned API) | Tenure |
 |---|---|
-| `registerPQCCredential()` | `registerPQCCredential(index, publicKey, salt, proofSig)` after `commitPQCCredential(commitment)` |
-| `setAccountPolicy()` | `setAccountPolicy(HYBRID, publicKey, sig)`, one way |
+| `registerPQCCredential()` | `registerPQCCredential(account, index, publicKey, salt, proofSig)` after `commitPQCCredential(commitment)`; anyone may submit |
+| `setAccountPolicy()` | folded into registration: the policy is hybrid from the registering transaction and cannot go back |
 | `rotatePQCCredential()` | `rotatePQCCredential(oldPk, oldSig, newPk, newSig)` |
-| `revokePQCCredential()` | `revokePQCCredential(publicKey, sig)`, freezes money-route changes |
+| `revokePQCCredential()` | `revokePQCCredential(publicKey, sig, nextCommitment)`, frozen until the next commit registers |
 | `upgradeToPQCAccount()` | not built; needs QDay's native PQ accounts |
 | ML-DSA-65 precompile (not live on Aevum yet) | external verifier contract with the same input layout |
 
@@ -99,7 +100,7 @@ Waiting 30 days does not fit a demo, so the testnet deployment uses a demo clock
 | Pay period | 30 days | 60 s |
 | Time lock after a commit | 30 days | 60 s |
 | Reveal window after the lock | 30 days | 60 s |
-| ECDSA-only route change wait | 60 days | 120 s |
+| ECDSA-only route change wait | 60 days and 1 s | 121 s |
 | Schedule | 48 months | 48 periods |
 
 ## Run it
@@ -128,10 +129,13 @@ The screens in `dashboard/` read `dashboard/data/` and need no build: serve the 
 
 - A commit protects only if it exists before the ECDSA key is broken. Vaults without a commit are flagged in the migration list.
 - If the employer misses its own reveal window, a later commit can register (`test_limit_ownerMissesRevealWindow`).
-- Whoever holds the ECDSA key can still pause payroll or revoke a session, also after migration. It cannot move money. Unpausing needs the hybrid signature.
-- The employer's transactions are still ECDSA-signed; the ML-DSA-65 signature travels in calldata and is checked by the contract. Native PQ accounts on Aevum are on QDay's roadmap.
+- While a commit waits, whoever holds the ECDSA key can pause pay, issue a session or cancel a queued change; the owner can undo the first two at once, and none of them sends money anywhere new. A session issued then survives registration until the owner revokes it with both signatures.
+- After registration the admin's transactions still come from its ECDSA account (the ML-DSA-65 signature travels in calldata), so the holder of that key could delay them. It cannot move money or stop pay. Native PQ accounts on Aevum are on QDay's roadmap.
+- Losing the ML-DSA-65 key after registration locks every admin action; pay continues until the session expires. Keep the 18-word phrase like any wallet seed.
+- A hybrid signature has no deadline; a signed action that never landed stays valid until the next hybrid action moves the nonce.
+- The verifier bytecode contains two MCOPY instructions (Cancun) in a branch our inputs never reach: `test/VerifierShanghai.t.sol` runs random valid and tampered vectors with 32-byte messages under Shanghai rules and all give the right answer. If that branch ever ran on Aevum, the call would fail and the signature would count as invalid.
 - One hybrid check costs about 3.9M gas on Aevum without a precompile.
-- The contracts have not been audited.
+- The contracts have not been audited. An independent review on 12-07 (before the testnet deployment) found two high-severity paths around revocation and an ECDSA-only window after registration; the design above closes them, and each finding is a regression test (`test/Attacks.t.sol`, A17 to A23).
 
 ## Built with an AI coding tool
 

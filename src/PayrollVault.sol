@@ -12,20 +12,21 @@ interface IERC20 {
 /// @title PayrollVault
 /// @notice One employer's payroll and vesting vault in tUSD8. A payroll agent pays due periods with a scoped
 /// session key (cap per period, expiry). The employer's admin authority lives in MigrationAuthority, so the
-/// admin key can move from ECDSA to a hybrid ECDSA + ML-DSA-65 policy while payments keep going and the
-/// vault balance never moves.
+/// admin key can move from ECDSA to a hybrid ECDSA + ML-DSA-65 policy while payments keep going and the vault
+/// balance never moves.
 ///
-/// Grade rules (what signature each admin action needs):
-/// - pay: the agent's session key, in every mode.
-/// - pause, revokeSession, cancelQueued: the ECDSA admin alone, in every mode (they only stop things).
-/// - money-route actions (add schedule, change payee, change amount or length, claw back, set treasury):
-///     LEGACY_OPEN    ECDSA alone, at once
-///     LEGACY_GUARDED ECDSA alone is queued for guardDelay (time lock plus reveal window) and dies if the account epoch changes
-///                    (a credential gets registered or the policy changes); a valid hybrid signature acts at once
-///     HYBRID         hybrid signature only
-///     FROZEN         refused
-/// - operating actions (issue a session, unpause): they cannot send money anywhere new, so ECDSA alone acts at
-///   once before migration (payroll keeps running while a commit waits); hybrid only after; refused when FROZEN.
+/// Every admin action goes through act() and is graded by the admin's mode:
+///                    money-route actions                operating actions
+///                    (add schedule, change payee,       (issue or revoke a session, pause, unpause,
+///                    amount or length, claw back,       cancel a queued change)
+///                    set treasury)
+///   LEGACY_OPEN      ECDSA alone, at once               ECDSA alone, at once
+///   LEGACY_GUARDED   ECDSA alone is queued for          ECDSA alone, at once (pay keeps running while
+///                    guardDelay and dies when a         a commit waits)
+///                    credential is registered
+///   HYBRID           ECDSA + ML-DSA-65                  ECDSA + ML-DSA-65
+///   FROZEN           refused                            refused
+/// pay() needs only the agent's session key, in every mode.
 contract PayrollVault {
     enum Kind {
         ADD_SCHEDULE, // a: payee, b: amountPerPeriod, c: start, d: periods
@@ -34,7 +35,10 @@ contract PayrollVault {
         CLAWBACK, // b: amount, sent to treasury
         SET_TREASURY, // a: new treasury
         ISSUE_SESSION, // a: agent, b: cap per period, c: expiresAt
-        UNPAUSE
+        REVOKE_SESSION, // a: agent
+        PAUSE,
+        UNPAUSE,
+        CANCEL_QUEUED // id: queue id
     }
 
     struct Action {
@@ -63,7 +67,7 @@ contract PayrollVault {
         bytes32 actionHash;
         uint64 eta;
         uint64 epoch;
-        uint8 state; // 1 queued, 2 executed, 3 cancelled
+        uint8 state; // 1 queued, 2 executed, 3 voided or cancelled
     }
 
     IERC20 public immutable token;
@@ -99,11 +103,11 @@ contract PayrollVault {
     error OverCap(uint256 wouldSpend, uint256 cap);
     error IsPaused();
     error NothingDue(uint256 scheduleId);
+    error IdsNotIncreasing();
     error Frozen();
     error HybridRequired();
     error NotQueued();
     error TooEarly(uint64 eta);
-    error EpochChanged();
     error BadAction();
     error TransferFailed();
 
@@ -118,16 +122,9 @@ contract PayrollVault {
         anchor = anchor_;
     }
 
-    modifier onlyAdmin() {
-        if (msg.sender != admin) revert NotAdmin();
-        _;
-    }
-
-    // Payments by the agent session key
-
-    /// @notice Pay the next due period of each listed schedule. Each schedule pays at most one period per call,
-    /// a period is paid at most once (paid counter), and the total per agent per period index stays under the
-    /// session cap.
+    /// @notice Pay the next due period of each listed schedule. Ids must be strictly increasing, so each schedule
+    /// pays at most one period per call; a period is paid at most once (paid counter); the total per agent per
+    /// period index stays under the session cap.
     function pay(uint256[] calldata ids) external returns (uint256 total) {
         if (paused) revert IsPaused();
         Session memory s = sessions[msg.sender];
@@ -135,6 +132,7 @@ contract PayrollVault {
         if (block.timestamp >= s.expiresAt) revert SessionExpired();
         uint256 pIdx = currentPeriodIndex();
         for (uint256 i = 0; i < ids.length; i++) {
+            if (i > 0 && ids[i] <= ids[i - 1]) revert IdsNotIncreasing();
             Schedule storage sc = schedules[ids[i]];
             uint32 k = sc.paid;
             if (k >= sc.periods || block.timestamp < uint256(sc.start) + uint256(k) * period) revert NothingDue(ids[i]);
@@ -148,41 +146,21 @@ contract PayrollVault {
         spentInPeriod[msg.sender][pIdx] = spent;
     }
 
-    // Protective actions: ECDSA admin alone, any mode
-
-    function pause() external onlyAdmin {
-        paused = true;
-        emit Paused(true);
-    }
-
-    function revokeSession(address agent) external onlyAdmin {
-        delete sessions[agent];
-        emit SessionRevoked(agent);
-    }
-
-    function cancelQueued(uint256 queueId) external onlyAdmin {
-        Queued storage q = queue[queueId];
-        if (q.state != 1) revert NotQueued();
-        q.state = 3;
-        emit QueuedCancelled(queueId);
-    }
-
-    // Graded admin actions
-
-    /// @notice Act with ECDSA alone (empty publicKey) or with a hybrid signature. See the grade rules above.
-    /// @return queueId the queue slot used (executed at once or waiting), or type(uint256).max for hybrid
-    function act(Action calldata action, bytes calldata publicKey, bytes calldata sig) external onlyAdmin returns (uint256 queueId) {
+    /// @notice Every admin action. ECDSA alone: pass an empty publicKey. Hybrid: the tx from the admin plus an
+    /// ML-DSA-65 signature over the authority's digest for this vault, this action and the current nonce.
+    /// @return queueId the queue slot (executed at once or waiting), or type(uint256).max for a hybrid action
+    function act(Action calldata action, bytes calldata publicKey, bytes calldata sig) external returns (uint256 queueId) {
+        if (msg.sender != admin) revert NotAdmin();
         bytes32 h = actionHash(action);
         MigrationAuthority.Mode mode = authority.modeOf(admin);
+        if (mode == MigrationAuthority.Mode.FROZEN) revert Frozen();
         if (publicKey.length > 0) {
-            if (mode == MigrationAuthority.Mode.FROZEN) revert Frozen();
             authority.verifyHybrid(admin, h, publicKey, sig);
             _apply(action);
             emit ActionExecuted(type(uint256).max, action.kind, h, mode, true);
             return type(uint256).max;
         }
         if (mode == MigrationAuthority.Mode.HYBRID) revert HybridRequired();
-        if (mode == MigrationAuthority.Mode.FROZEN) revert Frozen();
         queueId = queue.length;
         if (mode == MigrationAuthority.Mode.LEGACY_OPEN || !isRoute(action.kind)) {
             queue.push(Queued(h, uint64(block.timestamp), authority.epochOf(admin), 2));
@@ -196,9 +174,9 @@ contract PayrollVault {
         }
     }
 
-    /// @notice Run a queued ECDSA-only action after its wait, if the account epoch has not moved since.
-    /// The admin passes the same action again; only its hash was stored.
-    function executeQueued(uint256 queueId, Action calldata action) external onlyAdmin {
+    /// @notice Run a queued ECDSA-only action after its wait, if the admin is still in a legacy mode and its epoch
+    /// has not moved since; otherwise the entry is voided. Anyone may call; only the stored hash can run.
+    function executeQueued(uint256 queueId, Action calldata action) external {
         Queued storage q = queue[queueId];
         if (q.state != 1) revert NotQueued();
         if (q.actionHash != actionHash(action)) revert BadAction();
@@ -241,19 +219,28 @@ contract PayrollVault {
             require(x.a != address(0) && x.b > 0 && x.b <= type(uint128).max, "bad session");
             sessions[x.a] = Session(uint128(x.b), x.c);
             emit SessionIssued(x.a, x.b, x.c);
+        } else if (x.kind == Kind.REVOKE_SESSION) {
+            delete sessions[x.a];
+            emit SessionRevoked(x.a);
+        } else if (x.kind == Kind.PAUSE) {
+            paused = true;
+            emit Paused(true);
         } else if (x.kind == Kind.UNPAUSE) {
             paused = false;
             emit Paused(false);
+        } else if (x.kind == Kind.CANCEL_QUEUED) {
+            Queued storage q = queue[x.id];
+            if (q.state != 1) revert NotQueued();
+            q.state = 3;
+            emit QueuedCancelled(x.id);
         } else {
             revert BadAction();
         }
     }
 
-    // Views
-
     /// @notice Money-route actions change where or how much money goes.
     function isRoute(Kind kind) public pure returns (bool) {
-        return kind != Kind.ISSUE_SESSION && kind != Kind.UNPAUSE;
+        return kind <= Kind.SET_TREASURY;
     }
 
     function actionHash(Action calldata action) public view returns (bytes32) {
@@ -278,6 +265,11 @@ contract PayrollVault {
 
     function queuedAt(uint256 id) external view returns (Queued memory) {
         return queue[id];
+    }
+
+    /// @notice Queued ECDSA-only route changes still waiting (shown in the migration list).
+    function pendingQueued() external view returns (uint256 n) {
+        for (uint256 i = 0; i < queue.length; i++) if (queue[i].state == 1) n++;
     }
 
     /// @notice Amount still owed under all schedules (unpaid periods times amount).

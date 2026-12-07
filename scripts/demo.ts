@@ -5,8 +5,10 @@
 //      commits to a new ML-DSA-65 credential.
 //   2. Race: a stand-in holding a copy of the same ECDSA key commits its own credential, tries to register
 //      it at once (time lock), queues a payee change (waits), tries again after its own time lock (the older
-//      commit is still pending); the employer registers first and the stand-in's commit is voided.
-//   3. Hybrid on: the policy flips to hybrid; ECDSA alone is refused; the queued payee change dies.
+//      commit is still pending); the employer's registration (sent by a relayer, not the exposed EOA) wins,
+//      turns the hybrid policy on in the same transaction and voids the stand-in's commit.
+//   3. Hybrid: the employer updates a contractor's address with ECDSA + ML-DSA-65; the stand-in's ECDSA-only
+//      payee change and pause are refused; its queued payee change dies.
 //   Throughout, the agent pays every month on time and the vault balance moves only by those payments.
 import { readFileSync } from "node:fs";
 import { keccak256, toHex, type Abi, type Hex } from "viem";
@@ -14,8 +16,8 @@ import { TUSD8, pickChain, publicClient } from "./lib/chain.ts";
 import { AUTH, ERC20_ABI, VAULT, blockTime, root, sleep, writeJson, type Step } from "./lib/contracts.ts";
 import { addr, loadRoles, pq } from "./lib/keys.ts";
 import { signDigest } from "./lib/mldsa.ts";
-import { GAS, Kind, MODE, Runner, action, hybridSig, policyActionHash, read } from "./lib/tenure.ts";
-import { PAY_A, PAY_B, PAYEE_B } from "./lib/config.ts";
+import { GAS, Kind, MODE, Runner, action, hybridSig, read, vaultActionHash } from "./lib/tenure.ts";
+import { PAY_A, PAY_B, PAYEE_B, PAYEE_C_NEW } from "./lib/config.ts";
 import { payDue } from "./agent.ts";
 
 const network = process.argv[2] ?? "fork";
@@ -34,7 +36,7 @@ async function main() {
   const period = BigInt(dep.time.period);
   const anchor = BigInt(dep.deployedAt);
   // The stand-in signs with the very same ECDSA key as the employer: after Q-Day both hold it.
-  const run = new Runner(pub, chain, { employer: roles.employer, standin: roles.employer, agent: roles.agent, ownerB: roles.funder });
+  const run = new Runner(pub, chain, { employer: roles.employer, standin: roles.employer, agent: roles.agent, ownerB: roles.funder, relayer: roles.funder });
   const A = VAULT().abi as Abi;
   const U = AUTH().abi as Abi;
   const scene = (n: number, from: number) => run.steps.slice(from).forEach((s) => ((s as Step & { scene?: number }).scene = n));
@@ -94,8 +96,9 @@ async function main() {
   const commitS = await run.send("stand-in (same ECDSA key) commits its own credential", "standin", auth, U, "commitPQCCredential", [sCommit], GAS.small);
   const ts = BigInt(commitS.time);
   const sIndex = 1n;
-  const sPop = signDigest(await read<Hex>(pub, auth, U, "registrationDigest", [employer, sPkHash]), sk.secretKey);
-  await run.send("stand-in tries to register at once", "standin", auth, U, "registerPQCCredential", [sIndex, toHex(sk.publicKey), sSalt, sPop], GAS.hybrid, "expected: TimelockActive");
+  const sEpoch = await read<bigint>(pub, auth, U, "epochOf", [employer]);
+  const sPop = signDigest(await read<Hex>(pub, auth, U, "registrationDigest", [employer, sPkHash, sCommit, sEpoch]), sk.secretKey);
+  await run.send("stand-in tries to register at once", "standin", auth, U, "registerPQCCredential", [employer, sIndex, toHex(sk.publicKey), sSalt, sPop], GAS.hybrid, "expected: TimelockActive");
   const steal = action(Kind.CHANGE_PAYEE, { id: 0n, a: addr(roles.funder) });
   const queued = await run.send("stand-in changes payee 0 with ECDSA alone", "standin", vA, A, "act", [steal, "0x", "0x"], GAS.small, "expected: queued, not applied");
   const qEv = queued.events.find((e) => e.name === "ActionQueued");
@@ -104,16 +107,19 @@ async function main() {
   await payDue(run, vA, "agent pays month 1 (commit pending)");
   await payDue(run, vB, "agent pays vault B month 1");
   await waitUntil(ts + BigInt(dep.time.timelock) + 1n);
-  await run.send("stand-in tries again after its own time lock", "standin", auth, U, "registerPQCCredential", [sIndex, toHex(sk.publicKey), sSalt, sPop], GAS.hybrid, "expected: EarlierCommitPending(0)");
-  const ePop = signDigest(await read<Hex>(pub, auth, U, "registrationDigest", [employer, ePkHash]), ek.secretKey);
-  await run.send("employer registers (earliest commit, ML-DSA-65 proof of possession)", "employer", auth, U, "registerPQCCredential", [0n, toHex(ek.publicKey), eSalt, ePop], GAS.hybrid);
+  await run.send("stand-in tries again after its own time lock", "standin", auth, U, "registerPQCCredential", [employer, sIndex, toHex(sk.publicKey), sSalt, sPop], GAS.hybrid, "expected: EarlierCommitPending(0)");
+  const ePop = signDigest(await read<Hex>(pub, auth, U, "registrationDigest", [employer, ePkHash, eCommit, sEpoch]), ek.secretKey);
+  await run.send("employer's registration, sent by a relayer (earliest commit, ML-DSA-65 proof; hybrid on)", "relayer", auth, U, "registerPQCCredential", [employer, 0n, toHex(ek.publicKey), eSalt, ePop], GAS.hybrid);
   scene(2, from);
 
-  // Step 3: hybrid policy on, payroll keeps going.
+  // Step 3: hybrid in force, payroll keeps going.
   from = run.steps.length;
-  const pol = await hybridSig(pub, auth, employer, auth, policyActionHash(1), ek);
-  await run.send("employer turns on the hybrid policy (ECDSA + ML-DSA-65)", "employer", auth, U, "setAccountPolicy", [1, pol.pk, pol.sig], GAS.hybrid);
+  const newAddr = PAYEE_C_NEW;
+  const update = action(Kind.CHANGE_PAYEE, { id: 2n, a: newAddr });
+  const hs = await hybridSig(pub, auth, employer, vA, await vaultActionHash(pub, vA, update), ek);
+  await run.send("employer moves contractor 3 to a new address (ECDSA + ML-DSA-65)", "employer", vA, A, "act", [update, hs.pk, hs.sig], GAS.hybrid);
   await run.send("stand-in changes payee 0 with ECDSA alone again", "standin", vA, A, "act", [steal, "0x", "0x"], GAS.small, "expected: HybridRequired");
+  await run.send("stand-in tries to pause payroll with ECDSA alone", "standin", vA, A, "act", [action(Kind.PAUSE), "0x", "0x"], GAS.small, "expected: HybridRequired");
   await waitUntil(S + 2n * period + 2n);
   await payDue(run, vA, "agent pays month 2 (hybrid on)");
   await payDue(run, vB, "agent pays vault B month 2");
@@ -130,8 +136,9 @@ async function main() {
     [/^schedule (\d) added/, "schedule$1"], [/^agent session issued/, "session"], [/^vault B schedule/, "scheduleB"],
     [/^vault B agent session/, "sessionB"], [/^agent pays month (\d)/, "pay$1"], [/^agent pays vault B month (\d)/, "payB$1"],
     [/^employer commits/, "commitE"], [/^stand-in \(same ECDSA key\) commits/, "commitS"], [/^stand-in tries to register at once/, "regNow"],
-    [/^stand-in changes payee 0 with ECDSA alone$/, "queue"], [/^stand-in tries again/, "regLater"], [/^employer registers/, "regE"],
-    [/^employer turns on the hybrid policy/, "policy"], [/^stand-in changes payee 0 with ECDSA alone again/, "ecdsaAgain"],
+    [/^stand-in changes payee 0 with ECDSA alone$/, "queue"], [/^stand-in tries again/, "regLater"], [/^employer's registration/, "regE"],
+    [/^employer moves contractor 3/, "hybridAct"], [/^stand-in changes payee 0 with ECDSA alone again/, "ecdsaAgain"],
+    [/^stand-in tries to pause/, "pauseRefused"],
     [/^stand-in executes its queued/, "execQ"],
   ];
   for (const st of run.steps) {
