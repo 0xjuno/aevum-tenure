@@ -1,0 +1,13 @@
+node_modules/
+out/
+cache/
+broadcast/
+.env
+.env.*
+*.key
+keys/
+deployments/*.local.json
+results/fork-*
+results/*.local.json
+dashboard/dist/
+*.log

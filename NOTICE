@@ -1,0 +1,19 @@
+Tenure
+Copyright 2026 Juno (github.com/0xjuno). Licensed under the MIT License (see LICENSE), except as noted below.
+
+Third-party code included in this repository
+
+1. ML-DSA-65 verifier bytecode
+   File: verifier/mldsa65_v3_runtime.hex
+   Source: https://github.com/eth-act/ml-dsa-fv, path MlDsaOpt/65/v3/opt.hex,
+           last changed in commit e60adfe9d9e787f042fe84ca57ea5d8bad52388e (2026-11-02),
+           git blob f3d0f0d36ef4d6eeb8f44c2f1d012133a4273e69 (identical bytes, not modified).
+   License: Apache License 2.0, full text in verifier/LICENSE-ml-dsa-fv.
+   We deploy these bytes unchanged behind a 10-byte constructor (scripts/lib/verifier.ts) and compare the
+   deployed runtime code with this file byte for byte.
+
+2. forge-std
+   Directory: lib/forge-std (version 1.17.0), dual licensed MIT or Apache-2.0, license files in that directory.
+
+Libraries installed from npm (not copied into this repository): viem (MIT), @noble/post-quantum (MIT),
+@noble/hashes (MIT).
