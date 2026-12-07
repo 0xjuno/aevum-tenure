@@ -1,0 +1,82 @@
+// Migration list: which payroll admin keys are exposed and what each one still controls.
+// Reads the chain only (vaults from the deployment file plus any vault addresses given on the command line).
+//   node scripts/exposure.ts fork|testnet [vault ...]
+// An EVM account's public key is visible from its first signed transaction, so any admin with nonce > 0 is
+// exposed; the evidence is that first transaction (Blockscout API on the testnet).
+import { readFileSync } from "node:fs";
+import type { Hex, PublicClient } from "viem";
+import { EXPLORER, TUSD8, pickChain, publicClient } from "./lib/chain.ts";
+import { AUTH, ERC20_ABI, VAULT, blockTime, root, writeJson } from "./lib/contracts.ts";
+import { MODE, read } from "./lib/tenure.ts";
+
+type Sched = { payee: Hex; amountPerPeriod: bigint; start: bigint; periods: number; paid: number };
+
+const NEED: Record<string, string> = {
+  LEGACY_OPEN: "ECDSA alone, applies at once",
+  LEGACY_GUARDED: "ECDSA alone waits out the guard delay, hybrid applies at once",
+  HYBRID: "ECDSA + ML-DSA-65 (hybrid)",
+  FROZEN: "refused until a new credential is registered",
+};
+
+async function firstTx(address: Hex, network: string): Promise<string | null> {
+  if (network !== "testnet") return null;
+  try {
+    const r = await fetch(`${EXPLORER}/api/v2/addresses/${address}/transactions?filter=from`);
+    if (!r.ok) return null;
+    const j = (await r.json()) as { items?: { hash: string }[]; next_page_params?: unknown };
+    const items = j.items ?? [];
+    return items.length ? items[items.length - 1].hash : null;
+  } catch { return null; }
+}
+
+export async function migrationList(pub: PublicClient, network: string, auth: Hex, vaults: Hex[]) {
+  const now = BigInt(await blockTime(pub));
+  const rows = [];
+  for (const v of vaults) {
+    const admin = await read<Hex>(pub, v, VAULT().abi, "admin");
+    const period = await read<bigint>(pub, v, VAULT().abi, "period");
+    const n = await read<bigint>(pub, v, VAULT().abi, "scheduleCount");
+    let end = 0n, monthsLeft = 0, owed = 0n;
+    for (let i = 0n; i < n; i++) {
+      const s = await read<Sched>(pub, v, VAULT().abi, "scheduleAt", [i]);
+      const e = s.start + BigInt(s.periods) * period;
+      if (e > end) end = e;
+      monthsLeft = Math.max(monthsLeft, s.periods - s.paid);
+      owed += BigInt(s.periods - s.paid) * s.amountPerPeriod;
+    }
+    const held = (await pub.readContract({ address: TUSD8, abi: ERC20_ABI, functionName: "balanceOf", args: [v] })) as bigint;
+    const nonce = await pub.getTransactionCount({ address: admin });
+    const mode = MODE[Number(await read<number>(pub, auth, AUTH().abi, "modeOf", [admin]))];
+    const commits = await read<bigint>(pub, auth, AUTH().abi, "commitCount", [admin]);
+    const live = await read<bigint>(pub, auth, AUTH().abi, "liveCommitIndex", [admin]);
+    const acct = await read<{ credential: Hex; registeredAt: bigint }>(pub, auth, AUTH().abi, "accountOf", [admin]);
+    const exposed = nonce > 0;
+    rows.push({
+      vault: v, admin, publicKeyExposed: exposed, adminNonce: nonce, exposureEvidenceTx: exposed ? await firstTx(admin, network) : null,
+      tusd8Held: held, stillOwed: owed, monthsLeft, scheduleEnds: Number(end), secondsToEnd: end > now ? Number(end - now) : 0,
+      commits: Number(commits), liveCommit: live === 2n ** 256n - 1n ? null : Number(live),
+      credentialRegistered: acct.credential !== "0x0000000000000000000000000000000000000000000000000000000000000000",
+      mode, routeChangeNeeds: NEED[mode],
+      risk: exposed && mode === "LEGACY_OPEN" && owed > 0n ? "exposed key, no commit: commit before Q-Day" : null,
+    });
+  }
+  return { network, readAt: Number(now), authority: auth, rows };
+}
+
+async function main() {
+  const network = process.argv[2] ?? "fork";
+  const chain = pickChain(network);
+  const pub = publicClient(chain);
+  const chainId = await pub.getChainId();
+  const dep = JSON.parse(readFileSync(root("deployments", network === "fork" ? "fork.local.json" : `${chainId}.json`), "utf8"));
+  const extra = process.argv.slice(3).filter((x) => x.startsWith("0x")) as Hex[];
+  const list = await migrationList(pub, network, dep.authority.address, [dep.vaults.A.address, dep.vaults.B.address, ...extra]);
+  for (const r of list.rows) {
+    console.log(`${r.vault} admin ${r.admin} exposed=${r.publicKeyExposed} held=${r.tusd8Held} owed=${r.stillOwed} monthsLeft=${r.monthsLeft} mode=${r.mode} commit=${r.liveCommit ?? "-"}${r.risk ? " RISK: " + r.risk : ""}`);
+  }
+  const file = root("results", `${network === "fork" ? "fork-" : ""}exposure-${chainId}.json`);
+  writeJson(file, list);
+  console.log(`wrote ${file}`);
+}
+
+if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, "/")}`) main().catch((e) => { console.error(e); process.exit(1); });

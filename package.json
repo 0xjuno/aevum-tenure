@@ -1,22 +1,26 @@
 {
   "name": "aevum-tenure",
   "version": "1.0.0",
-  "description": "**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**",
-  "main": "index.js",
+  "description": "Tenure: move a running payroll admin key from ECDSA to hybrid ML-DSA-65 on QDay Aevum without stopping pay",
   "directories": {
     "lib": "lib",
     "test": "test"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "forge test && node --test test/*.test.ts",
+    "test:fork": "FORK=1 forge test --match-contract Timeline48 --fork-url https://rpc-test.qday.info",
+    "deploy": "node scripts/deploy.ts",
+    "demo": "node scripts/demo.ts",
+    "agent": "node scripts/agent.ts",
+    "list": "node scripts/exposure.ts",
+    "abi": "node scripts/export-abi.ts"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@noble/hashes": "^2.5.0",
     "@noble/post-quantum": "^0.7.1",
     "viem": "^2.58.10"
-  }
+  },
+  "private": true
 }
