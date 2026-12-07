@@ -58,3 +58,4 @@
   .products { gap: 16px; }
   .phone { width: 100%; max-width: 420px; }
 }
+.p-test { float: right; font-size: 12px; font-weight: 600; color: var(--p-mute); background: var(--p-grey-w); border-radius: 6px; padding: 2px 8px; }

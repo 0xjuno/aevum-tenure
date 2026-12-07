@@ -256,7 +256,7 @@ function screenPayroll(run) {
     <div class="tiles">
       <div class="tile"><div class="k">Months paid on time</div><div class="v">${c.monthsPaidA} <small>of ${months}</small></div><div class="s">${c.paymentsA} transfers to 3 contractors</div></div>
       <div class="tile"><div class="k">tUSD8 moved by migration txs</div><div class="v">${c.tusd8TransfersInMigrationTxs}</div><div class="s">Across ${migr.length} admin and stand-in txs</div></div>
-      <div class="tile"><div class="k">Vault A balance</div><div class="v" style="font-size:22px">${t8(c.vaultA.startBalance)} → ${t8(c.vaultA.endBalance)}</div><div class="s">Down by exactly the ${t8(c.vaultA.paidByAgent)} paid</div></div>
+      <div class="tile"><div class="k">Vault A balance</div><div class="v" style="font-size:22px">${t8(c.vaultA.startBalance)} → ${t8(c.vaultA.endBalance)}</div><div class="s">Down by exactly the ${t8(c.vaultA.paidByAgent)} paid. Test amounts.</div></div>
       <div class="tile"><div class="k">Payee 1 address</div><div class="v" style="font-size:22px">${c.payee0Unchanged ? "Unchanged" : "Changed"}</div><div class="s">The stand-in's payee changes and pause all failed</div></div>
     </div>
     <h3>Payments and the admin key on one time axis <span class="hint">60 s here stands for one month</span></h3>
@@ -266,7 +266,7 @@ function screenPayroll(run) {
       <div class="plane ax"><div class="pn"></div><div class="pk">${ticks}</div></div>
     </div>
     <div class="two wide-left" style="margin-top:8px">
-      <div><h3>Payments <span class="hint">Vault A</span></h3>
+      <div><h3>Payments <span class="hint">Vault A, test amounts in tUSD8</span></h3>
         <table class="t stack"><thead><tr><th>Month</th><th class="r">Payee 1</th><th class="r">Payee 2</th><th class="r">Payee 3</th><th>Paid</th><th>Admin mode then</th><th>Tx (3 transfers)</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div><h3>Agent session</h3><div class="box">
         <div class="mono">${ad(dep.agent)}</div>

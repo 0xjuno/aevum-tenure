@@ -29,7 +29,7 @@ export function p1(list, run, scan) {
   const body = `
     <div class="p-title">${exposed} payroll ${exposed === 1 ? "key is" : "keys are"} exposed</div>
     <div class="p-lead">Each one has signed on chain, so its public key is already public.</div>
-    <div class="p-card p-hero"><div class="k">Held under exposed keys</div><div class="v">${t8(held)} <small>tUSD8</small></div>
+    <div class="p-card p-hero"><div class="k">Held under exposed keys<span class="p-test">Test amounts</span></div><div class="v">${t8(held)} <small>tUSD8</small></div>
       <div class="s">Owed to contractors over the next months</div></div>
     <div class="p-card"><div class="p-ct">Vaults</div>${vaultRows}</div>
     ${scan ? `<div class="p-note">On Aevum today, ${scan.summary.exposedOwnerContracts} of ${scan.summary.contractHolders} contracts holding tUSD8 answer to one ECDSA owner whose key is public.</div>` : ""}`;
@@ -83,8 +83,8 @@ export function p3(run) {
     <div class="p-lead">The agent paid every month while Vault A changed keys.</div>
     <div class="p-card p-hero"><div class="k">Months paid on time</div><div class="v">${c.monthsPaidA} <small>of ${pays.length}</small></div>
       <div class="s">${c.paymentsA} transfers, ${c.tusd8TransfersInMigrationTxs} tUSD8 moved by the key change</div></div>
-    <div class="p-card"><div class="p-ct">Payments</div>${rows}</div>
-    <div class="p-card"><div class="p-ct">Vault balance</div><div class="p-rv" style="text-align:left;font-size:22px">${t8(c.vaultA.startBalance)} → ${t8(c.vaultA.endBalance)} tUSD8</div>
+    <div class="p-card"><div class="p-ct">Payments<span class="p-test">Test amounts</span></div>${rows}</div>
+    <div class="p-card"><div class="p-ct">Vault balance<span class="p-test">Test amounts</span></div><div class="p-rv" style="text-align:left;font-size:22px">${t8(c.vaultA.startBalance)} → ${t8(c.vaultA.endBalance)} tUSD8</div>
       <div class="b" style="font-size:13px;color:var(--p-mute);margin-top:4px">Down only by the ${t8(c.vaultA.paidByAgent)} paid</div></div>
     <div class="p-card"><div class="p-ct">Payroll agent</div><div class="b" style="font-size:14px;color:var(--p-sub);line-height:1.5">Pays up to ${t8(cap)} tUSD8 a month until month ${dep.vaults.A.months + 1}. It cannot add or change payees.</div></div>`;
   return phone("Payroll", body, "Change a payee", "Needs both keys now.", "p3");
