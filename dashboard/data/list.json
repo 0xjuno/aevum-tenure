@@ -1,0 +1,49 @@
+{
+  "network": "fork",
+  "readAt": 1796627715,
+  "authority": "0xf5059a5d33d5853360d16c683c16e67980206f36",
+  "rows": [
+    {
+      "vault": "0x95401dc811bb5740090279ba06cfa8fcf6113778",
+      "admin": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "publicKeyExposed": true,
+      "adminNonce": 154,
+      "exposureEvidenceTx": null,
+      "tusd8Held": "3960000",
+      "stillOwed": "3960000",
+      "monthsLeft": 44,
+      "scheduleEnds": 1796630407,
+      "secondsToEnd": 2692,
+      "commits": 2,
+      "liveCommit": null,
+      "commitDeadline": null,
+      "pendingQueuedChanges": 0,
+      "credentialRegistered": true,
+      "mode": "HYBRID",
+      "paused": false,
+      "routeChangeNeeds": "ECDSA + ML-DSA-65 (hybrid)",
+      "risk": null
+    },
+    {
+      "vault": "0x998abeb3e57409262ae5b751f60747921b33613e",
+      "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "publicKeyExposed": true,
+      "adminNonce": 46,
+      "exposureEvidenceTx": null,
+      "tusd8Held": "440000",
+      "stillOwed": "440000",
+      "monthsLeft": 44,
+      "scheduleEnds": 1796630407,
+      "secondsToEnd": 2692,
+      "commits": 0,
+      "liveCommit": null,
+      "commitDeadline": null,
+      "pendingQueuedChanges": 0,
+      "credentialRegistered": false,
+      "mode": "LEGACY_OPEN",
+      "paused": false,
+      "routeChangeNeeds": "ECDSA alone, applies at once",
+      "risk": "exposed key, no commit: commit before Q-Day"
+    }
+  ]
+}

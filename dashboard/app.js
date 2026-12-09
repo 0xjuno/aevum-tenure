@@ -1,4 +1,4 @@
-// Tenure dashboard: four screens from one demo run (data/run.json) and the migration list (data/list.json).
+// Unbroken Payroll dashboard: four screens from one demo run (data/run.json) and the migration list (data/list.json).
 // No build step. Diagrams are drawn at the box's real pixel width and redrawn on resize.
 import { BRAND } from "./brand.js";
 import { p1, p2, p3 } from "./product.js";

@@ -11,3 +11,4 @@ results/fork-*
 results/*.local.json
 dashboard/dist/
 *.log
+video/

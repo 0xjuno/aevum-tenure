@@ -1,16 +1,17 @@
-# Tenure
+# Unbroken Payroll
 
-Tenure moves the admin key of a payroll that is already running from ECDSA to a hybrid ECDSA and ML-DSA-65 policy on QDay Aevum. Contractors keep getting paid every month while it happens, and the vault's tUSD8 never moves.
+Unbroken Payroll moves the admin key of a payroll that is already running from ECDSA to a hybrid ECDSA and ML-DSA-65 policy on QDay Aevum. Contractors keep getting paid every month while it happens, and the vault's tUSD8 never moves.
 
 Track: Payroll and Vesting. Network: QDay Aevum testnet, chain 44005.
 
 ## For judges
 
-Every number below is read from the result file of one run (`results/`), not typed by hand. The run is one command: `node scripts/demo.ts testnet`.
+Demo video: [VIDEO_URL]. Live screens: [LIVE_URL]. Every number below is read from the result file of one run (`results/`), not typed by hand. The run is one command: `node scripts/demo.ts testnet`.
 
 Contracts on Aevum testnet. The explorer's source verification is not working yet (QDay starter kit README), so the source for these addresses is this repository at the commit tagged for the submission.
 
 <!-- gen:contracts -->
+> **TESTNET RUN PENDING.** This table is written by `node scripts/readme-evidence.ts` from the Aevum testnet deployment. Do not submit while this notice is here.
 <!-- /gen -->
 
 What the run shows, in three steps:
@@ -20,16 +21,19 @@ What the run shows, in three steps:
 3. Hybrid: the employer's registration (submitted by a relayer, not the exposed account) carries an ML-DSA-65 proof of possession and turns the hybrid policy on in the same transaction. From then on ECDSA alone can neither redirect money nor pause pay; the employer's own change goes through with both signatures. The agent pays every month throughout.
 
 <!-- gen:run -->
+> **TESTNET RUN PENDING.** The step table (actor, result, gas, transaction link) is written here from the testnet result file.
 <!-- /gen -->
 
 Checked by the script at the end of the run:
 
 <!-- gen:checks -->
+> **TESTNET RUN PENDING.** The end-of-run checks (months paid, balance moved only by pay, refusals) are written here from the testnet result file.
 <!-- /gen -->
 
 Tests (`forge test`, `node --test test/sdk-vector.test.ts`, CI on every push):
 
 <!-- gen:tests -->
+> **TESTNET RUN PENDING.** Test counts are written here from `dashboard/data/tests.json` by the same generator (local run on 2026-12-09: 46 of 46 Foundry tests pass).
 <!-- /gen -->
 
 ## The problem
@@ -41,7 +45,7 @@ QDay's roadmap already describes the way out: "existing accounts register an ML-
 - Pay must not stop while the admin key changes.
 - Registration is a race. If someone derives the ECDSA key first, they can register their own ML-DSA credential and own the account. ECDSA cannot tell the owner from the attacker, because both sign with the same key.
 
-## What Tenure does
+## What Unbroken Payroll does
 
 - Migration list (`scripts/exposure.ts`): for each payroll vault, whether the admin key has signed before, what it still controls (tUSD8 held, still owed, months left), whether a commit exists, and what signature a payee change needs right now. Vaults with an exposed key and no commit are flagged.
 - Commit first, then register: the employer commits to the hash of its new ML-DSA-65 key. A commit can be registered only after a time lock and within a reveal window, only with an ML-DSA-65 signature by the committed key over a digest bound to that commit, and only if no older commit of the same account is still live. The earliest commit wins. Anyone may submit the registration, so the owner does not depend on landing a transaction from its exposed account, and the hybrid policy is on from that transaction: there is no moment where a credential exists while ECDSA alone still rules.
@@ -80,7 +84,7 @@ Operating actions cannot send money anywhere new, so before registration they st
 
 ### Mapping to QDay's PQC roadmap
 
-| QDay roadmap (planned API) | Tenure |
+| QDay roadmap (planned API) | Unbroken Payroll |
 |---|---|
 | `registerPQCCredential()` | `registerPQCCredential(account, index, publicKey, salt, proofSig)` after `commitPQCCredential(commitment)`; anyone may submit |
 | `setAccountPolicy()` | folded into registration: the policy is hybrid from the registering transaction and cannot go back |
@@ -89,7 +93,7 @@ Operating actions cannot send money anywhere new, so before registration they st
 | `upgradeToPQCAccount()` | not built; needs QDay's native PQ accounts |
 | ML-DSA-65 precompile (not live on Aevum yet) | external verifier contract with the same input layout |
 
-The wiki pages place hybrid keys, rotation and migration in different phases (the PQ architecture page and the PQC roadmap page disagree), and the precompile addresses are not published, so Tenure uses its own verifier contract and the planned function names.
+The wiki pages place hybrid keys, rotation and migration in different phases (the PQ architecture page and the PQC roadmap page disagree), and the precompile addresses are not published, so Unbroken Payroll uses its own verifier contract and the planned function names.
 
 ## Demo clock
 

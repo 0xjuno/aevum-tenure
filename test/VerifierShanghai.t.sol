@@ -5,7 +5,7 @@ import {Test} from "forge-std/Test.sol";
 
 /// The verifier bytecode has two MCOPY instructions (offsets 14563 and 14594), a Cancun opcode that Aevum
 /// (Shanghai) does not run. This checks that random valid and tampered vectors with 32-byte messages (the only
-/// message length Tenure uses) give the right answer under evm_version = shanghai, i.e. that branch is not taken.
+/// message length Unbroken Payroll uses) give the right answer under evm_version = shanghai, i.e. that branch is not taken.
 /// If it ever were, the call would fail and the signature would count as invalid (fail closed, never a false yes).
 /// Vectors: scripts/gen-vectors.ts.
 contract VerifierShanghaiTest is Test {

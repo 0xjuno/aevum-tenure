@@ -1,7 +1,7 @@
 {
   "name": "aevum-tenure",
   "version": "1.0.0",
-  "description": "Tenure: move a running payroll admin key from ECDSA to hybrid ML-DSA-65 on QDay Aevum without stopping pay",
+  "description": "Unbroken Payroll: move a running payroll admin key from ECDSA to hybrid ML-DSA-65 on QDay Aevum without stopping pay",
   "directories": {
     "lib": "lib",
     "test": "test"

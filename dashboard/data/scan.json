@@ -1,0 +1,17 @@
+{
+  "summary": {
+    "readAt": "2026-12-07T06:23:59.352Z",
+    "block": 5089572,
+    "holders": 1444,
+    "contractHolders": 461,
+    "exposedOwnerContracts": 182,
+    "tusd8UnderExposedOwners": "309316628416",
+    "tusd8InContracts": "333515031216",
+    "byKind": {
+      "ECDSA owner, public key visible": 182,
+      "no owner() or admin()": 277,
+      "ECDSA owner, no signed tx yet": 1,
+      "contract owner (multisig, account or proxy admin)": 1
+    }
+  }
+}

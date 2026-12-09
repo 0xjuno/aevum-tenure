@@ -1,0 +1,991 @@
+{
+  "network": "fork",
+  "chainId": 440050,
+  "deployment": {
+    "network": "fork",
+    "chainId": 440050,
+    "deployedAt": 1796627467,
+    "time": {
+      "period": "60",
+      "timelock": "60",
+      "reveal": "60",
+      "months": 48
+    },
+    "verifier": {
+      "address": "0x7AcE8B8Da69235e1ae6Ddba20E88A2E5e852B2c1",
+      "deployTx": null,
+      "salt": "0x0cb7046c5160333b06ed2bc290ef6e99aff8ea3b5024ea338128df3cd7805dca",
+      "upstream": "eth-act/ml-dsa-fv MlDsaOpt/65/v3/opt.hex (blob f3d0f0d3)",
+      "bytes": 23422
+    },
+    "authority": {
+      "address": "0xf5059a5d33d5853360d16c683c16e67980206f36",
+      "deployTx": "0x20f52667bbc768e84537267f4e6810c5081803436247e75efaccd27d2dba9c26"
+    },
+    "vaults": {
+      "A": {
+        "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778",
+        "deployTx": "0x2ec7c7f97f94ebe30288f719b268a975d5504c3c0adb23df9728cb684c1b11ab",
+        "admin": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "payees": [
+          "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+          "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc"
+        ],
+        "perMonth": [
+          "40000",
+          "30000",
+          "20000"
+        ],
+        "months": 48,
+        "funded": "4320000",
+        "fundTx": "0xde63249ba8c061143be8d8632b7b45d6652e4e4fa3dd4ca8d25f5f0978261171"
+      },
+      "B": {
+        "address": "0x998abeb3e57409262ae5b751f60747921b33613e",
+        "deployTx": "0xedb66bbabdf0f0106f5fa646748fcb6632eba1c011fd852e287951ef8a4ba24a",
+        "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "payees": [
+          "0xE04a4E4f0749c88C413514247fc28173cb7b6d4E"
+        ],
+        "perMonth": [
+          "10000"
+        ],
+        "months": 48,
+        "funded": "480000",
+        "fundTx": "0x1381e774448769e503b307eae66e7551bee274bedbe09c743949ca0a6332e3b5"
+      }
+    },
+    "tusd8": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "treasury": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+    "gasTx": {
+      "vaultA": "0xde63249ba8c061143be8d8632b7b45d6652e4e4fa3dd4ca8d25f5f0978261171",
+      "vaultB": "0x1381e774448769e503b307eae66e7551bee274bedbe09c743949ca0a6332e3b5"
+    }
+  },
+  "timeline": {
+    "scheduleStart": "1796627527",
+    "period": "60",
+    "employerCommitAt": "1796627533",
+    "standInCommitAt": "1796627539"
+  },
+  "steps": [
+    {
+      "label": "schedule 0 added (ECDSA)",
+      "actor": "employer",
+      "hash": "0xed6fcd3e76d70e28403dd47b35625adc20b9f4496eafe252546861aede8ca54d",
+      "status": "success",
+      "block": "5091997",
+      "time": 1796627483,
+      "gasUsed": "175797",
+      "events": [
+        {
+          "name": "ScheduleAdded",
+          "args": {
+            "id": "0",
+            "payee": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "amountPerPeriod": "40000",
+            "start": "1796627527",
+            "periods": 48
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "ActionExecuted",
+          "args": {
+            "queueId": "0",
+            "kind": 0,
+            "actionHash": "0xdcefb5b5448f1ed6729e1ddf2d0b1624812e5e19004764d6b2a7eea6b2fa05dc",
+            "mode": 0,
+            "hybrid": false
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        }
+      ],
+      "scene": 1,
+      "key": "schedule0"
+    },
+    {
+      "label": "schedule 1 added (ECDSA)",
+      "actor": "employer",
+      "hash": "0x71b088f5ca2b33af66e0bb47677679881c3ba9d538f7ea418e8bdee2a686932b",
+      "status": "success",
+      "block": "5091998",
+      "time": 1796627484,
+      "gasUsed": "141597",
+      "events": [
+        {
+          "name": "ScheduleAdded",
+          "args": {
+            "id": "1",
+            "payee": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "amountPerPeriod": "30000",
+            "start": "1796627527",
+            "periods": 48
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "ActionExecuted",
+          "args": {
+            "queueId": "1",
+            "kind": 0,
+            "actionHash": "0xcf61b05a6347ac5ed8b0d55e6fbc47f6373fb97d02014d941be5dc073e431538",
+            "mode": 0,
+            "hybrid": false
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        }
+      ],
+      "scene": 1,
+      "key": "schedule1"
+    },
+    {
+      "label": "schedule 2 added (ECDSA)",
+      "actor": "employer",
+      "hash": "0xfde3578460a750589aaa7805a1d3e698137c14dd1099888b95802087747a357d",
+      "status": "success",
+      "block": "5091999",
+      "time": 1796627485,
+      "gasUsed": "141597",
+      "events": [
+        {
+          "name": "ScheduleAdded",
+          "args": {
+            "id": "2",
+            "payee": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+            "amountPerPeriod": "20000",
+            "start": "1796627527",
+            "periods": 48
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "ActionExecuted",
+          "args": {
+            "queueId": "2",
+            "kind": 0,
+            "actionHash": "0x6626fd5dff1bb097d98e828c968ada79117d6e39bb6d5bb60e296ac88c476d54",
+            "mode": 0,
+            "hybrid": false
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        }
+      ],
+      "scene": 1,
+      "key": "schedule2"
+    },
+    {
+      "label": "agent session issued (ECDSA)",
+      "actor": "employer",
+      "hash": "0x239df429b4ab7bd2e77e46bdad06947ef3c983a5aaf41d95d834e67f5b22e84e",
+      "status": "success",
+      "block": "5092000",
+      "time": 1796627486,
+      "gasUsed": "113922",
+      "events": [
+        {
+          "name": "SessionIssued",
+          "args": {
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "capPerPeriod": "90000",
+            "expiresAt": "1796630467"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "ActionExecuted",
+          "args": {
+            "queueId": "3",
+            "kind": 5,
+            "actionHash": "0x30732bf2efb7cd6544caf0b5cc4caf5821b6819eb30b6064ccc4284816f9d33e",
+            "mode": 0,
+            "hybrid": false
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        }
+      ],
+      "scene": 1,
+      "key": "session"
+    },
+    {
+      "label": "vault B schedule added (ECDSA, no commit)",
+      "actor": "ownerB",
+      "hash": "0xc592066b91fa07103f30e2889b7148cbcbdb1f0a7f35aa69adda3c00721e7f8b",
+      "status": "success",
+      "block": "5092002",
+      "time": 1796627488,
+      "gasUsed": "175797",
+      "events": [
+        {
+          "name": "ScheduleAdded",
+          "args": {
+            "id": "0",
+            "payee": "0xE04a4E4f0749c88C413514247fc28173cb7b6d4E",
+            "amountPerPeriod": "10000",
+            "start": "1796627527",
+            "periods": 48
+          },
+          "address": "0x998abeb3e57409262ae5b751f60747921b33613e"
+        },
+        {
+          "name": "ActionExecuted",
+          "args": {
+            "queueId": "0",
+            "kind": 0,
+            "actionHash": "0x5b0c77c0a97ca96e1312566f921234f36a7bf2b8b10e912c768c37927d9d3220",
+            "mode": 0,
+            "hybrid": false
+          },
+          "address": "0x998abeb3e57409262ae5b751f60747921b33613e"
+        }
+      ],
+      "scene": 1,
+      "key": "scheduleB"
+    },
+    {
+      "label": "vault B agent session (ECDSA)",
+      "actor": "ownerB",
+      "hash": "0x26afe739e34d757cdda59bf6253c22c32da0c7ff40b72e787fae58e4925cbaa8",
+      "status": "success",
+      "block": "5092003",
+      "time": 1796627489,
+      "gasUsed": "113910",
+      "events": [
+        {
+          "name": "SessionIssued",
+          "args": {
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "capPerPeriod": "10000",
+            "expiresAt": "1796630467"
+          },
+          "address": "0x998abeb3e57409262ae5b751f60747921b33613e"
+        },
+        {
+          "name": "ActionExecuted",
+          "args": {
+            "queueId": "1",
+            "kind": 5,
+            "actionHash": "0x64441b6a2ea6190f84da36e2e45f3727540f32d2f8b5b10b7201c44d1c739136",
+            "mode": 0,
+            "hybrid": false
+          },
+          "address": "0x998abeb3e57409262ae5b751f60747921b33613e"
+        }
+      ],
+      "scene": 1,
+      "key": "sessionB"
+    },
+    {
+      "label": "agent pays month 0 (3 transfers)",
+      "actor": "agent",
+      "hash": "0xf8af2499ca4bece28d7a13b9f091b960df2f295dad16e0de6ebb2db945933e03",
+      "status": "success",
+      "block": "5092045",
+      "time": 1796627531,
+      "gasUsed": "133871",
+      "events": [
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "0",
+            "periodIndex": "0",
+            "payee": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "amount": "40000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x95401dc811bb5740090279Ba06cfA8fcF6113778",
+            "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "value": "40000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        },
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "1",
+            "periodIndex": "0",
+            "payee": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "amount": "30000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x95401dc811bb5740090279Ba06cfA8fcF6113778",
+            "to": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "value": "30000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        },
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "2",
+            "periodIndex": "0",
+            "payee": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+            "amount": "20000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x95401dc811bb5740090279Ba06cfA8fcF6113778",
+            "to": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+            "value": "20000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        }
+      ],
+      "scene": 1,
+      "key": "pay0"
+    },
+    {
+      "label": "agent pays vault B month 0",
+      "actor": "agent",
+      "hash": "0xb700b0e38e4e04f9772564ce3629ae1384c3fea07730507e5b0c255992983270",
+      "status": "success",
+      "block": "5092046",
+      "time": 1796627532,
+      "gasUsed": "89195",
+      "events": [
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "0",
+            "periodIndex": "0",
+            "payee": "0xE04a4E4f0749c88C413514247fc28173cb7b6d4E",
+            "amount": "10000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x998abeb3e57409262ae5b751f60747921b33613e"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x998abeb3E57409262aE5b751f60747921B33613E",
+            "to": "0xE04a4E4f0749c88C413514247fc28173cb7b6d4E",
+            "value": "10000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        }
+      ],
+      "scene": 1,
+      "key": "payB0"
+    },
+    {
+      "label": "employer commits to ML-DSA-65 credential",
+      "actor": "employer",
+      "hash": "0x3e13a73199498502b4a2a98f35f3f9aeee42ebca26f8a91b9f281f6d87ed394f",
+      "status": "success",
+      "block": "5092047",
+      "time": 1796627533,
+      "gasUsed": "96360",
+      "events": [
+        {
+          "name": "CredentialCommitted",
+          "args": {
+            "account": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "index": "0",
+            "commitment": "0xd7f805385668ffca1b5d5e750ecc5774213a2a731a57cfe319c8a2078446ff07",
+            "revealAfter": "1796627593",
+            "expiresAt": "1796627653"
+          },
+          "address": "0xf5059a5d33d5853360d16c683c16e67980206f36"
+        }
+      ],
+      "scene": 1,
+      "key": "commitE"
+    },
+    {
+      "label": "stand-in (same ECDSA key) commits its own credential",
+      "actor": "standin",
+      "hash": "0x5eef0c8bfb6ff0e4ff931be418b37e677f3d2d2fb0a022691da70cc108535b0d",
+      "status": "success",
+      "block": "5092053",
+      "time": 1796627539,
+      "gasUsed": "81821",
+      "events": [
+        {
+          "name": "CredentialCommitted",
+          "args": {
+            "account": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "index": "1",
+            "commitment": "0x64ac11b2132afeef2d387d92e8b0027770bda29328f16099ee6d53688333fd9a",
+            "revealAfter": "1796627599",
+            "expiresAt": "1796627659"
+          },
+          "address": "0xf5059a5d33d5853360d16c683c16e67980206f36"
+        }
+      ],
+      "scene": 2,
+      "key": "commitS"
+    },
+    {
+      "label": "stand-in tries to register at once",
+      "actor": "standin",
+      "hash": "0x93beba73ff4b45b271440381a3bba0ef6cdda7bad26dd9596276f1ab8b7a6149",
+      "status": "reverted",
+      "block": "5092054",
+      "time": 1796627540,
+      "gasUsed": "120014",
+      "events": [],
+      "note": "expected: TimelockActive",
+      "revert": "TimelockActive(1796627599)",
+      "scene": 2,
+      "key": "regNow"
+    },
+    {
+      "label": "stand-in changes payee 0 with ECDSA alone",
+      "actor": "standin",
+      "hash": "0xacf3041e6973d11c72b8da45d38f6eabd0c024dadb6b5700ecf929850e0d10e5",
+      "status": "success",
+      "block": "5092055",
+      "time": 1796627541,
+      "gasUsed": "92171",
+      "events": [
+        {
+          "name": "ActionQueued",
+          "args": {
+            "queueId": "4",
+            "kind": 1,
+            "actionHash": "0x151b8d08162d8a463724ec8100ad0c443ed61636770adfdbbb97fa3d9f5e6d9a",
+            "eta": "1796627662",
+            "epoch": "0"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        }
+      ],
+      "note": "expected: queued, not applied",
+      "scene": 2,
+      "key": "queue"
+    },
+    {
+      "label": "agent pays month 1 (commit pending)",
+      "actor": "agent",
+      "hash": "0x29d931747cca9199ad47a907e574b04d06a19ff2ea949ededcee8475f30346df",
+      "status": "success",
+      "block": "5092103",
+      "time": 1796627590,
+      "gasUsed": "133871",
+      "events": [
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "0",
+            "periodIndex": "1",
+            "payee": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "amount": "40000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x95401dc811bb5740090279Ba06cfA8fcF6113778",
+            "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "value": "40000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        },
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "1",
+            "periodIndex": "1",
+            "payee": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "amount": "30000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x95401dc811bb5740090279Ba06cfA8fcF6113778",
+            "to": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "value": "30000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        },
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "2",
+            "periodIndex": "1",
+            "payee": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+            "amount": "20000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x95401dc811bb5740090279Ba06cfA8fcF6113778",
+            "to": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+            "value": "20000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        }
+      ],
+      "scene": 2,
+      "key": "pay1"
+    },
+    {
+      "label": "agent pays vault B month 1",
+      "actor": "agent",
+      "hash": "0xa8778f8a837f8479324c95679ac16747ef9fa7706d2a6db0759d189ea0c30469",
+      "status": "success",
+      "block": "5092104",
+      "time": 1796627591,
+      "gasUsed": "89195",
+      "events": [
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "0",
+            "periodIndex": "1",
+            "payee": "0xE04a4E4f0749c88C413514247fc28173cb7b6d4E",
+            "amount": "10000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x998abeb3e57409262ae5b751f60747921b33613e"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x998abeb3E57409262aE5b751f60747921B33613E",
+            "to": "0xE04a4E4f0749c88C413514247fc28173cb7b6d4E",
+            "value": "10000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        }
+      ],
+      "scene": 2,
+      "key": "payB1"
+    },
+    {
+      "label": "stand-in tries again after its own time lock",
+      "actor": "standin",
+      "hash": "0x869699a3ecc0c2db95d488e42ec242a647c0bf5ab2dc56d885f46e74d694eaab",
+      "status": "reverted",
+      "block": "5092114",
+      "time": 1796627601,
+      "gasUsed": "122895",
+      "events": [],
+      "note": "expected: EarlierCommitPending(0)",
+      "revert": "EarlierCommitPending(0)",
+      "scene": 2,
+      "key": "regLater"
+    },
+    {
+      "label": "employer's registration, sent by a relayer (earliest commit, ML-DSA-65 proof; hybrid on)",
+      "actor": "relayer",
+      "hash": "0x35b524fad0ca597f6ad2ed73b73b78440ca7e05b1667891326c3fefc7f37bb7a",
+      "status": "success",
+      "block": "5092115",
+      "time": 1796627602,
+      "gasUsed": "3901445",
+      "events": [
+        {
+          "name": "CredentialRegistered",
+          "args": {
+            "account": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "index": "0",
+            "pkHash": "0x376e2699ce2d51e5ad888aa2ae60d8bb775a609c8ac25596899b1168fedf3408",
+            "epoch": "1",
+            "submitter": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+          },
+          "address": "0xf5059a5d33d5853360d16c683c16e67980206f36"
+        },
+        {
+          "name": "CommitVoided",
+          "args": {
+            "account": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "index": "1",
+            "commitment": "0x64ac11b2132afeef2d387d92e8b0027770bda29328f16099ee6d53688333fd9a"
+          },
+          "address": "0xf5059a5d33d5853360d16c683c16e67980206f36"
+        }
+      ],
+      "scene": 2,
+      "key": "regE"
+    },
+    {
+      "label": "employer moves contractor 3 to a new address (ECDSA + ML-DSA-65, relayed)",
+      "actor": "relayer",
+      "hash": "0x190c7a8cb9c14bfadbd9c329aac279a58522b8bd38f01c2b59b08dce246038b6",
+      "status": "success",
+      "block": "5092116",
+      "time": 1796627603,
+      "gasUsed": "3894609",
+      "events": [
+        {
+          "name": "HybridVerified",
+          "args": {
+            "account": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "consumer": "0x95401dc811bb5740090279Ba06cfA8fcF6113778",
+            "actionHash": "0x0f7462a25140319bfc2d01763da3ae400b61bff9c2452b9998999e084c6bd13f",
+            "nonce": "0"
+          },
+          "address": "0xf5059a5d33d5853360d16c683c16e67980206f36"
+        },
+        {
+          "name": "PayeeChanged",
+          "args": {
+            "id": "2",
+            "oldPayee": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+            "newPayee": "0x1C261437976490160612dE9C0B55bfd00F04eA57"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "ActionExecuted",
+          "args": {
+            "queueId": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+            "kind": 1,
+            "actionHash": "0x0f7462a25140319bfc2d01763da3ae400b61bff9c2452b9998999e084c6bd13f",
+            "mode": 2,
+            "hybrid": true
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        }
+      ],
+      "scene": 3,
+      "key": "hybridAct"
+    },
+    {
+      "label": "stand-in changes payee 0 with ECDSA alone again",
+      "actor": "standin",
+      "hash": "0x46efbb4cbbb8f82492fa9296c264d773d386e03457da10b83b165e8c5d1a5c6e",
+      "status": "reverted",
+      "block": "5092117",
+      "time": 1796627604,
+      "gasUsed": "29055",
+      "events": [],
+      "note": "expected: HybridRequired",
+      "revert": "HybridRequired()",
+      "scene": 3,
+      "key": "ecdsaAgain"
+    },
+    {
+      "label": "stand-in tries to pause payroll with ECDSA alone",
+      "actor": "standin",
+      "hash": "0x24f67888550b9cb62012f0fe08253133cd1cdb8b3347175e2e76cb0014b1f60a",
+      "status": "reverted",
+      "block": "5092118",
+      "time": 1796627605,
+      "gasUsed": "28815",
+      "events": [],
+      "note": "expected: HybridRequired",
+      "revert": "HybridRequired()",
+      "scene": 3,
+      "key": "pauseRefused"
+    },
+    {
+      "label": "agent pays month 2 (hybrid on)",
+      "actor": "agent",
+      "hash": "0x3a9d1e31c04a02ed8e8e073df5b658d9c5a4a48e9b8bab5553eac607d7566428",
+      "status": "success",
+      "block": "5092163",
+      "time": 1796627650,
+      "gasUsed": "133871",
+      "events": [
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "0",
+            "periodIndex": "2",
+            "payee": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "amount": "40000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x95401dc811bb5740090279Ba06cfA8fcF6113778",
+            "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "value": "40000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        },
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "1",
+            "periodIndex": "2",
+            "payee": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "amount": "30000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x95401dc811bb5740090279Ba06cfA8fcF6113778",
+            "to": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "value": "30000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        },
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "2",
+            "periodIndex": "2",
+            "payee": "0x1C261437976490160612dE9C0B55bfd00F04eA57",
+            "amount": "20000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x95401dc811bb5740090279Ba06cfA8fcF6113778",
+            "to": "0x1C261437976490160612dE9C0B55bfd00F04eA57",
+            "value": "20000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        }
+      ],
+      "scene": 3,
+      "key": "pay2"
+    },
+    {
+      "label": "agent pays vault B month 2",
+      "actor": "agent",
+      "hash": "0x80024848617ca6adef4a29584b020a8425c14b689013fcca73550567f78cb9dd",
+      "status": "success",
+      "block": "5092164",
+      "time": 1796627651,
+      "gasUsed": "89195",
+      "events": [
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "0",
+            "periodIndex": "2",
+            "payee": "0xE04a4E4f0749c88C413514247fc28173cb7b6d4E",
+            "amount": "10000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x998abeb3e57409262ae5b751f60747921b33613e"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x998abeb3E57409262aE5b751f60747921B33613E",
+            "to": "0xE04a4E4f0749c88C413514247fc28173cb7b6d4E",
+            "value": "10000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        }
+      ],
+      "scene": 3,
+      "key": "payB2"
+    },
+    {
+      "label": "stand-in executes its queued payee change",
+      "actor": "standin",
+      "hash": "0xa37bfe83a8844416e7b52e187ad2c29a2875b4cc93320cee70e669e7555e7caf",
+      "status": "success",
+      "block": "5092177",
+      "time": 1796627664,
+      "gasUsed": "43634",
+      "events": [
+        {
+          "name": "QueuedVoided",
+          "args": {
+            "queueId": "4",
+            "actionHash": "0x151b8d08162d8a463724ec8100ad0c443ed61636770adfdbbb97fa3d9f5e6d9a"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        }
+      ],
+      "note": "expected: QueuedVoided",
+      "scene": 3,
+      "key": "execQ"
+    },
+    {
+      "label": "agent pays month 3",
+      "actor": "agent",
+      "hash": "0x32d41237c20906a14c116fe06207e6cd19663af2b39a81faeb15eb38ae892e83",
+      "status": "success",
+      "block": "5092223",
+      "time": 1796627711,
+      "gasUsed": "133871",
+      "events": [
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "0",
+            "periodIndex": "3",
+            "payee": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "amount": "40000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x95401dc811bb5740090279Ba06cfA8fcF6113778",
+            "to": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "value": "40000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        },
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "1",
+            "periodIndex": "3",
+            "payee": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "amount": "30000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x95401dc811bb5740090279Ba06cfA8fcF6113778",
+            "to": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "value": "30000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        },
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "2",
+            "periodIndex": "3",
+            "payee": "0x1C261437976490160612dE9C0B55bfd00F04eA57",
+            "amount": "20000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x95401dc811bb5740090279ba06cfa8fcf6113778"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x95401dc811bb5740090279Ba06cfA8fcF6113778",
+            "to": "0x1C261437976490160612dE9C0B55bfd00F04eA57",
+            "value": "20000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        }
+      ],
+      "scene": 3,
+      "key": "pay3"
+    },
+    {
+      "label": "agent pays vault B month 3",
+      "actor": "agent",
+      "hash": "0xf70e0a34a3f80d99d68de015018662a90bc9193b409b050e3a205146b60594d3",
+      "status": "success",
+      "block": "5092224",
+      "time": 1796627712,
+      "gasUsed": "89195",
+      "events": [
+        {
+          "name": "Paid",
+          "args": {
+            "scheduleId": "0",
+            "periodIndex": "3",
+            "payee": "0xE04a4E4f0749c88C413514247fc28173cb7b6d4E",
+            "amount": "10000",
+            "agent": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          },
+          "address": "0x998abeb3e57409262ae5b751f60747921b33613e"
+        },
+        {
+          "name": "Transfer",
+          "args": {
+            "from": "0x998abeb3E57409262aE5b751f60747921B33613E",
+            "to": "0xE04a4E4f0749c88C413514247fc28173cb7b6d4E",
+            "value": "10000"
+          },
+          "address": "0x456569838f1d43009a91eba4263147afd7233483"
+        }
+      ],
+      "scene": 3,
+      "key": "payB3"
+    }
+  ],
+  "checks": {
+    "vaultA": {
+      "startBalance": "4320000",
+      "endBalance": "3960000",
+      "paidByAgent": "360000",
+      "balanceMovedOnlyByPay": true
+    },
+    "paymentsA": 12,
+    "monthsPaidA": 4,
+    "tusd8TransfersInMigrationTxs": 0,
+    "payee0Unchanged": true,
+    "credential": {
+      "employerPkHash": "0x376e2699ce2d51e5ad888aa2ae60d8bb775a609c8ac25596899b1168fedf3408",
+      "standInPkHash": "0x6d0597d6bea32f44dc87f27599b76d81f2bd1c6b3222d70065b176a6c6ffa51c"
+    },
+    "finalMode": "HYBRID",
+    "refusedAsExpected": [
+      {
+        "label": "stand-in tries to register at once",
+        "status": "reverted",
+        "revert": "TimelockActive(1796627599)",
+        "events": []
+      },
+      {
+        "label": "stand-in changes payee 0 with ECDSA alone",
+        "status": "success",
+        "revert": null,
+        "events": [
+          "ActionQueued"
+        ]
+      },
+      {
+        "label": "stand-in tries again after its own time lock",
+        "status": "reverted",
+        "revert": "EarlierCommitPending(0)",
+        "events": []
+      },
+      {
+        "label": "stand-in changes payee 0 with ECDSA alone again",
+        "status": "reverted",
+        "revert": "HybridRequired()",
+        "events": []
+      },
+      {
+        "label": "stand-in tries to pause payroll with ECDSA alone",
+        "status": "reverted",
+        "revert": "HybridRequired()",
+        "events": []
+      },
+      {
+        "label": "stand-in executes its queued payee change",
+        "status": "success",
+        "revert": null,
+        "events": [
+          "QueuedVoided"
+        ]
+      }
+    ]
+  }
+}

@@ -13,7 +13,8 @@ let b = brand.replace(`name: "${old}"`, `name: "${name}"`).replace(/initial: "[^
 if (line) b = b.replace(/line: "[^"]*"/, `line: ${JSON.stringify(line)}`);
 writeFileSync(brandPath, b);
 const files = [root("README.md"), root("package.json"), ...(process.env.REBRAND_EXTRA ?? "").split(";").filter(Boolean)];
-const re = new RegExp(`\b${old}\b`, "g");
+// Word boundary: in a template literal "\b" is a backspace, so the backslash is doubled here.
+const re = new RegExp(`\\b${old.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "g");
 for (const f of files) {
   const s = readFileSync(f, "utf8");
   const n = (s.match(re) ?? []).length;
