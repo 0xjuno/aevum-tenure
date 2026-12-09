@@ -19,13 +19,15 @@ const testnet = run.network === "testnet";
 const t8 = (u: string | number) => (Number(u) / 1e6).toFixed(2);
 const link = (h: string, kind = "tx") => (testnet ? `[\`${h.slice(0, 10)}…${h.slice(-6)}\`](${EXP}/${kind}/${h})` : `\`${h.slice(0, 10)}…${h.slice(-6)}\``);
 const dep = run.deployment;
+// Test amounts: the vault is funded for the months the faucet tUSD8 covers; the schedule itself runs the full term.
+const months = (v: any) => (v.fundedMonths && v.fundedMonths !== v.months ? ` for the first ${v.fundedMonths} of ${v.months} scheduled months (test amounts, faucet tUSD8)` : "");
 
 const contracts = [
   "| Contract | Address | Deploy tx | Note |", "|---|---|---|---|",
   `| ML-DSA-65 verifier | ${link(dep.verifier.address, "address")} | ${dep.verifier.deployTx ? link(dep.verifier.deployTx) : "already deployed at this CREATE2 address"} | eth-act/ml-dsa-fv v3, unmodified, ${dep.verifier.bytes} bytes; runtime equals \`verifier/mldsa65_v3_runtime.hex\` |`,
   `| MigrationAuthority | ${link(dep.authority.address, "address")} | ${link(dep.authority.deployTx)} | time lock ${dep.time.timelock} s, reveal window ${dep.time.reveal} s (demo clock) |`,
-  `| PayrollVault A | ${link(dep.vaults.A.address, "address")} | ${link(dep.vaults.A.deployTx)} | the employer that migrates, funded ${t8(dep.vaults.A.funded)} tUSD8 |`,
-  `| PayrollVault B | ${link(dep.vaults.B.address, "address")} | ${link(dep.vaults.B.deployTx)} | an employer with no commit, funded ${t8(dep.vaults.B.funded)} tUSD8 |`,
+  `| PayrollVault A | ${link(dep.vaults.A.address, "address")} | ${link(dep.vaults.A.deployTx)} | the employer that migrates, funded ${t8(dep.vaults.A.funded)} tUSD8${months(dep.vaults.A)} |`,
+  `| PayrollVault B | ${link(dep.vaults.B.address, "address")} | ${link(dep.vaults.B.deployTx)} | an employer with no commit, funded ${t8(dep.vaults.B.funded)} tUSD8${months(dep.vaults.B)} |`,
   `| tUSD8 | ${link(dep.tusd8, "address")} | | QDay test stablecoin |`,
 ].join("\n");
 

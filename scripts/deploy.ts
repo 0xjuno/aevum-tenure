@@ -69,12 +69,19 @@ async function main() {
   const vbHash = await funder.deployContract({ abi: VAULT().abi, bytecode: VAULT().bytecode, args: [TUSD8, authority, addr(roles.funder), treasury, DEMO.period, now], gas: 4_000_000n, ...tx } as never);
   const vaultB = (await waitOk(vbHash, "PayrollVault B")).contractAddress!;
 
-  // 4. Funding.
-  const needA = PAY_A.reduce((s, x) => s + x, 0n) * BigInt(DEMO.months);
-  const needB = PAY_B.reduce((s, x) => s + x, 0n) * BigInt(DEMO.months);
-  if (network === "fork") await forkDealTusd8(addr(roles.funder), needA + needB);
+  // 4. Funding. The schedules run DEMO.months; the vaults are funded for as many of those months as the funder's
+  // tUSD8 covers (the Aevum faucet gives 1 tUSD8 per address per day), at least 6, so the 4 months the demo pays
+  // are always covered. The fork deals the full amount.
+  const perMonthA = PAY_A.reduce((s, x) => s + x, 0n);
+  const perMonthB = PAY_B.reduce((s, x) => s + x, 0n);
+  // FORK_TUSD8=<base units> rehearses a smaller faucet balance (for example 1000000 for one faucet claim).
+  if (network === "fork") await forkDealTusd8(addr(roles.funder), process.env.FORK_TUSD8 ? BigInt(process.env.FORK_TUSD8) : (perMonthA + perMonthB) * BigInt(DEMO.months));
   const have = (await pub.readContract({ address: TUSD8, abi: ERC20_ABI, functionName: "balanceOf", args: [addr(roles.funder)] })) as bigint;
-  if (have < needA + needB) throw new Error(`funder has ${have} tUSD8 base units, needs ${needA + needB}`);
+  const fundedMonths = Number(have / (perMonthA + perMonthB)) > DEMO.months ? DEMO.months : Number(have / (perMonthA + perMonthB));
+  if (fundedMonths < 6) throw new Error(`funder has ${have} tUSD8 base units, covers ${fundedMonths} months; needs at least 6 (${(perMonthA + perMonthB) * 6n})`);
+  const needA = perMonthA * BigInt(fundedMonths);
+  const needB = perMonthB * BigInt(fundedMonths);
+  console.log(`funding ${fundedMonths} of ${DEMO.months} months: vault A ${needA}, vault B ${needB} tUSD8 base units`);
   const fundTx: Record<string, Hex> = {};
   fundTx.vaultA = await funder.writeContract({ address: TUSD8, abi: ERC20_ABI, functionName: "transfer", args: [vaultA, needA], gas: 200_000n, ...tx } as never);
   await waitOk(fundTx.vaultA, "fund vault A");
@@ -96,8 +103,8 @@ async function main() {
     verifier: { address: verifier, deployTx: verifierTx ?? null, salt: TENURE_SALT, upstream: "eth-act/ml-dsa-fv MlDsaOpt/65/v3/opt.hex (blob f3d0f0d3)", bytes: (code!.length - 2) / 2 },
     authority: { address: authority, deployTx: authHash },
     vaults: {
-      A: { address: vaultA, deployTx: vaHash, admin: employer, payees: roles.payees.map(addr), perMonth: PAY_A, months: DEMO.months, funded: needA, fundTx: fundTx.vaultA },
-      B: { address: vaultB, deployTx: vbHash, admin: addr(roles.funder), payees: [PAYEE_B], perMonth: PAY_B, months: DEMO.months, funded: needB, fundTx: fundTx.vaultB },
+      A: { address: vaultA, deployTx: vaHash, admin: employer, payees: roles.payees.map(addr), perMonth: PAY_A, months: DEMO.months, fundedMonths, funded: needA, fundTx: fundTx.vaultA },
+      B: { address: vaultB, deployTx: vbHash, admin: addr(roles.funder), payees: [PAYEE_B], perMonth: PAY_B, months: DEMO.months, fundedMonths, funded: needB, fundTx: fundTx.vaultB },
     },
     tusd8: TUSD8, agent: addr(roles.agent), treasury, gasTx: fundTx,
   };
