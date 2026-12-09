@@ -30,7 +30,7 @@ export function p1(list, run, scan) {
     <div class="p-title">${exposed} payroll ${exposed === 1 ? "key is" : "keys are"} exposed</div>
     <div class="p-lead">Each one has signed on chain, so its public key is already public.</div>
     <div class="p-card p-hero"><div class="k">Held under exposed keys<span class="p-test">Test amounts</span></div><div class="v">${t8(held)} <small>tUSD8</small></div>
-      <div class="s">Owed to contractors over the next months</div></div>
+      <div class="s">Sitting in the vaults, owed to contractors month by month</div></div>
     <div class="p-card"><div class="p-ct">Vaults</div>${vaultRows}</div>
     ${scan ? `<div class="p-note">On Aevum today, ${scan.summary.exposedOwnerContracts} of ${scan.summary.contractHolders} contracts holding tUSD8 answer to one ECDSA owner whose key is public.</div>` : ""}`;
   return phone("Payroll keys", body, risky ? `Commit a new key for Vault ${nameOf(risky.vault)}` : "Review commits", "Starts a 30-day wait. Pay keeps running.", "p1");
