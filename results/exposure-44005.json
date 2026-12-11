@@ -1,0 +1,49 @@
+{
+  "network": "testnet",
+  "readAt": 1796961085,
+  "authority": "0x2d3e6b5fbae76bbf7a3143da0008675cfb09710b",
+  "rows": [
+    {
+      "vault": "0x11376796505fc0a1fba5b7eb821fde9c5a47964c",
+      "admin": "0xF6dfF9d0249757b910DCc27428433c647ab91F24",
+      "publicKeyExposed": true,
+      "adminNonce": 12,
+      "exposureEvidenceTx": "0xf30dd8d4848123c4a7874aba1d21df3dd07d0901a60c155f1b4e3fbc805577d5",
+      "tusd8Held": "540000",
+      "stillOwed": "3960000",
+      "monthsLeft": 44,
+      "scheduleEnds": 1796963767,
+      "secondsToEnd": 2682,
+      "commits": 2,
+      "liveCommit": null,
+      "commitDeadline": null,
+      "pendingQueuedChanges": 0,
+      "credentialRegistered": true,
+      "mode": "HYBRID",
+      "paused": false,
+      "routeChangeNeeds": "ECDSA + ML-DSA-65 (hybrid)",
+      "risk": null
+    },
+    {
+      "vault": "0xbea99e40aad93ee12986c117bea72a512d39427c",
+      "admin": "0x57C8251Fd4BC5216A5f0e97dB0051537d88B86f5",
+      "publicKeyExposed": true,
+      "adminNonce": 12,
+      "exposureEvidenceTx": "0xc22a748dc6941ac3c04047ea22b5c02941afcb948424918b5b97f172fbb77ba9",
+      "tusd8Held": "60000",
+      "stillOwed": "440000",
+      "monthsLeft": 44,
+      "scheduleEnds": 1796963767,
+      "secondsToEnd": 2682,
+      "commits": 0,
+      "liveCommit": null,
+      "commitDeadline": null,
+      "pendingQueuedChanges": 0,
+      "credentialRegistered": false,
+      "mode": "LEGACY_OPEN",
+      "paused": false,
+      "routeChangeNeeds": "ECDSA alone, applies at once",
+      "risk": "exposed key, no commit: commit before Q-Day"
+    }
+  ]
+}

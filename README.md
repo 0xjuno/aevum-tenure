@@ -1,30 +1,26 @@
 # Unbroken Payroll
 
-Unbroken Payroll moves the admin key of a payroll that is already running from ECDSA to a hybrid ECDSA and ML-DSA-65 policy on QDay Aevum. Contractors keep getting paid every month while it happens, and the vault's tUSD8 never moves.
+Unbroken Payroll moves the admin key of a payroll that is already running from ECDSA to a hybrid ECDSA and ML-DSA-65 policy on QDay Aevum. Contractors keep getting paid every month while it happens, and the vault's tUSD8 never moves. A new vault can start life with a post-quantum spending key; a payroll that already runs under an ECDSA key cannot, so Unbroken Payroll closes the registration race at the moment that key changes and keeps pay flowing while it does.
 
-Track: Payroll and Vesting. Target: QDay Aevum testnet, chain 44005.
+Track: Payroll and Vesting. Network: QDay Aevum testnet, chain 44005.
 
 ## For judges
-
-<!-- rehearsal -->
-> **Rehearsal data, not a testnet run.** The faucet needs the receiving address to hold ETH or a stablecoin on Ethereum mainnet, which our deploy key did not get before the deadline. Every table below comes from one run on a local copy of Aevum (anvil fork of rpc-test.qday.info, chain id 440050, real tUSD8 contract, real eth-act ML-DSA-65 verifier bytecode). Hashes are from that copy, so there are no explorer links. Run it has the commands to reproduce it.
-<!-- /rehearsal -->
 
 - Demo video: [VIDEO_URL]
 - Live screens: https://0xjuno.github.io/aevum-tenure/dashboard/
 
-One command, `node scripts/demo.ts fork` (`testnet` once funded), produced every number below; nothing is typed by hand.
+The run tables below come from one command, `node scripts/demo.ts testnet`, read from its result file in `results/`; the test counts come from `forge test`. Nothing is typed by hand, and every hash links to explorer-test.qday.info.
 
-Contracts in the rehearsal run. Their source is this repository at the tag `submission-12-11` (the explorer's source verification is not live yet, per the QDay starter kit README).
+Contracts on the Aevum testnet. Their source is this repository at the tag `submission-12-11` (the explorer's source verification is not live yet, per the QDay starter kit README).
 
 <!-- gen:contracts -->
 | Contract | Address | Deploy tx | Note |
 |---|---|---|---|
-| ML-DSA-65 verifier | `0x282141E5…bdb23f` | already deployed at this CREATE2 address | eth-act/ml-dsa-fv v3, unmodified, 23422 bytes; runtime equals `verifier/mldsa65_v3_runtime.hex` |
-| MigrationAuthority | `0x610178da…9ad788` | `0x5c55aa55…b095cc` | time lock 60 s, reveal window 60 s (demo clock) |
-| PayrollVault A | `0xb7f8bc63…f84f5e` | `0x0ee08304…d65da6` | the employer that migrates, funded 0.90 tUSD8 for the first 10 of 48 scheduled months (test amounts, faucet tUSD8) |
-| PayrollVault B | `0xa51c1fc2…ed91c0` | `0x832083b2…a0e5bb` | an employer with no commit, funded 0.10 tUSD8 for the first 10 of 48 scheduled months (test amounts, faucet tUSD8) |
-| tUSD8 | `0x45656983…233483` | | QDay test stablecoin |
+| ML-DSA-65 verifier | [`0x282141E5…bdb23f`](https://explorer-test.qday.info/address/0x282141E531C4C627A08AFFacD0A22fd25Abdb23f) | [`0xc22a748d…b77ba9`](https://explorer-test.qday.info/tx/0xc22a748dc6941ac3c04047ea22b5c02941afcb948424918b5b97f172fbb77ba9) | eth-act/ml-dsa-fv v3, unmodified, 23422 bytes; runtime equals `verifier/mldsa65_v3_runtime.hex` |
+| MigrationAuthority | [`0x2d3e6b5f…09710b`](https://explorer-test.qday.info/address/0x2d3e6b5fbae76bbf7a3143da0008675cfb09710b) | [`0xd5bf84d9…6b5a35`](https://explorer-test.qday.info/tx/0xd5bf84d9e90402b4f160e2eeb96f334e9d2ab4e2259ae9afc4e9035fae6b5a35) | time lock 60 s, reveal window 60 s (demo clock) |
+| PayrollVault A | [`0x11376796…47964c`](https://explorer-test.qday.info/address/0x11376796505fc0a1fba5b7eb821fde9c5a47964c) | [`0x905f67b3…53e00b`](https://explorer-test.qday.info/tx/0x905f67b3bdf8dea0da8eb4adaaaebdd2ec9b9086eb0b87a16a8f4a06fa53e00b) | the employer that migrates, funded 0.90 tUSD8 for the first 10 of 48 scheduled months (test amounts, faucet tUSD8) |
+| PayrollVault B | [`0xbea99e40…39427c`](https://explorer-test.qday.info/address/0xbea99e40aad93ee12986c117bea72a512d39427c) | [`0x41448c62…e8a0ca`](https://explorer-test.qday.info/tx/0x41448c62590b28ee9017d136d24dc008cae5eaf5889cd00be4c2ce76b9e8a0ca) | an employer with no commit, funded 0.10 tUSD8 for the first 10 of 48 scheduled months (test amounts, faucet tUSD8) |
+| tUSD8 | [`0x45656983…233483`](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483) | | QDay test stablecoin |
 <!-- /gen -->
 
 What the run shows, in three steps:
@@ -36,30 +32,30 @@ What the run shows, in three steps:
 <!-- gen:run -->
 | Step | Time | Actor | What | Result | Gas | Tx |
 |---|---|---|---|---|---|---|
-| Setup | -55 s | employer | schedule 0 added (ECDSA) | ScheduleAdded | 175,797 | `0x58b5cb10…3da9a3` |
-| Setup | -54 s | employer | schedule 1 added (ECDSA) | ScheduleAdded | 141,597 | `0x72665223…0537c4` |
-| Setup | -53 s | employer | schedule 2 added (ECDSA) | ScheduleAdded | 141,597 | `0xee5ce265…069628` |
-| Setup | -52 s | employer | agent session issued (ECDSA) | SessionIssued | 113,922 | `0xfd151cdc…0bce20` |
-| Setup | -51 s | ownerB | vault B schedule added (ECDSA, no commit) | ScheduleAdded | 175,797 | `0x56735e3b…067126` |
-| Setup | -50 s | ownerB | vault B agent session (ECDSA) | SessionIssued | 113,910 | `0x0405e94b…4dc20a` |
-| Setup | -4 s | agent | agent pays month 0 (3 transfers) | Paid, Paid, Paid | 168,071 | `0xc37c45f1…e5198a` |
-| Setup | -2 s | agent | agent pays vault B month 0 | Paid | 106,295 | `0x6c40d3fb…4f8a33` |
-| Setup | +0 s | employer | employer commits to ML-DSA-65 credential | CredentialCommitted | 96,360 | `0xab11d4fd…f96c0a` |
-| Race | +6 s | standin | stand-in (same ECDSA key) commits its own credential | CredentialCommitted | 81,821 | `0x1998f0ea…36589f` |
-| Race | +7 s | standin | stand-in tries to register at once | refused: `TimelockActive(1796777183)` | 234,780 | `0x73c15de3…134ffe` |
-| Race | +8 s | standin | stand-in changes payee 0 with ECDSA alone | ActionQueued | 92,171 | `0xd71bf4f1…6f0ffb` |
-| Race | +56 s | agent | agent pays month 1 (commit pending) | Paid, Paid, Paid | 133,871 | `0xee7c2f02…6bc732` |
-| Race | +57 s | agent | agent pays vault B month 1 | Paid | 89,195 | `0x5fb3e3f4…93c670` |
-| Race | +68 s | standin | stand-in tries again after its own time lock | refused: `EarlierCommitPending(0)` | 234,780 | `0x895ec9bd…0bb787` |
-| Race | +69 s | relayer | employer's registration, sent by a relayer (earliest commit, ML-DSA-65 proof; hybrid on) | CredentialRegistered, CommitVoided | 3,900,596 | `0xc25b3e35…7ade3f` |
-| Hybrid on | +70 s | relayer | employer moves contractor 3 to a new address (ECDSA + ML-DSA-65, relayed) | HybridVerified, PayeeChanged | 3,895,549 | `0xfa8a2319…3ade28` |
-| Hybrid on | +71 s | standin | stand-in changes payee 0 with ECDSA alone again | refused: `HybridRequired()` | 29,055 | `0xe657c1ac…652476` |
-| Hybrid on | +72 s | standin | stand-in tries to pause payroll with ECDSA alone | refused: `HybridRequired()` | 28,815 | `0xf06872ca…ff3d37` |
-| Hybrid on | +116 s | agent | agent pays month 2 (hybrid on) | Paid, Paid, Paid | 150,971 | `0x6b98719a…c48ef4` |
-| Hybrid on | +117 s | agent | agent pays vault B month 2 | Paid | 89,195 | `0x5a5b396f…56c58b` |
-| Hybrid on | +131 s | standin | stand-in executes its queued payee change | QueuedVoided | 43,634 | `0xdb42b3c1…bf62ac` |
-| Hybrid on | +176 s | agent | agent pays month 3 | Paid, Paid, Paid | 133,871 | `0x2ea34aeb…068b9e` |
-| Hybrid on | +177 s | agent | agent pays vault B month 3 | Paid | 89,195 | `0x4c18e6f7…b800fc` |
+| Setup | -46 s | employer | schedule 0 added (ECDSA) | ScheduleAdded | 175,797 | [`0xf30dd8d4…5577d5`](https://explorer-test.qday.info/tx/0xf30dd8d4848123c4a7874aba1d21df3dd07d0901a60c155f1b4e3fbc805577d5) |
+| Setup | -41 s | employer | schedule 1 added (ECDSA) | ScheduleAdded | 141,585 | [`0x6f0d53a8…0d65c5`](https://explorer-test.qday.info/tx/0x6f0d53a833990cae79935f29a2fe24ebc2858e26ecd8fde42b4b090ddd0d65c5) |
+| Setup | -38 s | employer | schedule 2 added (ECDSA) | ScheduleAdded | 141,597 | [`0x7413d459…8e0fc9`](https://explorer-test.qday.info/tx/0x7413d45987ac73730dc48a8b9d367813d849c8d87aeb515f2580041f388e0fc9) |
+| Setup | -34 s | employer | agent session issued (ECDSA) | SessionIssued | 113,934 | [`0x50684f98…ff430c`](https://explorer-test.qday.info/tx/0x50684f98afd637a787a6dda5a20433db5a087c8b23362a47a37638113aff430c) |
+| Setup | -31 s | ownerB | vault B schedule added (ECDSA, no commit) | ScheduleAdded | 175,797 | [`0xf832c7c6…c7521f`](https://explorer-test.qday.info/tx/0xf832c7c688c88615fb496e3a1a7a7376c3448d06876bca94f3ed9017bac7521f) |
+| Setup | -28 s | ownerB | vault B agent session (ECDSA) | SessionIssued | 113,922 | [`0x305dcad2…dfce24`](https://explorer-test.qday.info/tx/0x305dcad2a1e8cf5d6e10763a823a228433dc7d800f61f6ce0e1203dfc4dfce24) |
+| Setup | -9 s | agent | agent pays month 0 (3 transfers) | Paid, Paid, Paid | 185,171 | [`0x19606cb9…d57952`](https://explorer-test.qday.info/tx/0x19606cb96f187b40d29ddbe0096e6fe6b6815de666f65409f25b28ebefd57952) |
+| Setup | -4 s | agent | agent pays vault B month 0 | Paid | 106,295 | [`0x95f0325e…c29c3a`](https://explorer-test.qday.info/tx/0x95f0325e97e8267003b40a4f2d9bd955d374cb4f24a7f0bc684403d1d0c29c3a) |
+| Setup | +0 s | employer | employer commits to ML-DSA-65 credential | CredentialCommitted | 96,360 | [`0x73401b03…f72244`](https://explorer-test.qday.info/tx/0x73401b03bd669579d62a157a02c5dfb86de42a4e297dd5dc065af76a6ef72244) |
+| Race | +9 s | standin | stand-in (same ECDSA key) commits its own credential | CredentialCommitted | 81,821 | [`0x703d61e6…56be53`](https://explorer-test.qday.info/tx/0x703d61e6eeb0ae45416a7716a0bbda33ffd078ac2c07c5ab4cee0f8c0556be53) |
+| Race | +13 s | standin | stand-in tries to register at once | refused: `TimelockActive(1796960972)` | 119,822 | [`0x49dd3e53…6a8aad`](https://explorer-test.qday.info/tx/0x49dd3e53034d0877fce1e1feed3430bf34cd9614c9ae2166bbbf78d5fd6a8aad) |
+| Race | +17 s | standin | stand-in changes payee 0 with ECDSA alone | ActionQueued | 92,171 | [`0xa277fd0f…5b8c97`](https://explorer-test.qday.info/tx/0xa277fd0f4921fcac1308e8452ec96ce3f907e14fd756f4807b509efe015b8c97) |
+| Race | +50 s | agent | agent pays month 1 (commit pending) | Paid, Paid, Paid | 133,871 | [`0xe306205e…f371bf`](https://explorer-test.qday.info/tx/0xe306205e68050ab9c456a1bba999673e896e11f0584396f28f69e70ffcf371bf) |
+| Race | +54 s | agent | agent pays vault B month 1 | Paid | 89,195 | [`0xf16f5b9c…a8988b`](https://explorer-test.qday.info/tx/0xf16f5b9c652c8aeb372d35e5fb2c8039080775c68a9ae4692d20031192a8988b) |
+| Race | +72 s | standin | stand-in tries again after its own time lock | refused: `EarlierCommitPending(0)` | 122,703 | [`0x2e68641e…2fe32a`](https://explorer-test.qday.info/tx/0x2e68641e23d2dc790984dce21a1f6b3e4ec33b61527b9cdec422afe3712fe32a) |
+| Race | +77 s | relayer | employer's registration, sent by a relayer (earliest commit, ML-DSA-65 proof; hybrid on) | CredentialRegistered, CommitVoided | 3,853,053 | [`0x21cf743b…f5cb05`](https://explorer-test.qday.info/tx/0x21cf743b44c80092a221779ac9774a8e37ab698ef8ebdfa8d47697f2e1f5cb05) |
+| Hybrid on | +81 s | relayer | employer moves contractor 3 to a new address (ECDSA + ML-DSA-65, relayed) | HybridVerified, PayeeChanged | 3,846,065 | [`0x72c9d234…057ec4`](https://explorer-test.qday.info/tx/0x72c9d234f3cf721f39dc7d22bfaebc03820f5b5d6bc7ad4bf3adf525e0057ec4) |
+| Hybrid on | +84 s | standin | stand-in changes payee 0 with ECDSA alone again | refused: `HybridRequired()` | 29,055 | [`0x81034dea…6972e4`](https://explorer-test.qday.info/tx/0x81034dea393684da4e4ce7ba83bfb64f90f9f7e3afa81f13810771af656972e4) |
+| Hybrid on | +87 s | standin | stand-in tries to pause payroll with ECDSA alone | refused: `HybridRequired()` | 28,815 | [`0xcefc3174…6c6b96`](https://explorer-test.qday.info/tx/0xcefc3174dd471fa1270bb7910a783e8633481b3e9c4d48035455895c616c6b96) |
+| Hybrid on | +112 s | agent | agent pays month 2 (hybrid on) | Paid, Paid, Paid | 150,971 | [`0xc5e46673…35e33c`](https://explorer-test.qday.info/tx/0xc5e466737d80255c105cffb80129a6deaa3721f970ce58fa2cfb3f64b135e33c) |
+| Hybrid on | +116 s | agent | agent pays vault B month 2 | Paid | 89,195 | [`0x0400518c…33a68d`](https://explorer-test.qday.info/tx/0x0400518c49a042ea13aa1bea5913d18de5314e1ab2cb6b0b819df9c93233a68d) |
+| Hybrid on | +142 s | standin | stand-in executes its queued payee change | QueuedVoided | 43,634 | [`0x7756676f…4db996`](https://explorer-test.qday.info/tx/0x7756676f86de845c4aac4d59d799147cd98a8dfad22137fb2a48e822c74db996) |
+| Hybrid on | +172 s | agent | agent pays month 3 | Paid, Paid, Paid | 133,871 | [`0x4baacb41…495d52`](https://explorer-test.qday.info/tx/0x4baacb41a76209b08359d11ef39fd06f865c816cbded5655ad8bf36ed7495d52) |
+| Hybrid on | +176 s | agent | agent pays vault B month 3 | Paid | 89,195 | [`0x5a036622…de8688`](https://explorer-test.qday.info/tx/0x5a0366227c2b2f86e57abbe681d8de638bf43f93de036828f669b9dca9de8688) |
 <!-- /gen -->
 
 Checked by the script at the end of the run:
@@ -69,7 +65,7 @@ Checked by the script at the end of the run:
 - Vault A balance 0.90 to 0.54 tUSD8, down by exactly the 0.36 paid (checked).
 - tUSD8 transfers inside migration and stand-in transactions: 0.
 - Payee 1 address unchanged: yes. Final mode of the employer: HYBRID.
-- Refused or voided as intended: TimelockActive(1796777183), ActionQueued, EarlierCommitPending(0), HybridRequired(), HybridRequired(), QueuedVoided.
+- Refused or voided as intended: TimelockActive(1796960972), ActionQueued, EarlierCommitPending(0), HybridRequired(), HybridRequired(), QueuedVoided.
 <!-- /gen -->
 
 Tests (`forge test`, `node --test test/sdk-vector.test.ts`, CI on every push):
@@ -83,16 +79,16 @@ Tests (`forge test`, `node --test test/sdk-vector.test.ts`, CI on every push):
 
 ## The problem
 
-Payroll and vesting run for years under one admin key. That key can add a payee, change where a contractor is paid, or claw funds back. On an EVM chain the admin's public key is visible from its first signed transaction. QDay's own framing: "shelf life is better read as how long a key must stay unforgeable. For an address whose public key is already visible, that is as long as funds sit there". NIST IR 8547 (initial public draft, November 2024, Table 2) disallows ECDSA at 128-bit security after 2035. Nobody knows the date a key breaks, so a key that controls years of pay has to hold for all of those years, and the move has to start while the key is still safe.
+Payroll and vesting run for years under one admin key. That key can add a payee, change where a contractor is paid, or claw funds back. On an EVM chain the admin's public key is visible from its first signed transaction. QDay's own framing ([Q-Day threat](https://qday.io/news/q-day-threat)): "shelf life is better read as how long a key must stay unforgeable. For an address whose public key is already visible, that is as long as funds sit there". [NIST IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf) (initial public draft, November 2024, Table 2) disallows ECDSA at 128-bit security after 2035. Nobody knows the date a key breaks, so a key that controls years of pay has to hold for all of those years, and the move has to start while the key is still safe.
 
-QDay's roadmap already describes the way out: "existing accounts register an ML-DSA credential, optionally enable a hybrid policy, and can later upgrade to a PQC-native account", with the goal "Existing users can progressively adopt PQC without requiring disruptive asset migration." Two things are left open for a payroll that is running:
+QDay's [PQC roadmap](https://wiki.qday.info/guide/handbook/roadmap/pqc-roadmap/) already describes the way out: "existing accounts register an ML-DSA credential, optionally enable a hybrid policy, and can later upgrade to a PQC-native account", with the goal "Existing users can progressively adopt PQC without requiring disruptive asset migration." Two things are left open for a payroll that is running:
 
 - Pay must not stop while the admin key changes.
 - Registration is a race. If someone derives the ECDSA key first, they can register their own ML-DSA credential and own the account. ECDSA cannot tell the owner from the attacker, because both sign with the same key.
 
 ## What Unbroken Payroll does
 
-- Migration list (`scripts/exposure.ts`): for each payroll vault, whether the admin key has signed before, what it still controls (tUSD8 held, still owed, months left), whether a commit exists, and what signature a payee change needs right now. Vaults with an exposed key and no commit are flagged.
+- Migration list (`scripts/exposure.ts`): for each payroll vault, whether the admin key has signed before, what it still controls (tUSD8 held, still owed, months left), whether a commit exists, and what signature a payee change needs right now. Vaults with an exposed key and no commit are flagged. A read-only scan of the testnet (`scripts/aevum-scan.ts`, 2026-12-07, block 5089572) found 461 contracts holding tUSD8, 182 of them answering to one ECDSA owner whose public key is already visible, together holding 309,317 of the 333,515 tUSD8 in contracts.
 - Commit first, then register: the employer commits to the hash of its new ML-DSA-65 key. A commit can be registered only after a time lock and within a reveal window, only with an ML-DSA-65 signature by the committed key over a digest bound to that commit, and only if no older commit of the same account is still live. The earliest commit wins. Anyone may submit the registration, so the owner does not depend on landing a transaction from its exposed account, and the hybrid policy is on from that transaction: there is no moment where a credential exists while ECDSA alone still rules.
 - Graded admin actions (`PayrollVault.act`): what signature an action needs depends on the migration state. While a commit waits, ECDSA-only changes to where money goes are queued for longer than a commit can live and die at registration. After registration every admin action, pause included, needs ECDSA and ML-DSA-65 together (`actHybrid`). Both halves are signatures over one digest with a deadline, so anyone may submit them: the holder of the old key can neither censor the owner nor keep a signed action and land it much later.
 - Payroll that never stops: the agent pays with a session key that is capped per month and expires. Migration does not touch sessions, schedules or the vault balance.
@@ -169,10 +165,23 @@ node scripts/deploy.ts fork && node scripts/demo.ts fork && node scripts/exposur
 # Aevum testnet: keys are created outside the repository (TENURE_KEYS, default D:\aevum-tenure-keys)
 node scripts/keys.ts init testnet        # prints addresses only; fund the funder from faucet.qday.info
 node scripts/deploy.ts testnet && node scripts/demo.ts testnet && node scripts/exposure.ts testnet
+node scripts/aevum-scan.ts                # read-only scan behind the migration list (dashboard/data/scan.json)
 node scripts/site-data.ts && node scripts/readme-evidence.ts
 ```
 
 The screens in `dashboard/` read `dashboard/data/` and need no build: serve the repository root and open `/dashboard/`.
+
+## Judging criteria and where to look
+
+| Criterion | What we did | Where to look |
+|---|---|---|
+| Innovation and originality | Migrating an admin key that already runs money, a commit race rule where the older commit wins, pay that never stops. | What Unbroken Payroll does; the run table |
+| User experience and presentation | Three product screens at phone width (payroll keys, vault migration, payroll) and three evidence screens (commit race, pay on one time axis, how it works). Every refusal shows its reason. | Live screens |
+| Technical quality and platform integration | ML-DSA-65 checked on chain by the unmodified eth-act verifier, scoped session key with a cap and an expiry, key derivation matched to QDay's SDK test vector, Shanghai opcode check in CI. | How it works; tests |
+| Real-world utility and market potential | Payroll and vesting run for years under one key; the migration list shows which vaults are exposed, and the scan found 182 testnet contracts with an exposed single owner. | What Unbroken Payroll does |
+| Safety, trust and controls | The agent cannot redirect money; after migration ECDSA alone cannot either; refused attempts are on chain; attack tests run against the real verifier. | Limits; `test/Attacks.t.sol` |
+| Demo | One command ran every step on the Aevum testnet, and every hash above links to the explorer. | For judges |
+| Documentation | Structure, roadmap mapping, demo clock, reproduce steps, limits, AI tool use. | This file |
 
 ## Limits
 

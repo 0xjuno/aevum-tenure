@@ -1,0 +1,67 @@
+{
+  "network": "testnet",
+  "chainId": 44005,
+  "deployedAt": 1796960827,
+  "time": {
+    "period": "60",
+    "timelock": "60",
+    "reveal": "60",
+    "months": 48
+  },
+  "verifier": {
+    "address": "0x282141E531C4C627A08AFFacD0A22fd25Abdb23f",
+    "deployTx": "0xc22a748dc6941ac3c04047ea22b5c02941afcb948424918b5b97f172fbb77ba9",
+    "salt": "0xdcc257938d801aed4d4258b74082bad60511291366362a9e3a8ed78c259e1674",
+    "upstream": "eth-act/ml-dsa-fv MlDsaOpt/65/v3/opt.hex (blob f3d0f0d3)",
+    "bytes": 23422
+  },
+  "authority": {
+    "address": "0x2d3e6b5fbae76bbf7a3143da0008675cfb09710b",
+    "deployTx": "0xd5bf84d9e90402b4f160e2eeb96f334e9d2ab4e2259ae9afc4e9035fae6b5a35"
+  },
+  "vaults": {
+    "A": {
+      "address": "0x11376796505fc0a1fba5b7eb821fde9c5a47964c",
+      "deployTx": "0x905f67b3bdf8dea0da8eb4adaaaebdd2ec9b9086eb0b87a16a8f4a06fa53e00b",
+      "admin": "0xF6dfF9d0249757b910DCc27428433c647ab91F24",
+      "payees": [
+        "0xF111096DBc2D98c6dd599e7787e92335449ad746",
+        "0xCFAa31540b0677978dc6c861fC00eb71ce80B296",
+        "0x729a822F8DA17D298C53D35ffED3BcdFA28B8e29"
+      ],
+      "perMonth": [
+        "40000",
+        "30000",
+        "20000"
+      ],
+      "months": 48,
+      "fundedMonths": 10,
+      "funded": "900000",
+      "fundTx": "0x611db3f0929259e06d43eef670b65cfb8bd770d207a45f0bebf0c653715d1cd7"
+    },
+    "B": {
+      "address": "0xbea99e40aad93ee12986c117bea72a512d39427c",
+      "deployTx": "0x41448c62590b28ee9017d136d24dc008cae5eaf5889cd00be4c2ce76b9e8a0ca",
+      "admin": "0x57C8251Fd4BC5216A5f0e97dB0051537d88B86f5",
+      "payees": [
+        "0xE04a4E4f0749c88C413514247fc28173cb7b6d4E"
+      ],
+      "perMonth": [
+        "10000"
+      ],
+      "months": 48,
+      "fundedMonths": 10,
+      "funded": "100000",
+      "fundTx": "0x1075d254bda37b98d4cd60c2a9d91a4ac171229472187ec5d0b720a9aa6b1d9b"
+    }
+  },
+  "tusd8": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "agent": "0x7ff7a3A1e7E2068F585E4e59D1cca3EC7443621D",
+  "treasury": "0x1Ee383aE1808AD68554851EE5f5C2Ed0E023093E",
+  "gasTx": {
+    "vaultA": "0x611db3f0929259e06d43eef670b65cfb8bd770d207a45f0bebf0c653715d1cd7",
+    "vaultB": "0x1075d254bda37b98d4cd60c2a9d91a4ac171229472187ec5d0b720a9aa6b1d9b",
+    "employer": "0x0addd73c507659e8c27492769cc0d780e66b89c129c997044ad46dd5dfc0a5ad",
+    "agent": "0xecfaa9fe4b1c73fb7a5d429f1c0eeebdc97013b839a6f997de43a315160e40b6"
+  }
+}
