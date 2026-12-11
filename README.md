@@ -73,7 +73,7 @@ Tests (`forge test`, `node --test test/sdk-vector.test.ts`, CI on every push):
 <!-- gen:tests -->
 - 46 of 46 Foundry tests pass, 27 of them attacks run against the real verifier bytecode with real ML-DSA-65 signatures.
 - 1,000 fuzzed orderings of the commit race: the owner's key always wins, the payee never changes, every month is paid once.
-- 48 monthly payments at production values (30-day month and time lock) pass on a local copy of Aevum with the real tUSD8.
+- 48 monthly payments at production values (30-day month and time lock) pass in CI with a mock token; the same test has passed against the real tUSD8 on a copy of Aevum (`FORK=1`, see Run it).
 - 2 checks that our key derivation matches QDay's Go SDK test vector byte for byte.
 <!-- /gen -->
 
@@ -91,7 +91,7 @@ QDay's [PQC roadmap](https://wiki.qday.info/guide/handbook/roadmap/pqc-roadmap/)
 - Migration list (`scripts/exposure.ts`): for each payroll vault, whether the admin key has signed before, what it still controls (tUSD8 held, still owed, months left), whether a commit exists, and what signature a payee change needs right now. Vaults with an exposed key and no commit are flagged. A read-only scan of the testnet (`scripts/aevum-scan.ts`, 2026-12-07, block 5089572) found 461 contracts holding tUSD8, 182 of them answering to one ECDSA owner whose public key is already visible, together holding 309,317 of the 333,515 tUSD8 in contracts.
 - Commit first, then register: the employer commits to the hash of its new ML-DSA-65 key. A commit can be registered only after a time lock and within a reveal window, only with an ML-DSA-65 signature by the committed key over a digest bound to that commit, and only if no older commit of the same account is still live. The earliest commit wins. Anyone may submit the registration, so the owner does not depend on landing a transaction from its exposed account, and the hybrid policy is on from that transaction: there is no moment where a credential exists while ECDSA alone still rules.
 - Graded admin actions (`PayrollVault.act`): what signature an action needs depends on the migration state. While a commit waits, ECDSA-only changes to where money goes are queued for longer than a commit can live and die at registration. After registration every admin action, pause included, needs ECDSA and ML-DSA-65 together (`actHybrid`). Both halves are signatures over one digest with a deadline, so anyone may submit them: the holder of the old key can neither censor the owner nor keep a signed action and land it much later.
-- Payroll that never stops: the agent pays with a session key that is capped per month and expires. Migration does not touch sessions, schedules or the vault balance.
+- Payroll that keeps running: the agent pays with a session key that is capped per month and expires. Migration does not touch sessions, schedules or the vault balance. Until registration, whoever holds the ECDSA key can still pause or revoke the session (see Limits).
 
 ## How it works
 
@@ -105,7 +105,7 @@ flowchart LR
   PV -- "tUSD8 transfer" --> P["Contractors"]
 ```
 
-- `src/MigrationAuthority.sol`: commits, time lock, earliest-commit rule, registration with proof of possession that also turns the hybrid policy on, rotation (old and new key both sign), revocation (hybrid-signed; it places the owner's next commit in the same transaction, so a revoke never reopens the race, and the account stays frozen until that commit registers), and `verifyHybrid` for vaults. Each hybrid signature covers chain id, the authority, the calling vault, the account, the action hash and a nonce, so it works once and only on the vault it was made for.
+- `src/MigrationAuthority.sol`: commits, time lock, earliest-commit rule, registration with proof of possession that also turns the hybrid policy on, rotation (old and new key both sign), revocation (hybrid-signed; it places the owner's next commit in the same transaction, so a revoke never reopens the race, and the account stays frozen until that commit registers), and `verifyHybrid` for vaults. Each hybrid signature covers chain id, the authority, the calling vault, the account, the action hash, a nonce and a deadline, so it works once, on the vault it was made for, and only until the deadline.
 - `src/PayrollVault.sol`: schedules, agent sessions with a cap per month and an expiry, graded admin actions (`act` for ECDSA alone, `actHybrid` for both signatures), the queue for ECDSA-only changes while a commit waits (each entry also expires one time lock after it matures).
 - ML-DSA-65 verification runs in an external contract: the eth-act/ml-dsa-fv v3 bytecode, unmodified (Apache-2.0, see `NOTICE`), deployed with CREATE2 under our own salt. `scripts/deploy.ts` checks the deployed runtime against `verifier/mldsa65_v3_runtime.hex` byte for byte. Calldata is public key (1952 bytes), signature (3309 bytes) and message, with the empty context string of FIPS 204.
 - Keys: the ML-DSA-65 key comes from an 18-word mnemonic, derived the same way as QDay's Go SDK (`pqc/mnemonic.go`). `test/sdk-vector.test.ts` reproduces the SDK's published test vector. Signing uses `@noble/post-quantum`.
@@ -157,12 +157,14 @@ npm ci
 forge build && node scripts/check-shanghai.ts    # Aevum runs Shanghai; fails on Cancun opcodes
 forge test                                       # needs node for the signing helper (FFI)
 node --test test/sdk-vector.test.ts
+FORK=1 forge test --match-contract Timeline48 --fork-url https://rpc-test.qday.info   # the 48-month test against the real tUSD8
+node scripts/export-abi.ts                       # ABI reference: abi/*.json
 
 # rehearsal on a local copy of Aevum
 anvil --fork-url https://rpc-test.qday.info --port 8661 --chain-id 440050 --hardfork shanghai --block-time 1
 node scripts/deploy.ts fork && node scripts/demo.ts fork && node scripts/exposure.ts fork
 
-# Aevum testnet: keys are created outside the repository (TENURE_KEYS, default D:\aevum-tenure-keys)
+# Aevum testnet: keys are created outside the repository (TENURE_KEYS, a directory outside the repository)
 node scripts/keys.ts init testnet        # prints addresses only; fund the funder from faucet.qday.info
 node scripts/deploy.ts testnet && node scripts/demo.ts testnet && node scripts/exposure.ts testnet
 node scripts/aevum-scan.ts                # read-only scan behind the migration list (dashboard/data/scan.json)
@@ -183,11 +185,18 @@ The screens in `dashboard/` read `dashboard/data/` and need no build: serve the 
 | Demo | One command ran every step on the Aevum testnet, and every hash above links to the explorer. | For judges |
 | Documentation | Structure, roadmap mapping, demo clock, reproduce steps, limits, AI tool use. | This file |
 
+## Roadmap
+
+- Payee-side withdrawal and per-second accrual on top of the scheduled vault, with a wallet-connected screen for the employer's admin actions (today they are signed from scripts).
+- Swap the external verifier for QDay's ML-DSA-65 precompile when it is live, which takes a hybrid action well under the 3.9M gas it costs now.
+- `upgradeToPQCAccount` once native PQ accounts ship, so the policy can retire the ECDSA half.
+- Mainnet only after an audit. The first users we have in mind are DAOs and studios that already pay contractors from a multisig or a single admin key.
+
 ## Limits
 
 - A commit protects only if it exists before the ECDSA key is broken. Vaults without a commit are flagged in the migration list.
 - If the employer misses its own reveal window, a later commit can register (`test_limit_ownerMissesRevealWindow`).
-- While a commit waits, whoever holds the ECDSA key can pause pay, issue a session or cancel a queued change; the owner can undo the first two at once, and none of them sends money anywhere new. A session issued then survives registration until the owner revokes it with both signatures.
+- While a commit waits, whoever holds the ECDSA key can pause pay, issue or revoke a session, or cancel a queued change; the owner can undo the pause and the session changes at once, and none of them sends money anywhere new. A session issued then survives registration until the owner revokes it with both signatures.
 - A pause or a session change slipped in just before registration stays until the owner undoes it with both signatures (any relayer can submit them). After registration the old key alone cannot pause, move money or touch sessions.
 - The ECDSA half of a hybrid action is a classical signature checked by the contract; after Q-Day it adds nothing, and the protection is the ML-DSA-65 half. Native PQ accounts on Aevum are on QDay's roadmap.
 - While frozen (after a revoke, until the next commit registers) every admin action is refused, including session renewal; issue sessions that cover that window before revoking.
