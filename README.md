@@ -2,16 +2,29 @@
 
 Unbroken Payroll moves the admin key of a payroll that is already running from ECDSA to a hybrid ECDSA and ML-DSA-65 policy on QDay Aevum. Contractors keep getting paid every month while it happens, and the vault's tUSD8 never moves.
 
-Track: Payroll and Vesting. Network: QDay Aevum testnet, chain 44005.
+Track: Payroll and Vesting. Target: QDay Aevum testnet, chain 44005.
 
 ## For judges
 
-Demo video: [VIDEO_URL]. Live screens: [LIVE_URL]. Every number below is read from the result file of one run (`results/`), not typed by hand. The run is one command: `node scripts/demo.ts testnet`.
+<!-- rehearsal -->
+> **Rehearsal data, not a testnet run.** The faucet needs the receiving address to hold ETH or a stablecoin on Ethereum mainnet, which our deploy key did not get before the deadline. Every table below comes from one run on a local copy of Aevum (anvil fork of rpc-test.qday.info, chain id 440050, real tUSD8 contract, real eth-act ML-DSA-65 verifier bytecode). Hashes are from that copy, so there are no explorer links. Run it has the commands to reproduce it.
+<!-- /rehearsal -->
 
-Contracts on Aevum testnet. The explorer's source verification is not working yet (QDay starter kit README), so the source for these addresses is this repository at the commit tagged for the submission.
+- Demo video: [VIDEO_URL]
+- Live screens: https://0xjuno.github.io/aevum-tenure/dashboard/
+
+One command, `node scripts/demo.ts fork` (`testnet` once funded), produced every number below; nothing is typed by hand.
+
+Contracts in the rehearsal run. Their source is this repository at the tag `submission-12-11` (the explorer's source verification is not live yet, per the QDay starter kit README).
 
 <!-- gen:contracts -->
-> **TESTNET RUN PENDING.** This table is written by `node scripts/readme-evidence.ts` from the Aevum testnet deployment. Do not submit while this notice is here.
+| Contract | Address | Deploy tx | Note |
+|---|---|---|---|
+| ML-DSA-65 verifier | `0x282141E5…bdb23f` | already deployed at this CREATE2 address | eth-act/ml-dsa-fv v3, unmodified, 23422 bytes; runtime equals `verifier/mldsa65_v3_runtime.hex` |
+| MigrationAuthority | `0x610178da…9ad788` | `0x5c55aa55…b095cc` | time lock 60 s, reveal window 60 s (demo clock) |
+| PayrollVault A | `0xb7f8bc63…f84f5e` | `0x0ee08304…d65da6` | the employer that migrates, funded 0.90 tUSD8 for the first 10 of 48 scheduled months (test amounts, faucet tUSD8) |
+| PayrollVault B | `0xa51c1fc2…ed91c0` | `0x832083b2…a0e5bb` | an employer with no commit, funded 0.10 tUSD8 for the first 10 of 48 scheduled months (test amounts, faucet tUSD8) |
+| tUSD8 | `0x45656983…233483` | | QDay test stablecoin |
 <!-- /gen -->
 
 What the run shows, in three steps:
@@ -21,19 +34,51 @@ What the run shows, in three steps:
 3. Hybrid: the employer's registration (submitted by a relayer, not the exposed account) carries an ML-DSA-65 proof of possession and turns the hybrid policy on in the same transaction. From then on ECDSA alone can neither redirect money nor pause pay; the employer's own change goes through with both signatures. The agent pays every month throughout.
 
 <!-- gen:run -->
-> **TESTNET RUN PENDING.** The step table (actor, result, gas, transaction link) is written here from the testnet result file.
+| Step | Time | Actor | What | Result | Gas | Tx |
+|---|---|---|---|---|---|---|
+| Setup | -55 s | employer | schedule 0 added (ECDSA) | ScheduleAdded | 175,797 | `0x58b5cb10…3da9a3` |
+| Setup | -54 s | employer | schedule 1 added (ECDSA) | ScheduleAdded | 141,597 | `0x72665223…0537c4` |
+| Setup | -53 s | employer | schedule 2 added (ECDSA) | ScheduleAdded | 141,597 | `0xee5ce265…069628` |
+| Setup | -52 s | employer | agent session issued (ECDSA) | SessionIssued | 113,922 | `0xfd151cdc…0bce20` |
+| Setup | -51 s | ownerB | vault B schedule added (ECDSA, no commit) | ScheduleAdded | 175,797 | `0x56735e3b…067126` |
+| Setup | -50 s | ownerB | vault B agent session (ECDSA) | SessionIssued | 113,910 | `0x0405e94b…4dc20a` |
+| Setup | -4 s | agent | agent pays month 0 (3 transfers) | Paid, Paid, Paid | 168,071 | `0xc37c45f1…e5198a` |
+| Setup | -2 s | agent | agent pays vault B month 0 | Paid | 106,295 | `0x6c40d3fb…4f8a33` |
+| Setup | +0 s | employer | employer commits to ML-DSA-65 credential | CredentialCommitted | 96,360 | `0xab11d4fd…f96c0a` |
+| Race | +6 s | standin | stand-in (same ECDSA key) commits its own credential | CredentialCommitted | 81,821 | `0x1998f0ea…36589f` |
+| Race | +7 s | standin | stand-in tries to register at once | refused: `TimelockActive(1796777183)` | 234,780 | `0x73c15de3…134ffe` |
+| Race | +8 s | standin | stand-in changes payee 0 with ECDSA alone | ActionQueued | 92,171 | `0xd71bf4f1…6f0ffb` |
+| Race | +56 s | agent | agent pays month 1 (commit pending) | Paid, Paid, Paid | 133,871 | `0xee7c2f02…6bc732` |
+| Race | +57 s | agent | agent pays vault B month 1 | Paid | 89,195 | `0x5fb3e3f4…93c670` |
+| Race | +68 s | standin | stand-in tries again after its own time lock | refused: `EarlierCommitPending(0)` | 234,780 | `0x895ec9bd…0bb787` |
+| Race | +69 s | relayer | employer's registration, sent by a relayer (earliest commit, ML-DSA-65 proof; hybrid on) | CredentialRegistered, CommitVoided | 3,900,596 | `0xc25b3e35…7ade3f` |
+| Hybrid on | +70 s | relayer | employer moves contractor 3 to a new address (ECDSA + ML-DSA-65, relayed) | HybridVerified, PayeeChanged | 3,895,549 | `0xfa8a2319…3ade28` |
+| Hybrid on | +71 s | standin | stand-in changes payee 0 with ECDSA alone again | refused: `HybridRequired()` | 29,055 | `0xe657c1ac…652476` |
+| Hybrid on | +72 s | standin | stand-in tries to pause payroll with ECDSA alone | refused: `HybridRequired()` | 28,815 | `0xf06872ca…ff3d37` |
+| Hybrid on | +116 s | agent | agent pays month 2 (hybrid on) | Paid, Paid, Paid | 150,971 | `0x6b98719a…c48ef4` |
+| Hybrid on | +117 s | agent | agent pays vault B month 2 | Paid | 89,195 | `0x5a5b396f…56c58b` |
+| Hybrid on | +131 s | standin | stand-in executes its queued payee change | QueuedVoided | 43,634 | `0xdb42b3c1…bf62ac` |
+| Hybrid on | +176 s | agent | agent pays month 3 | Paid, Paid, Paid | 133,871 | `0x2ea34aeb…068b9e` |
+| Hybrid on | +177 s | agent | agent pays vault B month 3 | Paid | 89,195 | `0x4c18e6f7…b800fc` |
 <!-- /gen -->
 
 Checked by the script at the end of the run:
 
 <!-- gen:checks -->
-> **TESTNET RUN PENDING.** The end-of-run checks (months paid, balance moved only by pay, refusals) are written here from the testnet result file.
+- Months paid on time: 4 (12 transfers to 3 contractors).
+- Vault A balance 0.90 to 0.54 tUSD8, down by exactly the 0.36 paid (checked).
+- tUSD8 transfers inside migration and stand-in transactions: 0.
+- Payee 1 address unchanged: yes. Final mode of the employer: HYBRID.
+- Refused or voided as intended: TimelockActive(1796777183), ActionQueued, EarlierCommitPending(0), HybridRequired(), HybridRequired(), QueuedVoided.
 <!-- /gen -->
 
 Tests (`forge test`, `node --test test/sdk-vector.test.ts`, CI on every push):
 
 <!-- gen:tests -->
-> **TESTNET RUN PENDING.** Test counts are written here from `dashboard/data/tests.json` by the same generator (local run on 2026-12-09: 46 of 46 Foundry tests pass).
+- 46 of 46 Foundry tests pass, 27 of them attacks run against the real verifier bytecode with real ML-DSA-65 signatures.
+- 1,000 fuzzed orderings of the commit race: the owner's key always wins, the payee never changes, every month is paid once.
+- 48 monthly payments at production values (30-day month and time lock) pass on a local copy of Aevum with the real tUSD8.
+- 2 checks that our key derivation matches QDay's Go SDK test vector byte for byte.
 <!-- /gen -->
 
 ## The problem
@@ -97,7 +142,7 @@ The wiki pages place hybrid keys, rotation and migration in different phases (th
 
 ## Demo clock
 
-Waiting 30 days does not fit a demo, so the testnet deployment uses a demo clock. The contracts take these values in the constructor; production values are tested with real time in `test/Timeline48.t.sol`.
+Waiting 30 days does not fit a demo, so the demo deployment uses a demo clock. The contracts take these values in the constructor; production values are tested with real time in `test/Timeline48.t.sol`.
 
 | Value | Production | Demo deployment |
 |---|---|---|
@@ -140,11 +185,11 @@ The screens in `dashboard/` read `dashboard/data/` and need no build: serve the 
 - Losing the ML-DSA-65 key after registration locks every admin action; pay continues until the session expires. Keep the 18-word phrase like any wallet seed.
 - The verifier bytecode contains two MCOPY instructions (Cancun) in a branch our inputs never reach: `test/VerifierShanghai.t.sol` runs random valid and tampered vectors with 32-byte messages under Shanghai rules and all give the right answer. If that branch ever ran on Aevum, the call would fail and the signature would count as invalid.
 - One hybrid check costs about 3.9M gas on Aevum without a precompile.
-- The contracts have not been audited. Two independent reviews on 12-07, before the testnet deployment, found two high-severity paths around revocation and an ECDSA-only window after registration (first review), then a way to stall pay by censoring the owner's transactions and a captured-revoke path (second review). The design above closes them, and each finding is a regression test (`test/Attacks.t.sol`, A17 to A27).
+- The contracts have not been audited. Two review passes on 12-07 by a second AI agent working from a clean copy of the repository, before this submission, found two high-severity paths around revocation and an ECDSA-only window after registration (first review), then a way to stall pay by censoring the owner's transactions and a captured-revoke path (second review). The design above closes them, and each finding is a regression test (`test/Attacks.t.sol`, A17 to A27).
 
 ## Built with an AI coding tool
 
-The code, tests and documentation drafts were written with Claude Code (Anthropic's AI coding tool) as a pair programmer. The design decisions (the commit race rule, the signature grade for each action, what to leave out), the review of every change, and the approval of each testnet deployment and of this submission were made by the author.
+The code, tests and documentation drafts were written with Claude Code (Anthropic's AI coding tool) as a pair programmer. The design decisions (the commit race rule, the signature grade for each action, what to leave out), the review of every change, and the approval of each deployment and of this submission were made by the author.
 
 ## License
 
