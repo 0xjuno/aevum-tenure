@@ -6,7 +6,7 @@ Track: Payroll and Vesting. Network: QDay Aevum testnet, chain 44005.
 
 ## For judges
 
-- Demo video: [VIDEO_URL]
+- Demo video: https://github.com/0xjuno/aevum-tenure/releases/download/submission-12-11/unbroken-payroll-demo.mp4
 - Live screens: https://0xjuno.github.io/aevum-tenure/dashboard/
 
 The run tables below come from one command, `node scripts/demo.ts testnet`, read from its result file in `results/`; the test counts come from `forge test`. Nothing is typed by hand, and every hash links to explorer-test.qday.info.
